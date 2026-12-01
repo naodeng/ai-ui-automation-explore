@@ -27,7 +27,7 @@
     "limits": "CLI 操作成功不等于建立了可重复执行的回归测试",
     "article": "content/blog/drafts/tools/02-playwright-cli.md",
     "prompt": "prompts/blog/tools/02-playwright-cli.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 3,
