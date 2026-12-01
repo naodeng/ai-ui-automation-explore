@@ -1,0 +1,12 @@
+
+> ai-ui-automation-explore@0.1.0 demo:reset
+> node scripts/reset-e1-run.mjs --case E1 --seed e1-threshold --run-id e1-pwcli-visual-20261201
+
+{
+  "case_id": "E1",
+  "run_id": "e1-pwcli-visual-20261201",
+  "seed_id": "e1-threshold",
+  "fixture_version": "1.0-demo",
+  "clock_time": "2026-11-23T10:00:00Z",
+  "state_sha256": "3500da0d10c05f9c60fa974774e1cfed0e58d121dcf85f52f315a168043a7a94"
+}

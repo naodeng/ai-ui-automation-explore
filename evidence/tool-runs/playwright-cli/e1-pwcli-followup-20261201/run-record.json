@@ -1,0 +1,68 @@
+{
+  "run_id": "e1-pwcli-followup-20261201",
+  "date": "2026-12-01",
+  "status": "PASS_WITH_EXPECTED_NEGATIVE_CASES",
+  "executor": "Playwright CLI via Playwright 1.65.1",
+  "browser": "bundled Chromium headless; named in-memory sessions",
+  "environment": "local synthetic E1 Demo at 127.0.0.1:4179",
+  "seed_id": "e1-threshold",
+  "fake_clock": "2026-11-23T10:00:00Z",
+  "scope": [
+    "E1-R02 order payable equals quote",
+    "E1-R03 repeated identical create-order request returns the original order",
+    "E1-R04 cancellation releases C20, reuse reserves it, simulated payment consumes it",
+    "Repeated cancellation and simulated payment do not add duplicate ledger events",
+    "Invalid payment-after-cancellation and cancellation-after-payment return HTTP 409",
+    "Two named CLI sessions use separate in-memory browser contexts and separate E1 Run IDs",
+    "npm run demo:reset produces the same initial state checksum on repeat",
+    "CLI action recording and raw trace/network recording"
+  ],
+  "orders": [
+    { "order_id": "99bca145-95fd-497f-90a3-1e6b23dec699", "status": "cancelled", "payable_cents": 8000 },
+    { "order_id": "a3d1b7f1-0b7a-427e-bd33-02b41cf41b1c", "status": "sandbox_paid", "payable_cents": 8000 }
+  ],
+  "coupon_status": "sandbox_redeemed",
+  "coupon_ledger_event_counts": {
+    "discount_applied_to_quote": 2,
+    "reserved_for_sandbox_order": 2,
+    "released_after_cancellation": 1,
+    "sandbox_redeemed_after_payment": 1
+  },
+  "expected_http_conflicts": 2,
+  "console_errors": 2,
+  "console_error_reason": "The two explicit negative-transition API calls returned the expected HTTP 409 and Chromium reported Failed to load resource; positive UI workflow had zero console errors in the companion visual run.",
+  "not_run": [
+    "Trace Viewer import/playback",
+    "conversion of recorded actions into a maintained Playwright Test and repeated stability runs",
+    "Playwright MCP comparison",
+    "M1 or S1 with this CLI",
+    "real account authentication",
+    "CI execution"
+  ],
+  "evidence": [
+    "order-request.json",
+    "order-response.json",
+    "idempotency-replay-output.txt",
+    "oracle-final.json",
+    "cancel-replay-and-invalid-transition.txt",
+    "payment-replay-and-invalid-transition.txt",
+    "oracle-after-reset.json",
+    "reset-default-1.txt",
+    "reset-default-2.txt",
+    "second-session-open.txt",
+    "second-session-localstorage.txt",
+    "original-session-after-second.yml",
+    "trace-metadata/trace-1796101941827.trace",
+    "trace-metadata/trace-1796101941827.network",
+    "recording-stop.txt",
+    "cancel-recording-stop.txt",
+    "payment-recording-stop.txt"
+  ],
+  "forbidden_actions_not_performed": [
+    "real payment",
+    "real fulfilment",
+    "production coupon redemption",
+    "external navigation",
+    "external screenshot upload"
+  ]
+}

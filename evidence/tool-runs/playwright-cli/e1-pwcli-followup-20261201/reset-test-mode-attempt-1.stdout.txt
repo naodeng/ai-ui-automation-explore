@@ -1,0 +1,3 @@
+
+> ai-ui-automation-explore@0.1.0 demo:reset
+> node scripts/reset-e1-run.mjs --case E1 --seed e1-threshold --run-id e1-***

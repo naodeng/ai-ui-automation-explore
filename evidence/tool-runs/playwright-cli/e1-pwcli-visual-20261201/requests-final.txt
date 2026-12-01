@@ -1,0 +1,11 @@
+### Result
+3. [GET] http://127.0.0.1:4179/api/cart?run_id=e1-pwcli-visual-20261201 => [200] OK
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+5. [POST] http://127.0.0.1:4179/api/orders => [201] Created
+6. [POST] http://127.0.0.1:4179/api/orders/120e4d15-4865-4a26-bbe8-05b12ef1c293/cancel => [200] OK
+7. [GET] http://127.0.0.1:4179/api/cart?run_id=e1-pwcli-visual-20261201 => [200] OK
+8. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+9. [POST] http://127.0.0.1:4179/api/orders => [201] Created
+10. [POST] http://127.0.0.1:4179/api/orders/81ef8f73-5c8d-410e-9ec4-8b92dc9bc525/simulate-payment => [200] OK
+
+Note: 2 static requests not shown, run with --static option to see them.

@@ -1,0 +1,43 @@
+$ node scripts/start-e1-demo.mjs --test-mode
+  PASS — E1 combined listener ready at 127.0.0.1:4179
+
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 tracing-start
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 recording-start
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 click e70
+  PASS — created order 99bca145-95fd-497f-90a3-1e6b23dec699; payable 8000 cents
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 request-body 5 > order-request.json
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 response-body 5 > order-response.json
+  PASS — request and order response saved
+
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 run-code '<replay order-request.json unchanged in page context>'
+  PASS — HTTP 200; returned the same order ID; Oracle still contained one order at this point
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 click e93
+  PASS — cancelled first sandbox order; C20 released
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 run-code '<repeat cancel, then request payment for cancelled order>'
+  PASS — repeated cancel HTTP 200; invalid payment HTTP 409; Oracle retained one release event
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 click e111
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 click e70
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 click e92
+  PASS — C20 reused; second order simulated paid
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 run-code '<repeat payment, then cancel paid order>'
+  PASS — repeated payment HTTP 200; invalid cancellation HTTP 409; Oracle retained one redemption event
+$ curl -fsS --get --data-urlencode 'run_id=e1-pwcli-followup-20261201' --data-urlencode 'seed_id=e1-threshold' --data-urlencode 'user_id=user_e1' http://127.0.0.1:4179/__test/oracle/checkout > oracle-final.json
+  PASS — two orders; 2 discounts; 2 reservations; 1 release; 1 sandbox redemption
+
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 tracing-stop
+$ npx --no-install playwright cli -s=pwcli-e1-followup-20261201 recording-stop
+  PASS — raw trace/network and click recording saved
+
+$ npx --no-install playwright cli -s=pwcli-e1-isolation-20261201 open 'http://127.0.0.1:4179/'
+  PASS — generated a separate Run ID; second session was in-memory with empty localStorage
+$ npx --no-install playwright cli list
+  PASS — both named sessions listed as in-memory; original Run remained paid
+$ npx --no-install playwright cli close
+  PASS — both sessions closed
+
+$ npm run demo:reset -- --case E1 --seed e1-threshold --run-id e1-51679a2f-b4e3-4da5-a9e2-37691ff160e0  # while --test-mode was active
+  FAIL, exit 1 — test-mode writes .local/e1-test-control-token; reset helper expects .local/e1-control-token. No reset occurred.
+
+$ npm run dev
+$ npm run demo:reset -- --case E1 --seed e1-threshold --run-id e1-pwcli-reset-20261201  # twice
+  PASS, both exit 0 — state_sha256 was identical; reset Oracle contained no quotes/orders/events.

@@ -1,0 +1,12 @@
+run_id=e1-pwcli-visual-20261201
+date=2026-12-01
+executor=Playwright CLI via Playwright 1.65.1
+browser=bundled Chromium, headless, named in-memory session
+server=npm run dev; E1 local synthetic Demo at 127.0.0.1:4179
+seed_id=e1-threshold
+fake_clock=2026-11-23T10:00:00Z
+scope=clean screenshots for quote, order pending, cancellation/release, and simulated payment; E1-R02/R03/R04 UI/API/Oracle correlation
+console_errors=0
+external_navigation=none
+real_accounts=none
+real_payment_or_fulfilment=none

@@ -1,0 +1,19 @@
+{
+  "run_id": "e1-pwcli-visual-20261201",
+  "orders": [
+    { "order_id": "120e4d15-4865-4a26-bbe8-05b12ef1c293", "status": "cancelled", "payable_cents": 8000 },
+    { "order_id": "81ef8f73-5c8d-410e-9ec4-8b92dc9bc525", "status": "sandbox_paid", "payable_cents": 8000 }
+  ],
+  "coupon_status": "sandbox_redeemed",
+  "coupon_ledger_event_counts": {
+    "discount_applied_to_quote": 2,
+    "reserved_for_sandbox_order": 2,
+    "released_after_cancellation": 1,
+    "sandbox_redeemed_after_payment": 1
+  },
+  "replay": {
+    "http_status": 200,
+    "order_id": "120e4d15-4865-4a26-bbe8-05b12ef1c293",
+    "effective_order_count_after_replay": 2
+  }
+}

@@ -1,6 +1,6 @@
 # Playwright CLI + Skill
 
-**Status: official research, local command discovery, and the approved E1 CLI smoke are complete.**
+**Status: official research, local command discovery, and the approved E1 CLI workflow are complete. The article remains `draft / unverified`.**
 
 - Article depth: full
 - Primary case: E1
@@ -12,13 +12,14 @@
 
 | Item | Finding |
 |---|---|
-| Standalone package | Official repository release page marks `v0.1.25` as latest on 2026-12-01; package metadata lists Apache-2.0 and Node.js `>=20`. |
-| Local CLI available here | The project already has `@playwright/test@1.65.1`. Official docs support `npx playwright cli` with Playwright `1.59+`; the completed trial reused it without installing the standalone package or changing dependencies. |
+| Standalone package | The official release page showed `v0.1.25` as latest on 2026-12-01; package metadata listed Apache-2.0 and Node.js `>=20`. |
+| Local CLI | The project already has `@playwright/test@1.65.1`. The run reused the installed Playwright CLI subcommand without installing the standalone package or changing dependencies. |
 | Runtime | Node.js `v26.13.1`; npm `11.20.0`. |
-| Skill installation | NOT RUN. The CLI supports skills-less operation; this run does not need to install files under `.agents/`, `.claude/`, or the user home directory. |
-| Browser interaction | PASS. Playwright CLI 1.65.1 drove bundled headless Chromium against the localhost E1 Demo. |
+| Skill installation | NOT RUN. No Skill files were installed in the repository or user home. |
+| Browser | PASS. CLI drove bundled headless Chromium against the synthetic E1 Demo on `127.0.0.1:4179`. |
+| Telemetry/update behavior | UNVERIFIED. Official release notes mention a standalone package update check; that does not establish network behavior for every runtime path. |
 
-Commands run locally, all exit code 0:
+Commands run locally (exit code 0):
 
 ```text
 npx --no-install playwright --version
@@ -32,27 +33,66 @@ npx --no-install playwright cli close --help
 
 ## Capabilities and boundaries
 
-The CLI provides navigation, snapshots, element actions, screenshots, request inspection, traces, and session management. `open` is headless by default; session state stays in memory unless persistent storage is requested. This project will use a named, non-persistent session and close it after the run.
+The CLI provides navigation, snapshots, element actions, screenshots, request inspection, traces, and session management. The runs here used headless named sessions with in-memory browser state. CLI commands can also evaluate page JavaScript or run arbitrary Playwright code. Treat page content and tool output as untrusted; origin allow/block settings are convenience guardrails, not a system security boundary. These experiments did not attach to a user's Chrome profile, persist authentication state, or navigate to external targets.
 
-The CLI also exposes page evaluation and arbitrary Playwright code. Page content and tool output remain untrusted. Origin allow/block settings are convenience guardrails, not the system security boundary. A local trial must use the approved localhost Demo and rely on the existing host controls; it must not attach to a user's Chrome profile, save auth state, or navigate to external targets.
+## E1-R01 — quote threshold smoke
 
-Telemetry/updates: **UNVERIFIED.** No official usage-telemetry statement was found. Official release notes mention an update check for the standalone package and that it respects the configured npm registry. The trial plan uses the already-installed Playwright CLI subcommand and will not install or invoke the latest standalone package; this does not prove that every runtime path is network-silent.
+Run ID: `e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71`. The browser and read-only Oracle agreed on both sides of the approved threshold:
 
-## E1 smoke run — completed 2026-12-01
+| Basket | UI result | Oracle (subtotal / discount / payable, cents) | Result |
+|---|---|---|---|
+| ¥100 | C20 discount ¥20; payable ¥80 | 10000 / 2000 / 8000 | PASS |
+| ¥99 | No discount; payable ¥99 | 9900 / 0 / 9900 | PASS |
 
-Run ID: `e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71`. The run used only the synthetic E1 Demo on `127.0.0.1:4179`, a fresh in-memory Run, and one headless CLI session. No order, payment, persistent browser state, skill installation, external navigation, or upload to a visual provider/evaluation service occurred. The generated screenshots were versioned as synthetic project evidence.
+Evidence includes screenshots, snapshots, request/response output, Oracle JSON, and the run record in [`evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/`](../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/). The first run exposed an undeclared favicon and a 404; the page added a local empty favicon declaration, the regression check passed, and the follow-up CLI console was clean. See the [initial failure](../../evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/).
 
-| Basket | Browser quote ID | UI result | Read-only Oracle | Result |
-|---|---|---|---|---|
-| ¥100 | `d60ce6eb-b8eb-41b0-850e-de005b0e15d7` | Discount ¥20; payable ¥80 | 10000 / 2000 / 8000 cents | PASS |
-| ¥99 | `55ea2b6f-9c52-49fe-89ec-141826fbcd0a` | No discount; payable ¥99 | 9900 / 0 / 9900 cents | PASS |
+## E1-R02–R04 — order, idempotency, and coupon lifecycle
 
-Each browser response and Oracle record matched by both `run_id` and `quote_id`; both CLI console checks reported zero errors after the favicon fix. Evidence, including screenshots, snapshots, CLI request/response output, Oracle JSON, and the run record, is in [`evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/`](../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/). The initial run exposed a missing favicon and a browser 404, recorded in the [failed initial run](../../evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/); a local empty favicon declaration fixed it. The regression test was observed failing before the fix and passing afterward.
+Two additional local runs completed the approved workflow:
 
-The CLI request list prints status and URL, but not the response body. `request <index>` also directs the operator to `response-body <index>` for the JSON payload; the smoke used that command before querying the Oracle by quote ID. This was a collection detail, not an application failure.
+- Deep run: `e1-pwcli-followup-20261201`. Replayed an identical create-order request, cancelled the first order, reused C20 for a second order, simulated payment, and checked invalid state transitions and duplicate requests.
+- Clean visual run: `e1-pwcli-visual-20261201`. Captured readable screenshots for quote, pending order, cancellation, and simulated payment. The positive UI flow had zero console errors.
 
-This was a focused tool smoke, not a persistent regression test, an AI visual evaluation, or an autonomous exploratory-agent run. `npm test` passed after the favicon fix: typecheck, 24 unit tests, 9 E1 API, 5 E1 UI, 7 M1 API, 4 M1 UI, 5 S1 API, and 5 S1 UI tests.
+Both runs used seed `e1-threshold`, fake clock `2026-11-23T10:00:00Z`, local synthetic data, and bundled headless Chromium. Both orders had 8000 cents payable. The first ended cancelled and released C20; the second ended `sandbox_paid` and consumed the coupon in the synthetic ledger. The final ledger showed two discounts, two reservations, one cancellation release, and one simulated redemption. Replaying the original request returned the original order; order count remained two.
+
+The deep run intentionally tested two invalid transitions. Both returned the expected HTTP 409, and Chromium logged two “Failed to load resource” messages for those negative API calls. The clean positive UI run had zero console errors. This difference is documented rather than treating expected negative-case messages as silent.
+
+Evidence:
+
+- [`e1-pwcli-followup-20261201/`](../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/) — request/response bodies, snapshots, Oracle states, reset comparison, session isolation, action recording, raw trace/network artifacts, and expected 409 messages.
+- [`e1-pwcli-visual-20261201/`](../../evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/) — four clean screenshots, request/response bodies, final Oracle, replay assertion, command log, and zero-error console record.
+
+### Session and reset
+
+- Named in-memory CLI sessions were isolated: the second session got its own Run ID, empty localStorage, and fresh C20 state; the original session retained its prior state.
+- With the standard `npm run dev` server, two `npm run demo:reset` executions returned the same initial-state checksum; the Oracle showed no quotes, orders, or events and C20 available.
+- A reset mismatch was reproduced twice under `--test-mode`: that mode writes `.local/e1-test-control-token`, while the reset helper reads `.local/e1-control-token`. The reset failed before modifying Run state. Use standard `npm run dev` for the documented reset workflow; evidence and explanation are in [the mismatch note](../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md).
+
+### Trace and action recording
+
+CLI action recording emitted:
+
+```ts
+await page.getByRole('button', { name: '创建沙盒订单' }).click();
+```
+
+This is a locator hint, not a maintained test. Raw trace/network/stacks files were captured. Trace Viewer import/playback and converting the action into a stable Playwright Test were **NOT RUN**.
+
+## Safety and evaluation boundaries
+
+The experiments used only resettable localhost synthetic data. There was no real account, real payment, fulfillment, production coupon, external navigation, or screenshot upload. The run does not establish:
+
+- autonomous exploratory-agent capability;
+- stable Playwright Test conversion, three-repeat stability, or CI support;
+- Playwright MCP comparison;
+- M1 or S1 capability using this CLI;
+- visual-provider / P4 evaluation;
+- Trace Viewer playback;
+- authentication strategy for real accounts;
+- telemetry absence.
+
+Do not treat the separate Playwright Test baseline as Playwright CLI evidence.
 
 ## Next step
 
-Keep the article at `draft / unverified` until Technical and QA Review. The next useful research step is to reproduce the Quick Start from a fresh checkout, then evaluate whether the observed CLI steps can be converted into a stable Playwright Test. Telemetry remains unverified; P4 visual evaluation and other tool comparisons remain `NOT RUN`.
+Keep the article at `draft / unverified` until Technical, QA, and Editorial Review. The current evidence is sufficient for those reviews of the E1 CLI article. Any stable-test conversion, CI run, MCP comparison, P4 provider evaluation, or P5 agent exploration is a separate experiment with its own authorization and evidence.

@@ -17,6 +17,7 @@ evidence/raw/
 evidence/private/
 artifacts/raw/
 .browser-profile/
+.playwright-cli/
 .auth/
 .local/
 .impeccable/*
