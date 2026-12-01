@@ -142,7 +142,57 @@
       "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs#L305-L365"
     ]
   },
-  "root_cause": "LIKELY_UNCONFIRMED. Codex CLI 0.171.0 builds a model tool binding with a default 1,000 ms grace for optional MCP startup; a server still starting after that can be omitted from the turn. The failed requests used npx and did not override the grace. A direct Node launch completed tools/list in 214 ms, but the npx startup time for the failed requests was not measured, and no matching omission trace was captured from those turns. Tool filtering or model reporting behavior remain possible causes.",
+  "third_visibility_request": {
+    "codex_cli": "0.171.0",
+    "codex_exec_exit_code": 0,
+    "model_turn_event_seen": true,
+    "status": "FAIL_OBSERVED",
+    "command_shape": "Ephemeral read-only codex exec; --ignore-user-config; features.plugins=false; direct Node launch of cached @playwright/mcp@0.0.86 CLI; mcp_optional_startup_grace_ms=1000.",
+    "codex_exec_argv": [
+      "codex",
+      "exec",
+      "--ephemeral",
+      "--json",
+      "--sandbox",
+      "read-only",
+      "-C",
+      "/private/tmp",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "-c",
+      "features.plugins=false",
+      "-c",
+      "mcp_optional_startup_grace_ms=1000",
+      "-c",
+      "mcp_servers={playwright={enabled=true,command=\"/opt/homebrew/bin/node\",args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\",\"--browser\",\"chromium\",\"--headless\",\"--isolated\"],startup_timeout_sec=15,enabled_tools=[\"browser_snapshot\"],disabled_tools=[\"browser_evaluate\",\"browser_run_code_unsafe\",\"browser_file_upload\",\"browser_drop\",\"browser_network_request\",\"browser_network_requests\"]}}",
+      "Return exactly one JSON object: {\"browser_snapshot_visible\": true} or {\"browser_snapshot_visible\": false}. Decide only from callable tools attached to this request. Do not call any tool, do not use shell, and do not infer from documentation."
+    ],
+    "environment": {
+      "node": "26.13.1",
+      "mcp_trace_filter": "RUST_LOG=codex_mcp=trace"
+    },
+    "mcp_server": "Only Playwright configured; browser_snapshot allowlisted; browser evaluation, unsafe code, upload, drop, and network tools disabled; startup_timeout_sec=15.",
+    "provider_and_model": "NOT_REPORTED because user config was ignored.",
+    "assistant_response": {
+      "browser_snapshot_visible": false
+    },
+    "tool_call_events": 0,
+    "playwright_omission_trace_seen": false,
+    "m1_demo_accessed": false,
+    "global_config_modified": false
+  },
+  "tool_search_deferral_diagnostic": {
+    "codex_version_source": "rust-v0.171.0",
+    "behavior": "MCP tools are assigned deferred exposure when the selected model supports tool search.",
+    "selected_model_supports_tool_search": "NOT_REPORTED",
+    "visibility_prompt_allowed_tool_search": false,
+    "implication": "The false visibility response does not establish that the MCP tool is unavailable; the request prohibited tool calls and therefore did not test deferred discovery.",
+    "official_sources": [
+      "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/core/src/mcp_tool_exposure.rs#L145-L149",
+      "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/core/src/tools/spec_plan.rs#L148-L155"
+    ]
+  },
+  "root_cause": "NOT_CONFIRMED. The direct Node visibility request under the default 1,000 ms grace still returned false and captured no optional-server omission trace, which weakens the npx startup-race hypothesis. Codex CLI 0.171.0 defers MCP exposure when the selected model supports tool_search; this request prohibited all tool calls, so it could not test deferred discovery. The provider/model and search-tool support were not reported because user config was ignored. A false model response is not proof the MCP tool is unavailable.",
   "sandbox_attempt": {
     "status": "BLOCKED_BEFORE_MODEL_REQUEST",
     "exit_code": 1,

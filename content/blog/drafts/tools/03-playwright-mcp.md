@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；两次 Codex CLI 工具可见性请求都返回空列表。临时 `CODEX_HOME` 配置本机核验通过；第二次请求使用 `--ignore-user-config`，没有工具调用。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；三次 Codex CLI 可见性检查均未确认 browser_snapshot 可直接调用，其中两次返回空列表，第三次回答不可见且没有工具调用。临时 `CODEX_HOME` 的配置本机核验通过。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -129,7 +129,7 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。两次 Codex CLI 可见性请求都返回空列表（`FAIL_OBSERVED`，无工具调用）；Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见；均无 MCP 工具调用。Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
@@ -150,10 +150,14 @@ Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就�
 2. 可选 MCP 服务在默认 1,000 ms 内就绪时，工具进入本轮目录。
 3. 服务超时仍在启动时，工具可能被本轮省略。
 
-因此，启动宽限竞态是目前最符合现象的解释之一，但还不是已确认根因：没有捕获失败请求对应的 “omitting pending optional MCP server” 日志。下一步需在单次临时配置中将宽限时间设为 0，并采集 Codex MCP trace 做对照；本轮没有发起新的模型请求或改动全局配置。
+更新后的对照削弱了启动竞态假设：本机用缓存 Node 入口启动 MCP，并保持默认 1,000 ms 宽限，Codex 仍回答 browser_snapshot 不可见；该请求没有触发工具调用，也没有捕获到可选服务省略日志。npx 冷启动可能仍是一个变量，但不能再当作当前最可能的根因。
+
+Codex CLI 0.171.0 源码还显示：当所选模型支持 tool_search 时，MCP 工具会先以 deferred 方式注册。上一条可见性请求明确禁止任何工具调用，因此没有测试内置 tool_search 能否发现 browser_snapshot。由于这次使用了 --ignore-user-config，具体 provider/model 以及它是否支持搜索工具也未记录。当前“不可见”是模型的自我报告，不足以证明工具不能被搜索或调用。
+
+下一步应获批后再发一轮对照：只允许 Codex 内置 tool_search 查询 browser_snapshot，不调用搜索结果里的 MCP 浏览器工具，也不访问 Demo。若搜索返回该工具，说明问题是直接暴露与延迟发现的区别；若搜索无结果，再继续排查 Codex 的注册/过滤路径。本轮没有改动全局配置。
 
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出，以及两次 Codex 可见性请求返回空工具列表。临时配置隔离已核验，模型可见性检查均为 `FAIL_OBSERVED`；为什么 Host 没有暴露预期工具仍待定位。
+当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出，以及三次 Codex CLI 检查未确认 browser_snapshot 可直接调用。前两次返回空列表，第三次回答不可见；延迟工具发现尚未测试，根因仍待定位。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
@@ -168,11 +172,12 @@ Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就�
 
 ## 13. 写作验收与证据清单
 - [x] 直接 Node MCP 启动与 tools/list 的 214 ms 离线检查已记录；它没有测量 Codex 所用 npx 启动耗时。
-- [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；宽限竞态仍标记为假设，等待受控对照。
+- [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；直接 Node 对照削弱了启动竞态假设，根因仍未确认。
+- [x] Codex CLI 0.171.0 对支持 tool_search 的模型会延迟暴露 MCP 工具；当前可见性请求未测试延迟发现。
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
-- [x] 两次临时 Codex CLI 可见性请求结果与隔离限制已记录；均为 `FAIL_OBSERVED`，根因未确认。
+- [x] 三次临时 Codex CLI 可见性检查及隔离限制已记录；均未确认直接工具可见性，根因未确认。
 - [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
 - [ ] Codex Host 实际工具可见性和权限边界仍未通过；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
@@ -188,6 +193,7 @@ Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就�
 - [Codex MCP 工具过滤实现](https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/tools.rs)
 - [Codex CLI 0.171.0 MCP 启动宽限配置](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/config/src/config_toml.rs#L304-L308)
 - [Codex CLI 0.171.0 MCP 工具目录启动等待](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs#L305-L365)
+- [Codex CLI 0.171.0 MCP 工具延迟暴露](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/mcp_tool_exposure.rs#L145-L149)
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
 - [本机 Codex CLI 工具过滤检查](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)
 - [Codex CLI `--ignore-user-config` 参数源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)
