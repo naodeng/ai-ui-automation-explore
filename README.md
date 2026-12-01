@@ -23,7 +23,7 @@ All case rules in [`contracts/cases/`](contracts/cases/) are synthetic. The expl
 
 - [Repository onboarding](00_START_HERE.md), [roadmap](docs/project/ROADMAP.zh-CN.md), [repository boundaries](docs/architecture/REPOSITORY_BOUNDARIES.zh-CN.md)
 - [24 tools](data/tool-catalog.json) with individual research entries in [`tools/`](tools/)
-- **23 tool-article outlines, one Playwright Test article draft, and four longer unverified drafts** in [`content/blog/drafts/`](content/blog/drafts/README.md)
+- **22 tool-article outlines, Playwright Test and Playwright CLI drafts, and four longer unverified drafts** in [`content/blog/drafts/`](content/blog/drafts/README.md)
 - [Article index and editorial gates](content/blog/editorial/02-全工具目录.md)
 - [Lab TDD / exploration plans](docs/lab/) and [Codex prompts](prompts/)
 - [P0 readiness report](docs/reviews/P0-readiness-report.md)

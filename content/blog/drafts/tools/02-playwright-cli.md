@@ -74,6 +74,8 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
   `requests` 显示报价请求编号与 HTTP 状态；要读取并保存报价 JSON 和 `quote_id`，还需执行 `response-body <编号>` 并重定向到文件。本次两个请求编号是 4 和 7，均返回 HTTP 201；新 Run 应以 `requests` 输出的编号为准。
 
+- 清理：CLI 会话关闭后，在启动 Demo 的终端按 `Ctrl+C` 停止服务。启动脚本会在服务退出时删除本次令牌文件；进程内 Run 状态随服务结束而清空。
+
 - 把浏览器响应里的 `run_id + quote_id` 传给本机只读 Oracle：
 
   ```bash
@@ -99,7 +101,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
   | ¥100 | C20 已应用；应付 ¥80 | 10000 / 2000 / 8000 | `d60ce6eb-b8eb-41b0-850e-de005b0e15d7` | PASS |
   | ¥99 | 未达到门槛；应付 ¥99 | 9900 / 0 / 9900 | `55ea2b6f-9c52-49fe-89ec-141826fbcd0a` | PASS |
 
-- 实际截图和页面快照保存在 [`evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/`](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/)。只用了合成 Run，没有创建订单、触发模拟支付、访问外部站点或上传截图。
+- 实际截图和页面快照保存在 [`evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/`](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/)。只用了合成 Run，没有创建订单、触发模拟支付、访问外部站点或把截图发送给视觉模型/外部评测服务；证据作为合成文件随项目版本存档。
 
   ![¥100 购物车的 C20 报价结果](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png)
 
@@ -110,17 +112,18 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 ## 5. 主案例：E1｜电商优惠券与下单
 - 示例业务规则：Demo：购物车小计达到 100 元时 C20 抵扣 20 元；99 元不得享受优惠；相同幂等键不能创建多个有效订单。
 - **风险假设：** 金额漂移、重复下单、优惠券状态不一致。
+- **本次 CLI 覆盖：** 仅运行 E1-R01 的 99/100 报价边界与 UI/Oracle 对照。E1-R02（订单金额一致）、E1-R03（幂等订单）和 E1-R04（优惠券生命周期）均为 **NOT RUN in the CLI smoke**；仓库的确定性 Playwright Test 回归通过，不代表这些路径已由 CLI 实测。
 - 测试动作（根据该工具实际能力删减）：
-  1. 在 99 元与 100 元边界切换优惠券并检查 UI 与报价 API 一致。
-  2. 选择优惠券后修改数量、刷新或返回购物车并重新计算。
-  3. 快速重复提交订单，读取只读订单账本验证无重复订单。
+  1. **已运行：** 在 99 元与 100 元边界切换购物车金额并检查 UI 与报价 API 一致。
+  2. **NOT RUN：** 修改数量、刷新或返回购物车后重新计算。
+  3. **NOT RUN：** 重复提交订单并读取只读订单账本验证幂等行为。
 - 独立验证：`checkout_quote + order_ledger + coupon_ledger`。
 - 安全限制：禁止真实支付、真实发货和生产券核销。
 - 输出：操作日志 / 截图 / 测试断言 / 后端只读证据 / 可复现步骤；不支持的证据标记为「需用其他工具补齐」。
 
 ## 6. 另两个案例：适用性迁移
-- **M1 会员等级升级与降级**：使用测试事件将银卡升级为金卡，验证展示与服务端鉴权；要使用 `membership_authorization + membership_events + entitlement_ledger + fake_clock` 验证关键结论。
-- **S1 商品秒杀**：测试开售前/开售瞬间/售罄后的按钮和排队状态；要使用 `campaign_clock + flashsale_ledger + user_order_ledger` 验证关键结论。
+- **M1 会员等级升级与降级 — NOT RUN with this CLI**：未来可用测试事件将银卡升级为金卡，并检查展示；关键结论须由 `membership_authorization + membership_events + entitlement_ledger + fake_clock` 验证。
+- **S1 商品秒杀 — NOT RUN with this CLI**：未来可检查开售前/开售瞬间/售罄后的界面；关键结论须由 `campaign_clock + flashsale_ledger + user_order_ledger` 验证。队列行为仍不在已批准规则内。
 
 
 ## 7. 从一次探索到持续 UI 自动化
@@ -131,23 +134,26 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - [ ] 在 CI 中使用环境隔离、失败证据保留和阻断/非阻断门禁。
 
 ## 8. 进阶：针对本工具必须展开的能力
-会话隔离与状态重置；Trace；从探索日志转换为测试代码。
+会话隔离与状态重置、Trace、从探索日志转换为测试代码均为 **NOT RUN**；需要后续实验再补实际命令和证据。
 
 ## 9. FAQ（逐题写出可验证答案）
-### Q1. CLI 和 MCP 怎么选？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
-
-### Q2. 如何避免录入真实账号？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
-
-### Q3. 可否 CI 运行？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
-
-### Q4. 怎么保存证据？
+### Q1. 怎么保存证据？
 本机试验用 `snapshot --filename=...` 保存语义快照、`screenshot --filename=...` 保存 PNG、`requests` 查看请求状态，再用 `response-body <编号> > quote.json` 保存响应 JSON。页面截图不能替代报价账本；本案例再以 `run_id + quote_id` 查询只读 Oracle。当前试验只验证了本地文件保存，CI 产物归档方式仍待核验。
 
-### Q5. 如果启动时控制台出现 `/favicon.ico` 的 404 怎么办？
+### Q2. 如果启动时控制台出现 `/favicon.ico` 的 404 怎么办？
 首轮 CLI 运行报告 1 条错误。原因是页面没有声明 favicon，Chromium 会请求默认路径，而 E1 Demo 没有该路由。页面加入 `<link rel="icon" href="data:," />` 后，UI 回归先按原状失败、修复后通过；CLI 复跑的控制台显示 0 errors。证据见首次失败 Run 和修复后的 Run 记录。这个修复只消除了演示页的浏览器噪音，不改变优惠券业务逻辑。
+
+### Q3. 为什么 `requests` 没有显示报价 JSON？
+`requests` 只列请求编号、URL 和 HTTP 状态。先用 `request <编号>` 查看请求元数据，再按提示执行 `response-body <编号>`；本次保存 100 元与 99 元的响应分别使用 `response-body 4` 和 `response-body 7`。重新运行时要以当前会话的请求编号为准。
+
+### Q4. CLI 和 MCP 怎么选？
+待依据本版本官方文档和实际对照补充；本次没有测 Playwright MCP。
+
+### Q5. 如何避免录入真实账号？
+本次只使用无账号的本地合成 E1 Demo。CLI 认证配置、真实账号隔离方式尚未验证。
+
+### Q6. 可否 CI 运行？
+NOT RUN。当前证据只覆盖本机 headless 会话，不代表 CI 安装、并发或产物归档行为。
 
 ## 10. 常见失败与排查
 - 安装/版本不一致、浏览器启动失败、会话丢失、测试数据污染、元素变化/模型误判。
@@ -165,7 +171,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - [x] 官方版本/命令/兼容矩阵已核对，标注核对日期与固定版本。
 - [x] Quick Start 本机复现成功，包含命令、截图、网络响应与 Oracle 日志。
 - [x] 主案例已有 99/100 状态与对应业务 Oracle；其它场景仍标记未实测。
-- [ ] 至少 3 条 FAQ + 1 个进阶用例；避免夸大工具自主发现 Bug 的能力。
+- [ ] 3 条 FAQ 已基于本次实测回答；至少 1 个进阶用例仍为 NOT RUN，避免夸大工具自主发现 Bug 的能力。
 - [x] 状态为 `draft / unverified`；Technical、QA、Editorial Review 与人工批准尚未完成。
 
 ## 参考

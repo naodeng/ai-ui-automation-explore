@@ -40,7 +40,7 @@ Telemetry/updates: **UNVERIFIED.** No official usage-telemetry statement was fou
 
 ## E1 smoke run — completed 2026-12-01
 
-Run ID: `e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71`. The run used only the synthetic E1 Demo on `127.0.0.1:4179`, a fresh in-memory Run, and one headless CLI session. No order, payment, persistent browser state, skill installation, external navigation, or screenshot upload occurred.
+Run ID: `e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71`. The run used only the synthetic E1 Demo on `127.0.0.1:4179`, a fresh in-memory Run, and one headless CLI session. No order, payment, persistent browser state, skill installation, external navigation, or upload to a visual provider/evaluation service occurred. The generated screenshots were versioned as synthetic project evidence.
 
 | Basket | Browser quote ID | UI result | Read-only Oracle | Result |
 |---|---|---|---|---|
