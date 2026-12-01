@@ -140,6 +140,18 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 ### Q9. 为什么隔离配置没有马上重试？
 临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
 
+### Q10. Codex CLI 为什么可能看不到已经启动的 MCP 工具？
+Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就绪的可选 MCP 服务默认只给 1,000 ms；仍在启动的服务可能被省略出本轮工具绑定。配置项 mcp_optional_startup_grace_ms = 0 可让服务按各自的 startup_timeout_sec 等待。
+
+本机直接通过 Node 启动缓存中的 Playwright MCP，initialize 和 tools/list 总共用了 214 ms，并返回 25 项工具，含 browser_snapshot。这证明 MCP 服务本身可完成握手，但没有测到之前失败的 Codex 请求所用 npx 启动耗时。离线运行 npx 时因 npm registry 元数据未缓存，在启动前以 ENOTCACHED 结束，所以本轮没有网络访问，也没有测到 npx 耗时。
+
+排查流程：
+1. Codex exec 建立本轮工具目录。
+2. 可选 MCP 服务在默认 1,000 ms 内就绪时，工具进入本轮目录。
+3. 服务超时仍在启动时，工具可能被本轮省略。
+
+因此，启动宽限竞态是目前最符合现象的解释之一，但还不是已确认根因：没有捕获失败请求对应的 “omitting pending optional MCP server” 日志。下一步需在单次临时配置中将宽限时间设为 0，并采集 Codex MCP trace 做对照；本轮没有发起新的模型请求或改动全局配置。
+
 ## 10. 常见失败与排查
 当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出，以及两次 Codex 可见性请求返回空工具列表。临时配置隔离已核验，模型可见性检查均为 `FAIL_OBSERVED`；为什么 Host 没有暴露预期工具仍待定位。
 
@@ -155,6 +167,8 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 给出**适用性判断**，而不是无证据的排名。区分：新手尝试、已有回归框架、复杂视觉组件、研究型 Agent 试验。
 
 ## 13. 写作验收与证据清单
+- [x] 直接 Node MCP 启动与 tools/list 的 214 ms 离线检查已记录；它没有测量 Codex 所用 npx 启动耗时。
+- [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；宽限竞态仍标记为假设，等待受控对照。
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
@@ -172,6 +186,8 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [官方 Profile 与会话状态说明](https://playwright.dev/mcp/configuration/user-profile)
 - [官方 MCP 安全最佳实践](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - [Codex MCP 工具过滤实现](https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/tools.rs)
+- [Codex CLI 0.171.0 MCP 启动宽限配置](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/config/src/config_toml.rs#L304-L308)
+- [Codex CLI 0.171.0 MCP 工具目录启动等待](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs#L305-L365)
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
 - [本机 Codex CLI 工具过滤检查](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)
 - [Codex CLI `--ignore-user-config` 参数源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)

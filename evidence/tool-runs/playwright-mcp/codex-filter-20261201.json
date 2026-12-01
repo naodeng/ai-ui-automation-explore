@@ -97,7 +97,52 @@
     },
     "global_config_modified": false
   },
-  "root_cause": "NOT_CONFIRMED. The empty tool list is consistent with the public enabled_tools issue, but server startup and filtered tool inventory were not directly captured from Codex runtime logs.",
+  "local_startup_diagnostic": {
+    "status": "PASS_DIRECT_NODE_MCP_PROTOCOL",
+    "method": "Started cached @playwright/mcp@0.0.86 CLI directly with Node, then sent MCP initialize and tools/list. No browser snapshot/navigation or model request was made.",
+    "server_argv": [
+      "node",
+      "/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js",
+      "--browser",
+      "chromium",
+      "--headless",
+      "--isolated"
+    ],
+    "protocol_exchange": [
+      "initialize id=1 protocolVersion=2025-06-18",
+      "notifications/initialized",
+      "tools/list id=2"
+    ],
+    "package_version": "0.0.86",
+    "spawn_to_initialize_ms": 211,
+    "spawn_to_tools_list_ms": 214,
+    "tool_count": 25,
+    "browser_snapshot_present": true,
+    "network_used": false,
+    "limitation": "This bypasses the npx wrapper and does not measure the server startup time in either failed Codex exec request."
+  },
+  "npx_offline_probe": {
+    "status": "NOT_MEASURED",
+    "command": "npx --offline --yes @playwright/mcp@0.0.86 --browser chromium --headless --isolated",
+    "exit_code": 1,
+    "error_code": "ENOTCACHED",
+    "finding": "The npm registry metadata was not cached, so offline npx stopped before starting the MCP server. No network request was attempted."
+  },
+  "codex_startup_grace_diagnostic": {
+    "codex_cli_version": "0.171.0",
+    "default_optional_mcp_startup_grace_ms": 1000,
+    "current_user_config_top_level_grace_setting": "UNSET; default applies",
+    "failed_exec_requests_override_grace": false,
+    "server_specific_startup_timeout_override": "NOT_SET_IN_INLINE_TEST_CONFIG",
+    "local_codex_binary_contains_grace_config_key": true,
+    "local_codex_binary_contains_pending_server_omission_trace": true,
+    "official_sources": [
+      "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/config/src/config_toml.rs#L304-L308",
+      "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/codex-mcp/src/mcp/mod.rs#L166-L220",
+      "https://raw.githubusercontent.com/openai/codex/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs#L305-L365"
+    ]
+  },
+  "root_cause": "LIKELY_UNCONFIRMED. Codex CLI 0.171.0 builds a model tool binding with a default 1,000 ms grace for optional MCP startup; a server still starting after that can be omitted from the turn. The failed requests used npx and did not override the grace. A direct Node launch completed tools/list in 214 ms, but the npx startup time for the failed requests was not measured, and no matching omission trace was captured from those turns. Tool filtering or model reporting behavior remain possible causes.",
   "sandbox_attempt": {
     "status": "BLOCKED_BEFORE_MODEL_REQUEST",
     "exit_code": 1,
