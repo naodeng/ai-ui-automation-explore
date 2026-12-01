@@ -1,0 +1,11 @@
+### Result
+- [Screenshot of viewport](evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png
+await page.screenshot({
+  path: 'evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png',
+  scale: 'css',
+  type: 'png'
+});
+```

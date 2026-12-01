@@ -5,8 +5,8 @@ series: "AI 驱动的 Web UI 自动化测试工具实战"
 tool: "Playwright CLI + Skill"
 depth: "完整篇"
 priority: "P0"
-status: "outline"
-reference_entry_checked_at: "2026-11-24"
+status: "draft"
+reference_entry_checked_at: "2026-12-01"
 source: "https://github.com/microsoft/playwright-cli"
 primary_case: "E1"
 tags: ["QA", "UI自动化", "AI测试", "工具实战"]
@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright CLI + Skill 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：待撰写的详细骨架，不是已验证教程。** 文章发布前必须核查版本、安装命令、截图/Trace 与业务证据。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft / unverified`，未完成技术、QA 与编辑 Review。** 已核对官方版本信息，并在本地 E1 合成 Demo 实测 99/100 金额边界、截图、CLI 网络响应与只读 Oracle 对照。文章目前只记录这一条路径，不代表工具完整能力或自主探索效果。适合读者、预计篇幅由「完整篇」控制。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright CLI + Skill` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -32,20 +32,80 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **能力边界：** CLI 操作成功不等于建立了可重复执行的回归测试。
 - 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
 
-## 3. 下载安装与环境准备（待版本核验）
-- [ ] 从官方链接核查当期稳定版本、许可、系统与 Node/Python/JDK 要求。
-- [ ] macOS + Codex Desktop/CLI 的实际安装路径；必要时补 Linux/Windows 差异。
-- [ ] 使用测试浏览器 Profile、独立 Session 和本地可重置 Demo；确认最小权限。
-- [ ] 安装、卸载、升级和故障排查命令必须**运行验证后**再插入正文。
-- [ ] 记录执行日期、工具版本、完整命令、退出码、截图及无敏感信息的配置。
+## 3. 下载安装与环境准备
 
-> 原始依据：[Playwright CLI + Skill 官方项目或文档](https://github.com/microsoft/playwright-cli)。不得把其他工具的命令直接移植过来。
+### 首轮官方与本机核验（2026-12-01）
+- 官方独立包 `@playwright/cli` 最新稳定版为 `0.1.25`，许可证 `Apache-2.0`，要求 Node.js `>=20`。
+- 本仓库已有 Playwright `1.65.1`。官方 README 支持本地 `npx playwright cli`，最低 Playwright `1.59`；本机已实测 `npx --no-install playwright --version` 输出 `Version 1.65.1`，`npx --no-install playwright cli --help` 与截图/下拉菜单命令帮助均退出码 0。
+- 本机运行时 Node.js `v26.13.1`、npm `11.20.0`。本轮没有安装独立 npm 包或 Agent Skill；已用 bundled headless Chromium 启动本地 E1 Demo。
+- 遥测状态 `UNVERIFIED`。官方发布记录提到独立包存在更新检查，但未找到完整的使用遥测声明；不能据此声称 CLI 完全不联网。
+- 安全边界：默认 headless、会话内存态；CLI 也支持 `eval` 和任意 Playwright 代码。页面内容视为不可信，域名 allowlist 只是便利性限制，不是系统边界。
+
+本机研究记录、命令和下一步方案见[工具研究页](../../../../tools/playwright-cli/README.md)。
+
+### 安装决策
+- 在现有仓库里优先用 `npx --no-install playwright cli`，复用已安装且锁定的 Playwright，不做全局安装或依赖变更。
+- `playwright-cli install --skills` **NOT RUN**；本轮不向 `.agents/skills`、`.claude/skills` 或用户目录写入文件。
+- 已按批准方案完成本机 E1 Quick Start；只用可重置 Demo 和非持久会话。工具研究页记录实际命令、Run ID、退出码和证据。
 
 ## 4. 第一个可复现的 Quick Start
-- **Given**：本地 Demo 已初始化、测试账号/数据已重置。
-- **When**：使用 `Playwright CLI + Skill` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
-- **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
-- 待补：逐条安装命令、操作步骤、关键配置、预期输出、失败排查图。
+- **本机实测：PASS**，Playwright CLI 1.65.1、bundled headless Chromium；Run ID `e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71`。
+- 在仓库根目录启动合成 Demo：
+
+  ```bash
+  node scripts/start-e1-demo.mjs --test-mode
+  ```
+
+- 另开终端执行下面的浏览器操作。实际 Run 使用了唯一 ID 和非持久 `pwcli-...` 会话；这里缩短 session 名称以便阅读：
+
+  ```bash
+  npx --no-install playwright cli -s=e1-smoke open "http://127.0.0.1:4179/?run_id=<run_id>"
+  npx --no-install playwright cli -s=e1-smoke snapshot --filename=e1-100.md
+  npx --no-install playwright cli -s=e1-smoke screenshot --filename=e1-100.png
+  npx --no-install playwright cli -s=e1-smoke select "#cart-scenario" E1-99
+  npx --no-install playwright cli -s=e1-smoke snapshot --filename=e1-99.md
+  npx --no-install playwright cli -s=e1-smoke screenshot --filename=e1-99.png
+  npx --no-install playwright cli -s=e1-smoke requests --filter /api/checkout/quote
+  npx --no-install playwright cli -s=e1-smoke response-body 4 > e1-100-quote.json
+  npx --no-install playwright cli -s=e1-smoke response-body 7 > e1-99-quote.json
+  npx --no-install playwright cli -s=e1-smoke console error
+  npx --no-install playwright cli -s=e1-smoke close
+  ```
+
+  `requests` 显示报价请求编号与 HTTP 状态；要读取并保存报价 JSON 和 `quote_id`，还需执行 `response-body <编号>` 并重定向到文件。本次两个请求编号是 4 和 7，均返回 HTTP 201；新 Run 应以 `requests` 输出的编号为准。
+
+- 把浏览器响应里的 `run_id + quote_id` 传给本机只读 Oracle：
+
+  ```bash
+  curl --get --data-urlencode "run_id=<run_id>" \
+    --data-urlencode "seed_id=e1-threshold" \
+    --data-urlencode "user_id=user_e1" \
+    --data-urlencode "quote_id=<quote_id>" \
+    http://127.0.0.1:4179/__test/oracle/checkout
+  ```
+
+  ```mermaid
+  flowchart LR
+    A[打开本地页面和唯一 Run] --> B[读取 UI 金额]
+    B --> C[CLI 获取报价响应和 quote_id]
+    C --> D[本机只读 Oracle 按 Run 与 quote_id 查询]
+    D --> E[截图、响应和账本金额核对]
+  ```
+
+- 实测结果：
+
+  | 购物车 | UI 显示 | Oracle（小计 / 优惠 / 应付，分） | quote_id | 结果 |
+  |---|---|---|---|---|
+  | ¥100 | C20 已应用；应付 ¥80 | 10000 / 2000 / 8000 | `d60ce6eb-b8eb-41b0-850e-de005b0e15d7` | PASS |
+  | ¥99 | 未达到门槛；应付 ¥99 | 9900 / 0 / 9900 | `55ea2b6f-9c52-49fe-89ec-141826fbcd0a` | PASS |
+
+- 实际截图和页面快照保存在 [`evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/`](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/)。只用了合成 Run，没有创建订单、触发模拟支付、访问外部站点或上传截图。
+
+  ![¥100 购物车的 C20 报价结果](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png)
+
+  ![¥99 购物车未达到优惠门槛](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99.png)
+
+- 首轮发现页面没有 favicon 声明，浏览器访问 `/favicon.ico` 得到 404。已增加本地空图标声明，并补充回归检查；修复后 CLI 控制台为 0 errors。第一次失败和修复后成功的证据见[首次失败 Run](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/)及[通过的 Run](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/)。
 
 ## 5. 主案例：E1｜电商优惠券与下单
 - 示例业务规则：Demo：购物车小计达到 100 元时 C20 抵扣 20 元；99 元不得享受优惠；相同幂等键不能创建多个有效订单。
@@ -84,7 +144,10 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 待依据本版本官方文档与实测补充，不允许凭印象给出命令。
 
 ### Q4. 怎么保存证据？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+本机试验用 `snapshot --filename=...` 保存语义快照、`screenshot --filename=...` 保存 PNG、`requests` 查看请求状态，再用 `response-body <编号> > quote.json` 保存响应 JSON。页面截图不能替代报价账本；本案例再以 `run_id + quote_id` 查询只读 Oracle。当前试验只验证了本地文件保存，CI 产物归档方式仍待核验。
+
+### Q5. 如果启动时控制台出现 `/favicon.ico` 的 404 怎么办？
+首轮 CLI 运行报告 1 条错误。原因是页面没有声明 favicon，Chromium 会请求默认路径，而 E1 Demo 没有该路由。页面加入 `<link rel="icon" href="data:," />` 后，UI 回归先按原状失败、修复后通过；CLI 复跑的控制台显示 0 errors。证据见首次失败 Run 和修复后的 Run 记录。这个修复只消除了演示页的浏览器噪音，不改变优惠券业务逻辑。
 
 ## 10. 常见失败与排查
 - 安装/版本不一致、浏览器启动失败、会话丢失、测试数据污染、元素变化/模型误判。
@@ -99,12 +162,14 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 给出**适用性判断**，而不是无证据的排名。区分：新手尝试、已有回归框架、复杂视觉组件、研究型 Agent 试验。
 
 ## 13. 写作验收与证据清单
-- [ ] 官方版本/命令/兼容矩阵已核对，标注核对日期与固定版本。
-- [ ] Quick Start 本机复现成功，包含安装/截图/日志。
-- [ ] 主案例有前后状态 + 业务 Oracle；如果没有运行，明确写「未实测」。
+- [x] 官方版本/命令/兼容矩阵已核对，标注核对日期与固定版本。
+- [x] Quick Start 本机复现成功，包含命令、截图、网络响应与 Oracle 日志。
+- [x] 主案例已有 99/100 状态与对应业务 Oracle；其它场景仍标记未实测。
 - [ ] 至少 3 条 FAQ + 1 个进阶用例；避免夸大工具自主发现 Bug 的能力。
-- [ ] `status` 从 `outline` 改 `draft`，复核与实测后才改 `published`。
+- [x] 状态为 `draft / unverified`；Technical、QA、Editorial Review 与人工批准尚未完成。
 
 ## 参考
-- https://github.com/microsoft/playwright-cli
-- 业务契约：`content/blog/cases/E1-电商优惠券与下单.md`（以本仓库 `contracts/cases/E1.yaml` 中待审批的模拟业务规则为准）。
+- [Playwright CLI 官方 README](https://github.com/microsoft/playwright-cli)
+- [Playwright CLI Releases](https://github.com/microsoft/playwright-cli/releases)
+- [`@playwright/cli` package.json](https://github.com/microsoft/playwright-cli/blob/main/package.json)
+- 业务契约：`content/blog/cases/E1-电商优惠券与下单.md`（本案例只依据 `contracts/cases/E1.yaml` 已批准的明确合成规则；未决项不推断）。

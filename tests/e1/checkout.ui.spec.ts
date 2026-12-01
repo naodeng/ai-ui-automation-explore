@@ -6,6 +6,18 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { ensureEvidenceDirectory, newRunId, resetRun } from "./support.ts";
 
+test("E1 declares a local empty favicon to avoid the browser's default 404 request", async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "确认订单" })).toBeVisible();
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "data:,");
+  expect(consoleErrors).toEqual([]);
+});
+
 function sourceCommit(): string {
   if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA;
   const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: process.cwd(), encoding: "utf8" }).trim();

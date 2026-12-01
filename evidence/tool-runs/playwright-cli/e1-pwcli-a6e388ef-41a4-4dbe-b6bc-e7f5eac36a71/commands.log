@@ -1,0 +1,203 @@
+$ curl -fsS http://127.0.0.1:4179/health
+{"status":"ok","case_id":"E1","environment":"isolated_local_demo"}exit_code=0
+$ bash -c node\ --version\ \&\&\ npm\ --version
+v26.13.1
+11.20.0
+exit_code=0
+$ npx --no-install playwright cli --version
+Version 1.65.1
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 open http://127.0.0.1:4179/\?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71
+### Browser `pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71` opened with pid 78272.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4179/?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71');
+```
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-01T03-59-30-422Z.yml)
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 eval $'() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-100" && state.subtotal === "¥100.00" && state.payable === "80.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for E1-100 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})'
+### Result
+{
+  "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+  "sku_id": "E1-100",
+  "subtotal": "¥100.00",
+  "discount": "− ¥20.00",
+  "payable": "80.00",
+  "coupon_state": "已应用"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-100" && state.subtotal === "¥100.00" && state.payable === "80.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for E1-100 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})');
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 snapshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100-snapshot.md
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+### Snapshot
+- [Snapshot](evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100-snapshot.md)
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png
+### Result
+- [Screenshot of viewport](evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png
+await page.screenshot({
+  path: 'evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 requests --filter /api/checkout/quote
+### Result
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+
+Note: 2 static requests not shown, run with --static option to see them.
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 console error
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 select \#cart-scenario E1-99
+### Ran Playwright code
+```js
+await page.locator('#cart-scenario').selectOption('E1-99');
+```
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-01T03-59-34-133Z.yml)
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 eval $'() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-99" && state.subtotal === "¥99.00" && state.payable === "99.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for E1-99 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})'
+### Result
+{
+  "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+  "sku_id": "E1-99",
+  "subtotal": "¥99.00",
+  "discount": "− ¥0.00",
+  "payable": "99.00",
+  "coupon_state": "未达到门槛"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-99" && state.subtotal === "¥99.00" && state.payable === "99.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for E1-99 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})');
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 snapshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99-snapshot.md
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+### Snapshot
+- [Snapshot](evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99-snapshot.md)
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99.png
+### Result
+- [Screenshot of viewport](evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99.png
+await page.screenshot({
+  path: 'evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 requests --filter /api/checkout/quote
+### Result
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+7. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+
+Note: 2 static requests not shown, run with --static option to see them.
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 console error
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 request 4
+### Result
+#4 [POST] http://127.0.0.1:4179/api/checkout/quote
+
+  General
+    status:    [201] Created
+    duration:  4ms
+    type:      fetch
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua-platform: "macOS"
+    referer: <empty>
+    user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+    sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+    content-type: application/json
+    sec-ch-ua-mobile: ?0
+
+  Response headers
+    transfer-encoding: chunked
+    content-security-policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+    cache-control: no-store
+    connection: keep-alive
+    x-content-type-options: nosniff
+    referrer-policy: no-referrer
+    keep-alive: timeout=5
+    date: Tue, 01 Dec 2026 03:59:30 GMT
+    content-type: application/json; charset=utf-8
+
+Run `request-body 4` to read the request body.
+Run `response-body 4` to read the response body.
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 request 7
+### Result
+#7 [POST] http://127.0.0.1:4179/api/checkout/quote
+
+  General
+    status:    [201] Created
+    duration:  1ms
+    type:      fetch
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua-platform: "macOS"
+    referer: <empty>
+    user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+    sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+    content-type: application/json
+    sec-ch-ua-mobile: ?0
+
+  Response headers
+    transfer-encoding: chunked
+    content-security-policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+    cache-control: no-store
+    connection: keep-alive
+    x-content-type-options: nosniff
+    referrer-policy: no-referrer
+    keep-alive: timeout=5
+    date: Tue, 01 Dec 2026 03:59:34 GMT
+    content-type: application/json; charset=utf-8
+
+Run `request-body 7` to read the request body.
+Run `response-body 7` to read the response body.
+exit_code=0
+
+Additional browser and oracle commands after request summaries:
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 response-body 4 > evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/100-quote-response.json
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 response-body 7 > evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/99-quote-response.json
+exit_code=0
+$ curl -fsS --get --data-urlencode 'run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71' --data-urlencode seed_id=e1-threshold --data-urlencode user_id=user_e1 --data-urlencode quote_id=d60ce6eb-b8eb-41b0-850e-de005b0e15d7 http://127.0.0.1:4179/__test/oracle/checkout > evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/oracle-100.json
+exit_code=0
+$ curl -fsS --get --data-urlencode 'run_id=e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71' --data-urlencode seed_id=e1-threshold --data-urlencode user_id=user_e1 --data-urlencode quote_id=55ea2b6f-9c52-49fe-89ec-141826fbcd0a http://127.0.0.1:4179/__test/oracle/checkout > evidence/tool-runs/playwright-cli/e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71/oracle-99.json
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71 close
+exit_code=0
+
+Collection wrapper note: one wrapper stopped with exit code 2 while extracting quote_id from the request summary, which intentionally omits response bodies. The two CLI runs had succeeded; response-body 4 and 7 supplied the quote IDs, and the local read-only Oracle checks then passed.

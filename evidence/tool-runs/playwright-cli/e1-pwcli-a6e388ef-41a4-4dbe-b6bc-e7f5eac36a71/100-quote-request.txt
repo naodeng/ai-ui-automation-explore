@@ -1,0 +1,30 @@
+### Result
+#4 [POST] http://127.0.0.1:4179/api/checkout/quote
+
+  General
+    status:    [201] Created
+    duration:  4ms
+    type:      fetch
+    mimeType:  application/json
+
+  Request headers
+    sec-ch-ua-platform: "macOS"
+    referer: <empty>
+    user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+    sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+    content-type: application/json
+    sec-ch-ua-mobile: ?0
+
+  Response headers
+    transfer-encoding: chunked
+    content-security-policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+    cache-control: no-store
+    connection: keep-alive
+    x-content-type-options: nosniff
+    referrer-policy: no-referrer
+    keep-alive: timeout=5
+    date: Tue, 01 Dec 2026 03:59:30 GMT
+    content-type: application/json; charset=utf-8
+
+Run `request-body 4` to read the request body.
+Run `response-body 4` to read the response body.

@@ -1,0 +1,4 @@
+### Result
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+
+Note: 2 static requests not shown, run with --static option to see them.

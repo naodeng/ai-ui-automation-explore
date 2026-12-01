@@ -1,0 +1,6 @@
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial-snapshot.md)

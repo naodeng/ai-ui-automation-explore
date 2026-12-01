@@ -1,0 +1,67 @@
+$ curl -fsS http://127.0.0.1:4179/health
+{"status":"ok","case_id":"E1","environment":"isolated_local_demo"}exit_code=0
+$ npx --no-install playwright cli --version
+Version 1.65.1
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 open http://127.0.0.1:4179/\?run_id=e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3
+### Browser `pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3` opened with pid 64009.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4179/?run_id=e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3');
+```
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-01T03-53-42-369Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-01T03-53-42-246Z.log#L1
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 eval $'() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-100" && state.subtotal === "¥100.00" && state.payable === "80.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for initial E1-100 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})'
+### Result
+{
+  "run_id": "e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3",
+  "sku_id": "E1-100",
+  "subtotal": "¥100.00",
+  "discount": "− ¥20.00",
+  "payable": "80.00",
+  "coupon_state": "已应用"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-100" && state.subtotal === "¥100.00" && state.payable === "80.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for initial E1-100 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})');
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 snapshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial-snapshot.md
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial-snapshot.md)
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial.png
+### Result
+- [Screenshot of viewport](evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial.png
+await page.screenshot({
+  path: 'evidence/tool-runs/playwright-cli/e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3/100-initial.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 requests --filter /api/checkout/quote
+### Result
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+
+Note: 2 static requests not shown, run with --static option to see them.
+exit_code=0
+$ npx --no-install playwright cli -s=pwcli-e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3 console error
+### Result
+Total messages: 1 (Errors: 1, Warnings: 0)
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4179/favicon.ico:0
+exit_code=0

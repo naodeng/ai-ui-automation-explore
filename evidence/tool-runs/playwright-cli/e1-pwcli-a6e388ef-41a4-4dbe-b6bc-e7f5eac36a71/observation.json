@@ -1,0 +1,75 @@
+{
+  "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+  "case_id": "E1",
+  "rule_id": "E1-R01",
+  "contract_version": "1.0-demo",
+  "tool": "Playwright CLI",
+  "playwright_version": "1.65.1",
+  "browser": "bundled headless Chromium 158.0.0.0",
+  "environment": "local synthetic Demo at 127.0.0.1:4179",
+  "started_at": "2026-12-01T03:59:28.704Z",
+  "ended_at": "2026-12-01T04:02:19.364Z",
+  "status": "PASS",
+  "browser_console_errors": 0,
+  "orders_created": false,
+  "payment_attempted": false,
+  "external_targets_visited": false,
+  "collection_note": "A first collection wrapper exited 2 because the request summary omits response bodies. The CLI actions succeeded; response-body 4 and 7 were then captured separately and correlated to the Oracle.",
+  "evidence": [
+    "100.png",
+    "100-snapshot.md",
+    "100-ui-state.txt",
+    "100-requests.txt",
+    "100-quote-response.json",
+    "oracle-100.json",
+    "99.png",
+    "99-snapshot.md",
+    "99-ui-state.txt",
+    "99-requests.txt",
+    "99-quote-response.json",
+    "oracle-99.json",
+    "100-console.txt",
+    "99-console.txt",
+    "commands.log"
+  ],
+  "checks": [
+    {
+      "sku_id": "E1-100",
+      "quote_id": "d60ce6eb-b8eb-41b0-850e-de005b0e15d7",
+      "browser_quote_id": "d60ce6eb-b8eb-41b0-850e-de005b0e15d7",
+      "ui": {
+        "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+        "sku_id": "E1-100",
+        "subtotal": "¥100.00",
+        "discount": "− ¥20.00",
+        "payable": "80.00",
+        "coupon_state": "已应用"
+      },
+      "oracle": {
+        "subtotal_cents": 10000,
+        "discount_cents": 2000,
+        "payable_cents": 8000
+      },
+      "status": "PASS"
+    },
+    {
+      "sku_id": "E1-99",
+      "quote_id": "55ea2b6f-9c52-49fe-89ec-141826fbcd0a",
+      "browser_quote_id": "55ea2b6f-9c52-49fe-89ec-141826fbcd0a",
+      "ui": {
+        "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+        "sku_id": "E1-99",
+        "subtotal": "¥99.00",
+        "discount": "− ¥0.00",
+        "payable": "99.00",
+        "coupon_state": "未达到门槛"
+      },
+      "oracle": {
+        "subtotal_cents": 9900,
+        "discount_cents": 0,
+        "payable_cents": 9900
+      },
+      "status": "PASS"
+    }
+  ]
+}

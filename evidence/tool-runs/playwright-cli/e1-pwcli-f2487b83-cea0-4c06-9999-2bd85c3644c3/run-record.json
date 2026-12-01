@@ -1,0 +1,12 @@
+{
+  "run_id": "e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3",
+  "case_id": "E1",
+  "tool": "Playwright CLI 1.65.1",
+  "environment": "E1 synthetic local Demo at 127.0.0.1:4179",
+  "scope": "Initial 100-unit state only; run stopped after a browser console error was found.",
+  "status": "FAIL",
+  "browser_console_errors": 1,
+  "finding": "The page did not declare a favicon, so the browser requested /favicon.ico and received HTTP 404.",
+  "follow_up": "Fixed by declaring a local empty favicon in the page head; reproduced RED/GREEN with the E1 UI regression test and confirmed zero console errors in the passing run e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71.",
+  "evidence": ["100-initial.png", "100-initial-snapshot.md", "console-error.log", "commands.log"]
+}
