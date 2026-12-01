@@ -66,7 +66,7 @@ Evidence:
 
 - Named in-memory CLI sessions were isolated: the second session got its own Run ID, empty localStorage, and fresh C20 state; the original session retained its prior state.
 - With the standard `npm run dev` server, two `npm run demo:reset` executions returned the same initial-state checksum; the Oracle showed no quotes, orders, or events and C20 available.
-- A reset mismatch was reproduced twice under `--test-mode`: that mode writes `.local/e1-test-control-token`, while the reset helper reads `.local/e1-control-token`. The reset failed before modifying Run state. Use standard `npm run dev` for the documented reset workflow; evidence and explanation are in [the mismatch note](../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md).
+- Test-mode reset support now uses the explicit `npm run demo:reset -- --test-mode` flag to select `.local/e1-test-control-token`; default reset still reads `.local/e1-control-token`, with no implicit fallback. A unit regression and a real synthetic E1 run verified two successful resets with the same checksum and an empty Oracle. Before/after logs are in [the mismatch and fix note](../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md).
 
 ### Trace and action recording
 

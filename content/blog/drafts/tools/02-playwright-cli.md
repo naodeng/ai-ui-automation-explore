@@ -82,7 +82,7 @@ curl -fsS --get \
   http://127.0.0.1:4179/__test/oracle/checkout
 ```
 
-停止服务时在启动终端按 Ctrl+C。这个仓库的标准 Reset 命令应配合 `npm run dev` 使用；测试模式下的令牌文件名不同，现有 Reset helper 无法读取它，详见 FAQ。
+停止服务时在启动终端按 Ctrl+C。标准启动方式 `npm run dev` 配合默认 Reset 参数；如果服务以 `--test-mode` 启动，Reset 命令也要显式传入 `--test-mode`，详见 FAQ。
 
 ### 流程与证据
 
@@ -162,7 +162,7 @@ await page.getByRole('button', { name: '创建沙盒订单' }).click();
 - **动作录制：PASS。** CLI 记录了创建沙盒订单的点击，并输出语义 Playwright 定位代码；转换为持续测试 **NOT RUN**。
 - **Trace/网络记录：PASS。** CLI 保存了原始 Trace、network 和 stacks 记录；Trace Viewer 导入与回放 **NOT RUN**。
 - **独立视觉模型评估：NOT RUN。** 本轮截图仅本地审阅，没有发送给 Provider。
-- **复位测试模式状态：失败记录。** 用 `--test-mode` 启动时，Reset helper 读取不到测试令牌；改用标准 `npm run dev` 后 Reset 路径通过。具体现象见 FAQ 和运行证据。
+- **测试模式 Reset：PASS。** 初次运行发现 Reset helper 不认识测试令牌；现已增加显式 `--test-mode` 选项。该模式连续两次重置得到相同状态哈希，Oracle 确认 Run 为空且 C20 可用；默认模式仍使用标准令牌。修复前后记录见[Reset 缺陷与验证](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md)。
 
 ## 9. FAQ：这轮碰到的问题怎么处理？
 
@@ -176,7 +176,19 @@ await page.getByRole('button', { name: '创建沙盒订单' }).click();
 
 ### Q3. `--test-mode` 下为什么 `npm run demo:reset` 失败？
 
-实测两次都因找不到 `.local/e1-control-token` 而退出码 1。测试模式写入的是 `.local/e1-test-control-token`，而现有 Reset helper 读取标准令牌，所以 Reset 没有执行、Run 状态也未改变。本文 Quick Start 使用标准启动 `npm run dev`；在该模式下两次 Reset 均退出码 0，初始状态校验和哈希一致。保留的失败输出、修复路径及 Oracle 证据见 [Reset 对照记录](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md)。
+最初两次尝试都因只读取 `.local/e1-control-token` 而失败；测试模式实际写入 `.local/e1-test-control-token`。现在 Reset CLI 提供显式参数：
+
+```bash
+node scripts/start-e1-demo.mjs --test-mode
+```
+
+在另一个终端运行：
+
+```bash
+npm run demo:reset -- --test-mode --case E1 --seed e1-threshold --run-id e1-test-run
+```
+
+在本地合成 Demo 上，两次测试模式 Reset 均退出码 0、状态哈希一致；只读 Oracle 显示无报价、无订单、无账本事件，C20 可用。默认模式仍用 `npm run dev` 和不带 `--test-mode` 的 Reset 命令。测试验证、失败前后输出及 Oracle 见 [Reset 缺陷与验证](../../../../evidence/tool-runs/playwright-cli/e1-pwcli-followup-20261201/test-mode-reset-mismatch.md)。
 
 ### Q4. Console 出现 “Failed to load resource” 就是页面坏了吗？
 
