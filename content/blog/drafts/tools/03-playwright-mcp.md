@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；一次 Codex CLI 临时工具可见性检查未通过。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`；M1 实战部分仍待安全门槛和单独批准。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；首次 Codex CLI 临时工具可见性检查未通过。新建临时 `CODEX_HOME` 后已本机核验只配置 Playwright 与 `browser_snapshot` 白名单，但该环境未登录，尚未重试模型请求。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -60,15 +60,19 @@ flowchart LR
   M[Playwright MCP server] -->|stdio smoke| B[Chromium about:blank]
   B -->|snapshot PASS| E[stdio 证据 JSON]
   M -.工具清单含有但未调用.-> U[browser-run-code-unsafe]
-  H[Codex CLI 临时请求] -->|过滤检查| F[visible [] · FAIL_OBSERVED]
-  F -.没有工具调用.-> D[M1 Demo NOT RUN]
+  H[首轮 Codex CLI 请求] -->|过滤检查| F[visible [] · FAIL_OBSERVED]
+  T[临时 CODEX_HOME] -->|mcp list 仅 1 个 Server；白名单精确| I[本机隔离配置 PASS]
+  I -.未登录；模型可见性 NOT RUN.-> D[M1 Demo NOT RUN]
+  F -.没有工具调用.-> D
 ```
 
 之后用 Codex CLI `0.171.0` 做了一次临时可见性检查，白名单只配置 `browser_snapshot`，模型返回 `{"visible": []}`，没有调用任何工具。`codex mcp list --json` 显示命令行覆盖与已有配置合并，仍保留了其它用户 MCP 项；名称未写入仓库证据。该轮可能让模型看到其它 MCP 工具描述，因此隔离条件不合格。本次过滤结果记为 `FAIL_OBSERVED`，不是过滤成功；Codex 下 MCP 是否启动及空结果根因仍未确认。详见[过滤检查记录](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)。
 
+随后在全新的临时 `CODEX_HOME` 中仅配置 Playwright MCP。`codex mcp list --json` 只返回 1 个 Server，`codex mcp get playwright --json` 的白名单精确为 `browser_snapshot`，本机隔离配置核验通过。但这个临时 home 未登录，也没有 API Key 环境变量；没有复制认证文件，因此没有发起第二次模型请求。官方 CLI 提供 `--ignore-user-config` 候选参数，可跳过用户配置并继续使用 `CODEX_HOME` 中认证；它在本机的实际 MCP 清单及自定义 Provider/模型影响尚未验证。[CLI 源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)。
+
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 修正临时配置，使本机 Host 仅加载 Playwright MCP，再查清为什么 `enabled_tools=["browser_snapshot"]` 返回空列表；不得加载其它用户 MCP，也不得改全局配置。
+1. 先选定同时保留认证且只加载 Playwright MCP 的临时 Host 方式；`--ignore-user-config` 是候选，但需先确认 Provider/模型影响及实际 `exec` MCP 清单。然后再复核为什么 `enabled_tools=["browser_snapshot"]` 曾返回空列表；不得加载其它用户 MCP，也不得改全局配置。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -129,13 +133,16 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 ### Q8. Codex 的工具白名单是否生效？
 本机 `0.171.0` 临时配置只白名单 `browser_snapshot`，可见性请求返回空列表，未发生工具调用。配置覆盖还合并了其它用户 MCP 项，因此这次隔离不合格；结果是 `FAIL_OBSERVED`，根因未确认，不能据此使用白名单执行 M1。
 
+### Q9. 为什么隔离配置没有马上重试？
+临时 `CODEX_HOME` 只包含 Playwright MCP，配置和白名单都已在本机核验；但新环境没有 Codex 登录态或 API Key。为避免复制认证文件，没有在该环境发模型请求。`--ignore-user-config` 可能保留现有认证，但它会跳过用户配置，Provider/模型和最终 MCP 清单还要先核实。
+
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。两项需跟进的观察是 `--help` 探查无输出，以及 Codex 白名单请求返回空工具列表；后者还受到配置隔离不充分影响。均未确认根因，按“Observed”记录，不声称已定位或修复。
+当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出、Codex 白名单请求返回空工具列表，以及隔离临时 home 缺少认证。前两项根因未确认；隔离配置已核验，实际模型过滤仍为 `NOT RUN`。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
 - 官方资料将 `browser_run_code_unsafe` 标记为 RCE 等价能力；Origin 过滤不影响 redirect，也不是安全边界。只连接获批的 Codex Host 与 localhost 合成 Demo，并在工具清单确认及宿主权限检查后再运行。
-- 原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。Codex 临时过滤请求返回空列表；配置覆盖仍合并其它用户 MCP 项，不能视为安全隔离。工具过滤验证通过前不连接 Demo。
+- 原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。首轮 Codex 请求返回空列表，配置覆盖仍合并其它用户 MCP 项；独立临时 `CODEX_HOME` 的 MCP 清单只含 Playwright，但未登录。实际模型工具可见性未验证前不连接 Demo。
 - 默认 Profile 会持久化登录状态；候选配置用 `--isolated`，不得使用个人 Profile 或 Extension 连接。
 - Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
 - 遥测和本机实际外发流量尚未验证，不能声称零遥测。
@@ -148,7 +155,8 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
 - [x] 临时 Codex CLI 可见性请求结果与隔离限制已记录；结果为 `FAIL_OBSERVED`，根因未确认。
-- [ ] Codex Host 工具过滤和权限边界待验证；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
+- [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于没有登录，未进行模型请求。
+- [ ] Codex Host 实际工具可见性和权限边界待验证；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
 ## 参考
@@ -162,5 +170,6 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [Codex MCP 工具过滤实现](https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/tools.rs)
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
 - [本机 Codex CLI 工具过滤检查](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)
+- [Codex CLI `--ignore-user-config` 参数源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)
 - 研究记录：[`tools/playwright-mcp/research-2026-12-01.md`](../../../../tools/playwright-mcp/research-2026-12-01.md)
 - 业务契约：[`contracts/cases/M1.yaml`](../../../../contracts/cases/M1.yaml)，只采用 `approved_for_demo` 中明确规则；`unknowns_to_approve` 保持范围外。

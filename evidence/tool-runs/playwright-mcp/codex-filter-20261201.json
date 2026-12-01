@@ -52,6 +52,28 @@
     "finding": "The inline mcp_servers table merged with existing configuration instead of replacing it. Other server names and count are intentionally not recorded. Their tool definitions may have been visible during the model request; exact exposure was not confirmed.",
     "global_config_changed": false
   },
+  "follow_up_local_isolation": {
+    "method": "Fresh temporary CODEX_HOME with a minimal config.toml",
+    "temporary_home": "/private/tmp/codex-pwmcp.MuL9lJ",
+    "mcp_list_exit_code": 0,
+    "configured_server_count": 1,
+    "only_playwright_configured": true,
+    "mcp_get_allowlist_exact": true,
+    "enabled_tools": ["browser_snapshot"],
+    "global_config_changed": false,
+    "authentication": {
+      "codex_login_status": "NOT_LOGGED_IN",
+      "openai_api_key_env_present": false,
+      "codex_api_key_env_present": false,
+      "credentials_copied": false
+    },
+    "model_request": "NOT_RUN; isolated home has no authentication"
+  },
+  "candidate_authenticated_isolation_route": {
+    "codex_exec_ignore_user_config_flag_present": true,
+    "behavior_tested": false,
+    "risk": "Ignoring the user config may change the configured provider or model; the effective MCP roster for exec has not been verified with this flag."
+  },
   "root_cause": "NOT_CONFIRMED. The empty tool list is consistent with the public enabled_tools issue, but server startup and filtered tool inventory were not directly captured from Codex runtime logs.",
   "sandbox_attempt": {
     "status": "BLOCKED_BEFORE_MODEL_REQUEST",
