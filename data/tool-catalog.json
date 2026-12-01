@@ -42,7 +42,7 @@
     "limits": "MCP Server 不是安全边界，部分工具可能允许任意代码执行",
     "article": "content/blog/drafts/tools/03-playwright-mcp.md",
     "prompt": "prompts/blog/tools/03-playwright-mcp.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 4,

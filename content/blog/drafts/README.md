@@ -4,7 +4,7 @@
 
 | 子目录 | 文件数 | 当前状态 |
 |---|---:|---|
-| [`tools/`](tools/) | 24 | 22 篇 `outline`；Playwright Test 与 Playwright CLI 2 篇 `draft / unverified` |
+| [`tools/`](tools/) | 24 | 21 篇 `outline`；Playwright Test、Playwright CLI 与 Playwright MCP 3 篇 `draft / unverified` |
 | [`series/`](series/) | 1 | `draft`，历史三案例长文，未重新核验 |
 | [`practices/`](practices/) | 3 | `draft`，A/B/C 三条技术路线长文，未实测 |
 
@@ -12,4 +12,4 @@
 
 方案 C 草稿先按 `draft / unverified` 保留。自主 Agent 实测延后到 MVP v0.1–v0.3 的全部功能和验收完成后，再单独审批启动；当前的可选 OrbStack 隔离实验不计作 P5 实测。
 
-从 [24 篇工具文章索引](../editorial/02-全工具目录.md) 选择工具，从 `prompts/blog/tools/` 对应的 Prompt 开始逐篇写作。Playwright Test 草稿基于 P3 的本地 E1/M1/S1 回归与 Oracle 证据；Playwright CLI 草稿现依据本地 E1-R01–R04 的 CLI 运行、截图和只读 Oracle 证据。两篇均未经过 QA/编辑 Review 或人工定稿。其他工具文章仍保持提纲状态。 `archive/` 中相同主题的原始文章是历史资料，不应继续编辑。
+从 [24 篇工具文章索引](../editorial/02-全工具目录.md) 选择工具，从 `prompts/blog/tools/` 对应的 Prompt 开始逐篇写作。Playwright Test 草稿基于 P3 的本地 E1/M1/S1 回归与 Oracle 证据；Playwright CLI 草稿依据本地 E1-R01–R04 的 CLI 运行、截图和只读 Oracle 证据；Playwright MCP 草稿记录了固定版本的独立 stdio 握手、工具清单和隔离浏览器启动。三篇均未经过 QA/编辑 Review 或人工定稿。其他工具文章仍保持提纲状态。`archive/` 中相同主题的原始文章是历史资料，不应继续编辑。

@@ -26,7 +26,7 @@
 - `docs/lab/`：前一版 21 篇实施细化方案，仍可作为参考
 - `demos/`：E1、M1、S1 合成 Demo 可运行；S1 队列语义、生产级并发和负载行为不在范围内
 - `tools/`：24 个工具独立研究目录，目前为研究计划
-- `content/blog/drafts/tools/`：24 篇工具文章，其中 22 篇为详细骨架，Playwright Test 与 Playwright CLI 为 **draft / unverified**
+- `content/blog/drafts/tools/`：24 篇工具文章，其中 21 篇为详细骨架，Playwright Test、Playwright CLI 与 Playwright MCP 三篇为 **draft / unverified**
 - `content/blog/drafts/series/`：原有三案例长文草稿（unverified）
 - `content/blog/drafts/practices/`：方案 A/B/C 三篇长文草稿（unverified）
 - `content/blog/editorial/`：选题、深度、顺序与文章门禁

@@ -1,18 +1,20 @@
 # Playwright MCP
 
-**状态：官方资料核验完成；在线安装、Codex Host 注册与本地 Demo 实测均 NOT RUN，等待人工批准。**
+**状态：官方资料核验与独立 stdio 启动实测完成；Codex Host 注册和本地 Demo 实测 NOT RUN。**
 
 - 核查日期：2026-12-01
 - 官方发布：`@playwright/mcp@0.0.86`（核查时 GitHub Releases 标为 Latest）；Node.js `>=20`；`Apache-2.0`。
-- 依赖风险：v0.0.86 tag 把 Playwright 依赖固定到 `1.66.0-alpha-2026-11-18`。获批安装后要确认发布包依赖并验证浏览器可用性。
-- 本机：Node.js `v26.13.1`、npm `11.20.0`；仓库没有安装该包。`codex mcp add --help` 可用；Codex Desktop 的配置发现与启动尚未验证。
+- 实际运行：`npx --yes @playwright/mcp@0.0.86 --browser chromium --headless --isolated`。临时 stdio 验证器完成 `2025-06-18` MCP 握手、`tools/list` 和 `about:blank` 浏览器快照；共返回 25 个工具。证据：[stdio-smoke-20261201.json](../../evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json)。
+- 依赖风险：本机 npm cache 确认 v0.0.86 使用 Playwright 与 `playwright-core@1.66.0-alpha-2026-11-18`。包只进入 npm cache，没有加入项目依赖。
+- 本机：Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`；未修改全局 Codex 配置。独立 stdio 验证不代表 Codex CLI / Desktop 已注册或工作。
 - 遥测：**UNVERIFIED**。官方资料不足以证明没有遥测。
-- 安全重点：默认 headed 且使用持久 Profile；候选实测配置使用 `--headless --isolated`。`browser_run_code_unsafe` 等同 RCE；origin 过滤只是便利护栏，不能替代宿主权限边界。
+- 安全重点：实测工具清单含 `browser_evaluate` 与 `browser_run_code_unsafe`，均未调用。`browser_run_code_unsafe` 等同 RCE；origin 过滤只是便利护栏，不能替代宿主权限边界。Codex 虽提供工具白名单/黑名单，但本机实际过滤效果尚未验证；公开问题报告记录了旧 CLI 版本的白名单问题。
+- 未实测：Codex Host 启动与工具过滤、M1 页面操作与 Oracle、外发流量、截图/Trace。
 - 研究记录：[官方资料与安装准备](research-2026-12-01.md)
-- 规范文章：[Playwright MCP 草稿](../../content/blog/drafts/tools/03-playwright-mcp.md)，仍为 `outline`。
+- 规范文章：[Playwright MCP 草稿](../../content/blog/drafts/tools/03-playwright-mcp.md)，已推进到 `draft / unverified`；没有 M1 业务实测结论。
 
 ## 下一步门槛
 
-1. 人工批准后，固定版本安装到 npm cache 并验证 MCP 握手、工具清单与本机浏览器启动；不加入项目运行时依赖，不修改用户全局 Codex 配置。
-2. 上述启动与权限边界核验完成后，再单独批准在 M1 本地合成 Demo 上运行授权路径。
+1. 先在不持久化全局配置的前提下核验 Codex Host 的工具过滤；必须确认 `browser_run_code_unsafe` 等高权限工具未暴露，且只启用本轮必需能力。Codex CLI `0.171.0` 的本机过滤行为尚未测试，公开的 [`enabled_tools` 问题 #47102](https://github.com/openai/codex/issues/47102) 记录了旧版本问题。
+2. 工具过滤和宿主权限边界通过后，再单独批准在 M1 本地合成 Demo 上运行授权路径。
 3. 只使用已批准的 M1 规则、固定 Seed/Fake Clock 与只读 Oracle；未知规则保持范围外。E1/S1 仅作为适用性迁移，不推断 S1 排队语义。

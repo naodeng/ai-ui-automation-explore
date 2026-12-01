@@ -1,7 +1,7 @@
 ﻿序号,工具,文章类型,技术分类,优先级,主案例,文章位置,状态
 1,Playwright Test,完整篇,自动化测试基础,P0,E1,articles/01-playwright-test.md,outline
 2,Playwright CLI + Skill,完整篇,Agent 浏览器执行,P0,E1,articles/02-playwright-cli.md,outline
-3,Playwright MCP,完整篇,Agent 浏览器执行,P0,M1,articles/03-playwright-mcp.md,outline
+3,Playwright MCP,完整篇,Agent 浏览器执行,P0,M1,articles/03-playwright-mcp.md,draft
 4,Vercel agent-browser,完整篇,Agent 浏览器执行,P0,E1,articles/04-agent-browser.md,outline
 5,Codex Computer Use / Browser Use,专题篇,宿主视觉与桌面操作,P0,M1,articles/05-codex-computer-use.md,outline
 6,ego-lite / ego-browser Skill,完整篇,Agent 共享浏览器,P0,M1,articles/06-ego-lite.md,outline
