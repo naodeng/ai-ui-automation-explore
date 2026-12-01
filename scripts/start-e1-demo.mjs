@@ -37,8 +37,14 @@ const child = spawn(process.execPath, [resolve(projectRoot, "demos/ecommerce-che
   stdio: "inherit",
 });
 
+// npm/终端可能重复转发停止信号；每种信号只转发一次，并允许后续信号升级停止。
+const forwardedSignals = new Set();
 for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.once(signal, () => child.kill(signal));
+  process.on(signal, () => {
+    if (forwardedSignals.has(signal)) return;
+    forwardedSignals.add(signal);
+    child.kill(signal);
+  });
 }
 
 child.once("error", async (error) => {

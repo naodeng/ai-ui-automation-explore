@@ -1,0 +1,16 @@
+### Result
+3. [GET] http://127.0.0.1:4179/api/cart?run_id=e1-pwcli-followup-20261201 => [200] OK
+4. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+5. [POST] http://127.0.0.1:4179/api/orders => [201] Created
+6. [POST] http://127.0.0.1:4179/api/orders => [200] OK
+7. [POST] http://127.0.0.1:4179/api/orders/99bca145-95fd-497f-90a3-1e6b23dec699/cancel => [200] OK
+8. [POST] http://127.0.0.1:4179/api/orders/99bca145-95fd-497f-90a3-1e6b23dec699/cancel => [200] OK
+9. [POST] http://127.0.0.1:4179/api/orders/99bca145-95fd-497f-90a3-1e6b23dec699/simulate-payment => [409] Conflict
+10. [GET] http://127.0.0.1:4179/api/cart?run_id=e1-pwcli-followup-20261201 => [200] OK
+11. [POST] http://127.0.0.1:4179/api/checkout/quote => [201] Created
+12. [POST] http://127.0.0.1:4179/api/orders => [201] Created
+13. [POST] http://127.0.0.1:4179/api/orders/a3d1b7f1-0b7a-427e-bd33-02b41cf41b1c/simulate-payment => [200] OK
+14. [POST] http://127.0.0.1:4179/api/orders/a3d1b7f1-0b7a-427e-bd33-02b41cf41b1c/simulate-payment => [200] OK
+15. [POST] http://127.0.0.1:4179/api/orders/a3d1b7f1-0b7a-427e-bd33-02b41cf41b1c/cancel => [409] Conflict
+
+Note: 2 static requests not shown, run with --static option to see them.

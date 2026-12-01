@@ -1,0 +1,1 @@
+{"case_id":"E1","run_id":"e1-pwcli-visual-20261201","seed_id":"e1-threshold","user_id":"user_e1","order_id":"81ef8f73-5c8d-410e-9ec4-8b92dc9bc525","quote_id":"e390ba57-cfcd-42cb-9000-4246ed356b6a","idempotency_key":"55c09f66-6c21-49a8-97ea-7b452b7ba034","status":"sandbox_created","payable_cents":8000,"created_at":"2026-11-23T10:00:00Z","rule_ids":["E1-R02","E1-R03","E1-R04"]}

@@ -1,0 +1,54 @@
+{
+  "run_id": "e1-pwcli-visual-20261201",
+  "date": "2026-12-01",
+  "status": "PASS",
+  "executor": "Playwright CLI via Playwright 1.65.1",
+  "browser": "bundled Chromium headless; named in-memory session",
+  "environment": "standard npm run dev; local synthetic E1 Demo at 127.0.0.1:4179",
+  "seed_id": "e1-threshold",
+  "fake_clock": "2026-11-23T10:00:00Z",
+  "scope": [
+    "E1-R02 order payable equals quote payable",
+    "E1-R03 identical create-order request returns the original order",
+    "E1-R04 cancellation releases C20 for reuse and simulated payment marks it sandbox_redeemed",
+    "clean CLI screenshots for the quote and order lifecycle"
+  ],
+  "orders": [
+    { "order_id": "120e4d15-4865-4a26-bbe8-05b12ef1c293", "status": "cancelled", "payable_cents": 8000 },
+    { "order_id": "81ef8f73-5c8d-410e-9ec4-8b92dc9bc525", "status": "sandbox_paid", "payable_cents": 8000 }
+  ],
+  "coupon_status": "sandbox_redeemed",
+  "coupon_ledger_event_counts": {
+    "discount_applied_to_quote": 2,
+    "reserved_for_sandbox_order": 2,
+    "released_after_cancellation": 1,
+    "sandbox_redeemed_after_payment": 1
+  },
+  "console_errors": 0,
+  "screenshots": [
+    "01-quote.png",
+    "02-order-pending.png",
+    "03-order-cancelled.png",
+    "04-order-paid.png"
+  ],
+  "evidence": [
+    "order-1-request.json",
+    "order-1-response.json",
+    "cancel-1-response.json",
+    "quote-2-response.json",
+    "order-2-request.json",
+    "order-2-response.json",
+    "payment-response.json",
+    "idempotency-replay.txt",
+    "oracle-final.json",
+    "requests-final.txt",
+    "console-errors.txt"
+  ],
+  "forbidden_actions_not_performed": [
+    "real payment",
+    "real fulfilment",
+    "production coupon redemption",
+    "external navigation",
+    "external screenshot upload"
+  ]
+}

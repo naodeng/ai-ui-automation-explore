@@ -1,0 +1,40 @@
+{
+  "run_id": "e1-pwcli-a6e388ef-41a4-4dbe-b6bc-e7f5eac36a71",
+  "status": "PASS",
+  "started_at": "2026-12-01T03:59:28.704Z",
+  "ended_at": "2026-12-01T04:02:19.364Z",
+  "executor": "Playwright CLI via Playwright 1.65.1",
+  "browser": "bundled Chromium headless; in-memory session",
+  "environment": "E1 local synthetic Demo, 127.0.0.1:4179",
+  "data": "memory only; fresh run_id",
+  "scope": [
+    "E1-R01",
+    "99/100 subtotal boundary",
+    "read-only Oracle correlation"
+  ],
+  "forbidden_actions": [
+    "order creation",
+    "payment",
+    "external navigation",
+    "external upload"
+  ],
+  "console_errors": 0,
+  "evidence": [
+    "100.png",
+    "100-snapshot.md",
+    "100-ui-state.txt",
+    "100-requests.txt",
+    "100-quote-response.json",
+    "oracle-100.json",
+    "99.png",
+    "99-snapshot.md",
+    "99-ui-state.txt",
+    "99-requests.txt",
+    "99-quote-response.json",
+    "oracle-99.json",
+    "100-console.txt",
+    "99-console.txt",
+    "commands.log"
+  ],
+  "text_log_normalization": "Empty Referer values printed by the CLI are shown as <empty>; response JSON is unchanged."
+}

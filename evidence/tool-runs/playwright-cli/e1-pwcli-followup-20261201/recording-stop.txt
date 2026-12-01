@@ -1,0 +1,11 @@
+### Result
+Recording stopped. Recorded actions:
+
+```js
+await page.getByRole('button', { name: '创建沙盒订单' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:4179/?run_id=e1-pwcli-followup-20261201
+- Page Title: E1 本地沙盒 Demo · AI UI Automation Explore
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-01T05-13-17-358Z.yml)

@@ -1,0 +1,49 @@
+$ npm run dev
+  PASS — E1 combined listener ready
+
+$ npm run demo:reset -- --case E1 --seed e1-threshold --run-id e1-pwcli-visual-20261201
+  PASS — reset result saved in reset.txt
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 open 'http://127.0.0.1:4179/?run_id=e1-pwcli-visual-20261201'
+  PASS — headless named session opened
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 snapshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/01-quote.yml
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/01-quote.png
+  PASS
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 click e70
+  PASS — current snapshot ref for “创建沙盒订单”; created order 120e4d15-4865-4a26-bbe8-05b12ef1c293
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 click e93
+  PASS — cancelled first sandbox order
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 click e111
+  PASS — returned to checkout; C20 was available again
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 click e70
+  PASS — created second sandbox order 81ef8f73-5c8d-410e-9ec4-8b92dc9bc525
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 click e92
+  PASS — simulated payment; no real payment or fulfilment
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/02-order-pending.png
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/03-order-cancelled.png
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 screenshot --filename=evidence/tool-runs/playwright-cli/e1-pwcli-visual-20261201/04-order-paid.png
+  PASS
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 requests
+  PASS — request indexes 4–10; see requests-final.txt
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 4 > quote-100-response.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 request-body 5 > order-1-request.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 5 > order-1-response.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 6 > cancel-1-response.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 8 > quote-2-response.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 request-body 9 > order-2-request.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 9 > order-2-response.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 response-body 10 > payment-response.json
+  PASS — browser request/response bodies saved
+
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 run-code '<replay order-1-request.json unchanged in page context>'
+  PASS — HTTP 200; returned original order 120e4d15-4865-4a26-bbe8-05b12ef1c293; no third order
+$ curl -fsS --get --data-urlencode 'run_id=e1-pwcli-visual-20261201' --data-urlencode 'seed_id=e1-threshold' --data-urlencode 'user_id=user_e1' http://127.0.0.1:4179/__test/oracle/checkout > oracle-final.json
+  PASS — Oracle totals and event counts in oracle-summary.json
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 console error
+  PASS — 0 messages
+$ npx --no-install playwright cli -s=pwcli-e1-visual-20261201 close
+  PASS — session closed

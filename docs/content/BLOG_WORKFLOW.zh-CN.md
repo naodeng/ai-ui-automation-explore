@@ -2,7 +2,7 @@
 
 ## 当前位置
 
-- `content/blog/drafts/tools/`：23 篇详细提纲（`outline`），以及 1 篇 Playwright Test 实战草稿（`draft / unverified`）。
+- `content/blog/drafts/tools/`：22 篇详细提纲（`outline`），以及 Playwright Test、Playwright CLI 两篇实战草稿（`draft / unverified`）。
 - `content/blog/drafts/series/`：三案例完整科普**长文草稿**，状态 `draft` / unverified。
 - `content/blog/drafts/practices/`：A 确定性、B 视觉、C 自主 Agent **三篇长文草稿**，状态 `draft` / unverified。
 - `content/blog/editorial/`：文章目录、发布批次、质量门禁、资料复核。

@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "跳到主要内容" [ref=e4] [cursor=pointer]:
+        - /url: "#main"
+      - generic [ref=e5]:
+        - generic [ref=e6]: QA
+        - generic [ref=e7]: AI UI Automation
+        - generic [ref=e8]: / Explore
+      - generic [ref=e9]:
+        - generic [ref=e10]: E1 · Checkout Demo
+        - generic [ref=e11]: 本地沙盒
+  - main [ref=e13]:
+    - region "沙盒订单已取消" [ref=e106]:
+      - generic [ref=e15]:
+        - heading "沙盒订单已取消" [level=1] [ref=e107]
+        - paragraph [ref=e17]: 本地沙盒订单已取消，不会产生退款或发货。
+      - navigation "下单步骤" [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]: ✓
+          - text: 购物车
+        - generic [ref=e22]:
+          - generic [ref=e23]: ✓
+          - text: 确认订单
+        - generic [ref=e25]:
+          - generic [ref=e26]: "3"
+          - text: 完成
+    - region "订单状态" [ref=e76]:
+      - generic [ref=e77]:
+        - region "商品与优惠" [ref=e78]:
+          - heading "商品与优惠" [level=2] [ref=e80]
+          - generic [ref=e81]:
+            - generic [ref=e82]:
+              - generic [ref=e83]: 商品小计
+              - strong [ref=e84]: ¥100.00
+            - generic [ref=e85]:
+              - generic [ref=e86]: 优惠券 C20
+              - strong [ref=e87]: − ¥20.00
+            - generic [ref=e88]:
+              - generic [ref=e89]: 应付金额
+              - strong [ref=e90]: ¥80.00
+            - generic [ref=e108]:
+              - heading "取消结果" [level=3] [ref=e109]
+              - generic [ref=e110]: × 订单已取消
+              - button "返回结算，创建新的沙盒订单" [ref=e111] [cursor=pointer]
+        - complementary "订单状态" [ref=e94]:
+          - heading "订单状态" [level=2] [ref=e96]
+          - generic [ref=e97]:
+            - generic [aria-hidden] [ref=e98]: ×
+            - generic [ref=e99]: 已取消
+          - generic [ref=e100]:
+            - generic [ref=e101]:
+              - generic [ref=e102]: 优惠券 C20
+              - strong [ref=e103]: 已释放
+            - paragraph [ref=e104]: 优惠券可用于新的沙盒订单
+      - paragraph [ref=e105]: 只更新本地演示数据，不会扣款或发货。
+  - contentinfo [ref=e73]: AI UI Automation Explore · 合成数据，仅供测试研究

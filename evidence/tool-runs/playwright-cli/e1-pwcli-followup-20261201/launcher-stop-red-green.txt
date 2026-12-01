@@ -1,0 +1,13 @@
+Launcher signal-cleanup regression
+
+RED
+Command: node --test tests/unit/e1-demo-launcher.test.ts
+Exit code: 1
+Finding: npm run dev exited after the process-group SIGINT, but .local/e1-control-token remained (assertion actual=true, expected=false).
+
+GREEN
+Command: node --test tests/unit/e1-demo-launcher.test.ts
+Exit code: 0
+Result: 1 test passed; token cleanup verified; test duration 472 ms.
+
+The launcher keeps its SIGINT/SIGTERM handlers installed and forwards each distinct stop signal once. Duplicate delivery of the same signal no longer terminates the wrapper before child-exit cleanup removes the token; a different follow-up signal can still escalate shutdown.

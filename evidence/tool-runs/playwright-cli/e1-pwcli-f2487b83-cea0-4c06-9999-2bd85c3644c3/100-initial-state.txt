@@ -1,0 +1,13 @@
+### Result
+{
+  "run_id": "e1-pwcli-f2487b83-cea0-4c06-9999-2bd85c3644c3",
+  "sku_id": "E1-100",
+  "subtotal": "¥100.00",
+  "discount": "− ¥20.00",
+  "payable": "80.00",
+  "coupon_state": "已应用"
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => new Promise((resolve, reject) => {\n  const deadline = Date.now() + 10000;\n  const check = () => {\n    const state = {\n      run_id: new URL(location.href).searchParams.get("run_id"),\n      sku_id: document.querySelector("#cart-scenario")?.value,\n      subtotal: document.querySelector("#subtotal")?.textContent?.trim(),\n      discount: document.querySelector("#discount")?.textContent?.trim(),\n      payable: document.querySelector("#payable-value")?.textContent?.trim(),\n      coupon_state: document.querySelector("#coupon-state")?.textContent?.trim()\n    };\n    if (state.sku_id === "E1-100" && state.subtotal === "¥100.00" && state.payable === "80.00") resolve(state);\n    else if (Date.now() >= deadline) reject(new Error("timed out waiting for initial E1-100 quote"));\n    else setTimeout(check, 25);\n  };\n  check();\n})');
+```
