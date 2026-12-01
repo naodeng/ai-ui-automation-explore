@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；Codex Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。本稿只写有证据支持的启动结果，M1 实战部分仍待安全门槛和单独批准。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；一次 Codex CLI 临时工具可见性检查未通过。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`；M1 实战部分仍待安全门槛和单独批准。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -35,10 +35,10 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 ## 3. 官方资料与安装准备
 - [x] 核查截至 2026-12-01 的官方版本、许可证和 Node 要求：`@playwright/mcp@0.0.86`、`Apache-2.0`、Node.js `>=20`。
 - [x] 本机 npm cache 确认 v0.0.86 固定依赖 `playwright` / `playwright-core@1.66.0-alpha-2026-11-18`；仓库依赖未改变。
-- [x] 本机 Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`。MCP Server 使用临时 stdio 客户端启动，未注册到 Codex CLI/Desktop，也没有写全局配置。
+- [x] 本机 Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`。独立启动测试使用临时 stdio 客户端；另有一次不持久化的 Codex CLI 过滤请求，返回空列表。没有写全局配置。
 - [x] `--browser chromium --headless --isolated` 下完成 MCP 握手、工具清单读取与 `about:blank` 浏览器快照；实测记录见 [`stdio-smoke-20261201.json`](../../../../evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json)。
 - [ ] 遥测仍为 `UNVERIFIED`；未观察真实外发流量，npm 下载流量与后续浏览器网络需分开评估。
-- [ ] Codex Host 工具过滤和桌面发现行为待核验；`browser_run_code_unsafe` 已出现在实际工具清单，未调用。
+- [ ] Codex CLI 工具过滤检查返回空列表，未证明过滤通过；桌面发现行为待核验。`browser_run_code_unsafe` 已出现在实际工具清单，未调用。
 
 > 原始依据：[Playwright MCP 官方项目或文档](https://github.com/microsoft/playwright-mcp)。不得把其他工具的命令直接移植过来。
 
@@ -53,21 +53,22 @@ browser_snapshot: PASS · Page URL: about:blank
 temporary client exit: 0 · server after cleanup: 0
 ```
 
-本次只证明固定包能够响应 MCP stdio 并启动隔离无头浏览器；没有验证 Codex Host 配置、M1 业务行为、截图/Trace 或 Oracle。
+本次只证明固定包能够响应 MCP stdio 并启动隔离无头浏览器；没有验证 M1 业务行为、截图/Trace 或 Oracle。
 
 ```mermaid
 flowchart LR
-  C[临时 Python stdio 客户端] -->|initialize / tools-list| M[Playwright MCP 0.0.86]
-  M -->|headless + isolated| B[Chromium about:blank]
-  B -->|snapshot PASS| E[本轮证据 JSON]
-  M -.工具可见但未调用.-> U[browser-run-code-unsafe]
-  M -.未注册.-> H[Codex Host NOT RUN]
-  B -.未导航.-> D[M1 Demo NOT RUN]
+  M[Playwright MCP server] -->|stdio smoke| B[Chromium about:blank]
+  B -->|snapshot PASS| E[stdio 证据 JSON]
+  M -.工具清单含有但未调用.-> U[browser-run-code-unsafe]
+  H[Codex CLI 临时请求] -->|过滤检查| F[visible [] · FAIL_OBSERVED]
+  F -.没有工具调用.-> D[M1 Demo NOT RUN]
 ```
+
+之后用 Codex CLI `0.171.0` 做了一次临时可见性检查，白名单只配置 `browser_snapshot`，模型返回 `{"visible": []}`，没有调用任何工具。`codex mcp list --json` 显示命令行覆盖与已有配置合并，仍保留了其它用户 MCP 项；名称未写入仓库证据。该轮可能让模型看到其它 MCP 工具描述，因此隔离条件不合格。本次过滤结果记为 `FAIL_OBSERVED`，不是过滤成功；Codex 下 MCP 是否启动及空结果根因仍未确认。详见[过滤检查记录](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)。
 
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 先核验 Codex CLI 的实际工具过滤，且只暴露本轮必须的安全操作；不改用户全局配置。
+1. 修正临时配置，使本机 Host 仅加载 Playwright MCP，再查清为什么 `enabled_tools=["browser_snapshot"]` 返回空列表；不得加载其它用户 MCP，也不得改全局配置。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -99,7 +100,7 @@ M1 页面截图、流程与 Oracle 证据待业务实测后补充；目前没有
 - [ ] 在 CI 中使用环境隔离、失败证据保留和阻断/非阻断门禁。
 
 ## 8. 进阶：针对本工具必须展开的能力
-Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力参数变化；隔离 Profile 与测试 Run 如何对应；怎样把 MCP 操作记录与 Playwright Test / Oracle Run ID 关联。Codex 配置虽支持 `enabled_tools` / `disabled_tools`，本机 CLI 的过滤行为仍未验证；官方仓库有旧 CLI 版本 allowlist 失效的公开报告，见[问题 #47102](https://github.com/openai/codex/issues/47102)。
+Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力参数变化；隔离 Profile 与测试 Run 如何对应；怎样把 MCP 操作记录与 Playwright Test / Oracle Run ID 关联。Codex 配置支持 `enabled_tools` / `disabled_tools`，但本机 CLI 可见性检查返回空列表，尚未确认根因。官方仓库也有旧 CLI 版本 allowlist 失效的公开报告，见[问题 #47102](https://github.com/openai/codex/issues/47102)。
 
 必须单独说明 `browser_run_code_unsafe` 的 RCE 等价风险。Origin 过滤只是便利限制，不是安全边界；如果客户端不能关闭危险工具，是否运行必须取决于可验证的宿主级权限限制。
 
@@ -120,18 +121,21 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-只验证了 stdio 握手、25 项工具清单与 `about:blank` 浏览器快照。Codex Host、M1 页面、业务 Oracle、截图/Trace 与遥测都仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。Codex CLI 过滤请求返回空列表（`FAIL_OBSERVED`，无工具调用）；Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
+### Q8. Codex 的工具白名单是否生效？
+本机 `0.171.0` 临时配置只白名单 `browser_snapshot`，可见性请求返回空列表，未发生工具调用。配置覆盖还合并了其它用户 MCP 项，因此这次隔离不合格；结果是 `FAIL_OBSERVED`，根因未确认，不能据此使用白名单执行 M1。
+
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。唯一异常观察是 `--help` 探查无输出，未复现，按“Observed”保留，不声称已定位或修复；后续问题按“Observed → Suspected → Reproduced → Confirmed”管理。
+当前没有已确认的 MCP 安装或浏览器启动故障。两项需跟进的观察是 `--help` 探查无输出，以及 Codex 白名单请求返回空工具列表；后者还受到配置隔离不充分影响。均未确认根因，按“Observed”记录，不声称已定位或修复。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
 - 官方资料将 `browser_run_code_unsafe` 标记为 RCE 等价能力；Origin 过滤不影响 redirect，也不是安全边界。只连接获批的 Codex Host 与 localhost 合成 Demo，并在工具清单确认及宿主权限检查后再运行。
-- 本轮 `tools/list` 实际包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。Codex 的工具过滤是模型可见性控制，不沙箱化 MCP Server；过滤效果未在本机目标 Host 验证前，不连接 Demo。
+- 原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。Codex 临时过滤请求返回空列表；配置覆盖仍合并其它用户 MCP 项，不能视为安全隔离。工具过滤验证通过前不连接 Demo。
 - 默认 Profile 会持久化登录状态；候选配置用 `--isolated`，不得使用个人 Profile 或 Extension 连接。
 - Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
 - 遥测和本机实际外发流量尚未验证，不能声称零遥测。
@@ -143,6 +147,7 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
+- [x] 临时 Codex CLI 可见性请求结果与隔离限制已记录；结果为 `FAIL_OBSERVED`，根因未确认。
 - [ ] Codex Host 工具过滤和权限边界待验证；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
@@ -156,5 +161,6 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [官方 MCP 安全最佳实践](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - [Codex MCP 工具过滤实现](https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/tools.rs)
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
+- [本机 Codex CLI 工具过滤检查](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)
 - 研究记录：[`tools/playwright-mcp/research-2026-12-01.md`](../../../../tools/playwright-mcp/research-2026-12-01.md)
 - 业务契约：[`contracts/cases/M1.yaml`](../../../../contracts/cases/M1.yaml)，只采用 `approved_for_demo` 中明确规则；`unknowns_to_approve` 保持范围外。

@@ -1,0 +1,61 @@
+{
+  "run_id": "pwmcp-codex-filter-20261201",
+  "date": "2026-12-01",
+  "scope": "One model request to report Playwright MCP tools visible to the model; no tool calls or Demo navigation",
+  "environment": {
+    "codex_cli": "0.171.0",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "working_directory": "/private/tmp"
+  },
+  "temporary_config": {
+    "mcp_server": "playwright",
+    "package_command": "npx --yes @playwright/mcp@0.0.86 --browser chromium --headless --isolated",
+    "enabled_tools": ["browser_snapshot"],
+    "disabled_tools": [
+      "browser_evaluate",
+      "browser_run_code_unsafe",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_network_request",
+      "browser_network_requests"
+    ],
+    "session_ephemeral": true,
+    "sandbox": "read-only",
+    "global_config_modified": false
+  },
+  "codex_exec_command": "codex exec --ephemeral --json --sandbox read-only -C /private/tmp --skip-git-repo-check -c 'mcp_servers={playwright={command=\"npx\",args=[\"--yes\",\"@playwright/mcp@0.0.86\",\"--browser\",\"chromium\",\"--headless\",\"--isolated\"],enabled_tools=[\"browser_snapshot\"],disabled_tools=[\"browser_evaluate\",\"browser_run_code_unsafe\",\"browser_file_upload\",\"browser_drop\",\"browser_network_request\",\"browser_network_requests\"]}}' 'Report only the exact Playwright MCP tool names available to call in this turn; do not call any tools. Return JSON with one visible string array. If no Playwright MCP tool is available, return an empty array. Do not infer names from documentation.'",
+  "request": {
+    "prompt": "Report only the exact Playwright MCP tool names available to call in this turn; do not call any tools. Return JSON with one visible string array. If no Playwright MCP tool is available, return an empty array. Do not infer names from documentation.",
+    "provider": "Current configured provider; exact identifier not emitted in CLI JSONL",
+    "model": "NOT_REPORTED"
+  },
+  "result": {
+    "codex_exec_exit_code": 0,
+    "assistant_response": {"visible": []},
+    "expected_visible_tools": ["browser_snapshot"],
+    "status": "FAIL_OBSERVED",
+    "tool_call_events": 0,
+    "m1_demo_accessed": false
+  },
+  "usage": {
+    "input_tokens": 31266,
+    "cached_input_tokens": 13696,
+    "output_tokens": 104,
+    "reasoning_output_tokens": 97
+  },
+  "isolation_finding": {
+    "command": "codex mcp list --json with the same inline mcp_servers table",
+    "exit_code": 0,
+    "playwright_server_count": 1,
+    "other_server_entries": "PRESENT; exact names and count excluded from repository evidence",
+    "finding": "The inline mcp_servers table merged with existing configuration instead of replacing it. Other server names and count are intentionally not recorded. Their tool definitions may have been visible during the model request; exact exposure was not confirmed.",
+    "global_config_changed": false
+  },
+  "root_cause": "NOT_CONFIRMED. The empty tool list is consistent with the public enabled_tools issue, but server startup and filtered tool inventory were not directly captured from Codex runtime logs.",
+  "sandbox_attempt": {
+    "status": "BLOCKED_BEFORE_MODEL_REQUEST",
+    "exit_code": 1,
+    "reason": "Codex could not open its local state database or initialize the in-process app-server under the sandbox."
+  }
+}
