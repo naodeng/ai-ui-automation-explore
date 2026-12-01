@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；首次 Codex CLI 临时工具可见性检查未通过。新建临时 `CODEX_HOME` 后已本机核验只配置 Playwright 与 `browser_snapshot` 白名单，但该环境未登录，尚未重试模型请求。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；两次 Codex CLI 工具可见性请求都返回空列表。临时 `CODEX_HOME` 配置本机核验通过；第二次请求使用 `--ignore-user-config`，没有工具调用。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -35,7 +35,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 ## 3. 官方资料与安装准备
 - [x] 核查截至 2026-12-01 的官方版本、许可证和 Node 要求：`@playwright/mcp@0.0.86`、`Apache-2.0`、Node.js `>=20`。
 - [x] 本机 npm cache 确认 v0.0.86 固定依赖 `playwright` / `playwright-core@1.66.0-alpha-2026-11-18`；仓库依赖未改变。
-- [x] 本机 Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`。独立启动测试使用临时 stdio 客户端；另有一次不持久化的 Codex CLI 过滤请求，返回空列表。没有写全局配置。
+- [x] 本机 Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`。独立启动测试使用临时 stdio 客户端；另有两次不持久化的 Codex CLI 可见性请求，均返回空列表。没有写全局配置。
 - [x] `--browser chromium --headless --isolated` 下完成 MCP 握手、工具清单读取与 `about:blank` 浏览器快照；实测记录见 [`stdio-smoke-20261201.json`](../../../../evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json)。
 - [ ] 遥测仍为 `UNVERIFIED`；未观察真实外发流量，npm 下载流量与后续浏览器网络需分开评估。
 - [ ] Codex CLI 工具过滤检查返回空列表，未证明过滤通过；桌面发现行为待核验。`browser_run_code_unsafe` 已出现在实际工具清单，未调用。
@@ -60,19 +60,23 @@ flowchart LR
   M[Playwright MCP server] -->|stdio smoke| B[Chromium about:blank]
   B -->|snapshot PASS| E[stdio 证据 JSON]
   M -.工具清单含有但未调用.-> U[browser-run-code-unsafe]
-  H[首轮 Codex CLI 请求] -->|过滤检查| F[visible [] · FAIL_OBSERVED]
+  H[首轮请求：用户配置合并] -->|过滤检查| F[visible [] · FAIL_OBSERVED]
   T[临时 CODEX_HOME] -->|mcp list 仅 1 个 Server；白名单精确| I[本机隔离配置 PASS]
-  I -.未登录；模型可见性 NOT RUN.-> D[M1 Demo NOT RUN]
+  I -.未登录；未用于模型请求.-> D[M1 Demo NOT RUN]
+  C[第二轮：ignore-user-config] -->|过滤检查| G[visible [] · FAIL_OBSERVED]
   F -.没有工具调用.-> D
+  G -.没有工具调用.-> D
 ```
 
 之后用 Codex CLI `0.171.0` 做了一次临时可见性检查，白名单只配置 `browser_snapshot`，模型返回 `{"visible": []}`，没有调用任何工具。`codex mcp list --json` 显示命令行覆盖与已有配置合并，仍保留了其它用户 MCP 项；名称未写入仓库证据。该轮可能让模型看到其它 MCP 工具描述，因此隔离条件不合格。本次过滤结果记为 `FAIL_OBSERVED`，不是过滤成功；Codex 下 MCP 是否启动及空结果根因仍未确认。详见[过滤检查记录](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)。
 
-随后在全新的临时 `CODEX_HOME` 中仅配置 Playwright MCP。`codex mcp list --json` 只返回 1 个 Server，`codex mcp get playwright --json` 的白名单精确为 `browser_snapshot`，本机隔离配置核验通过。但这个临时 home 未登录，也没有 API Key 环境变量；没有复制认证文件，因此没有发起第二次模型请求。官方 CLI 提供 `--ignore-user-config` 候选参数，可跳过用户配置并继续使用 `CODEX_HOME` 中认证；它在本机的实际 MCP 清单及自定义 Provider/模型影响尚未验证。[CLI 源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)。
+随后在全新的临时 `CODEX_HOME` 中仅配置 Playwright MCP。`codex mcp list --json` 只返回 1 个 Server，`codex mcp get playwright --json` 的白名单精确为 `browser_snapshot`。由于该 home 未登录且没有 API Key，没有在那里发起模型请求。
+
+获批后，又用 Codex CLI `0.171.0` 的 `--ignore-user-config`、`features.plugins=false` 和单一 Playwright MCP 配置进行第二次可见性请求。模型仍返回 `{"visible": []}`，退出码 `0`，工具调用事件数为 `0`，没有访问 Demo。该参数可能改变默认 Provider/模型，CLI 未报告实际 provider；`exec` 的运行时 MCP 清单也未直接捕获，所以根因仍未确认。完整命令与 token 用量记录在[过滤检查证据](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)。
 
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 先选定同时保留认证且只加载 Playwright MCP 的临时 Host 方式；`--ignore-user-config` 是候选，但需先确认 Provider/模型影响及实际 `exec` MCP 清单。然后再复核为什么 `enabled_tools=["browser_snapshot"]` 曾返回空列表；不得加载其它用户 MCP，也不得改全局配置。
+1. 通过本地运行日志或 Host 诊断确认第二次请求中 Playwright Server 是否启动、实际工具清单为何为空；目前只有模型返回值，没有 runtime inventory。任何第三次模型请求需另行批准，不得连接 Demo。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -125,24 +129,24 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。Codex CLI 过滤请求返回空列表（`FAIL_OBSERVED`，无工具调用）；Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。两次 Codex CLI 可见性请求都返回空列表（`FAIL_OBSERVED`，无工具调用）；Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
 ### Q8. Codex 的工具白名单是否生效？
-本机 `0.171.0` 临时配置只白名单 `browser_snapshot`，可见性请求返回空列表，未发生工具调用。配置覆盖还合并了其它用户 MCP 项，因此这次隔离不合格；结果是 `FAIL_OBSERVED`，根因未确认，不能据此使用白名单执行 M1。
+首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。第二轮跳过用户配置、禁用插件并只声明 Playwright 白名单，仍返回空列表且没有工具调用。两次结果均为 `FAIL_OBSERVED`，根因未确认，不能据此使用白名单执行 M1。
 
 ### Q9. 为什么隔离配置没有马上重试？
-临时 `CODEX_HOME` 只包含 Playwright MCP，配置和白名单都已在本机核验；但新环境没有 Codex 登录态或 API Key。为避免复制认证文件，没有在该环境发模型请求。`--ignore-user-config` 可能保留现有认证，但它会跳过用户配置，Provider/模型和最终 MCP 清单还要先核实。
+临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
 
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出、Codex 白名单请求返回空工具列表，以及隔离临时 home 缺少认证。前两项根因未确认；隔离配置已核验，实际模型过滤仍为 `NOT RUN`。
+当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出，以及两次 Codex 可见性请求返回空工具列表。临时配置隔离已核验，模型可见性检查均为 `FAIL_OBSERVED`；为什么 Host 没有暴露预期工具仍待定位。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
 - 官方资料将 `browser_run_code_unsafe` 标记为 RCE 等价能力；Origin 过滤不影响 redirect，也不是安全边界。只连接获批的 Codex Host 与 localhost 合成 Demo，并在工具清单确认及宿主权限检查后再运行。
-- 原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。首轮 Codex 请求返回空列表，配置覆盖仍合并其它用户 MCP 项；独立临时 `CODEX_HOME` 的 MCP 清单只含 Playwright，但未登录。实际模型工具可见性未验证前不连接 Demo。
+- 原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。首轮请求可能把其它用户 MCP 定义带入模型上下文，具体集合未确认；第二轮没有工具调用或 Demo 访问。实际工具可见性失败原因查明前不连接 Demo。
 - 默认 Profile 会持久化登录状态；候选配置用 `--isolated`，不得使用个人 Profile 或 Extension 连接。
 - Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
 - 遥测和本机实际外发流量尚未验证，不能声称零遥测。
@@ -154,9 +158,9 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
-- [x] 临时 Codex CLI 可见性请求结果与隔离限制已记录；结果为 `FAIL_OBSERVED`，根因未确认。
-- [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于没有登录，未进行模型请求。
-- [ ] Codex Host 实际工具可见性和权限边界待验证；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
+- [x] 两次临时 Codex CLI 可见性请求结果与隔离限制已记录；均为 `FAIL_OBSERVED`，根因未确认。
+- [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
+- [ ] Codex Host 实际工具可见性和权限边界仍未通过；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
 ## 参考

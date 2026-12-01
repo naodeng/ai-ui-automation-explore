@@ -71,8 +71,31 @@
   },
   "candidate_authenticated_isolation_route": {
     "codex_exec_ignore_user_config_flag_present": true,
-    "behavior_tested": false,
-    "risk": "Ignoring the user config may change the configured provider or model; the effective MCP roster for exec has not been verified with this flag."
+    "behavior_tested": true,
+    "exec_mcp_roster_directly_verified": false,
+    "risk": "Ignoring the user config may change the configured provider or model; the effective MCP roster for exec was not directly captured."
+  },
+  "second_visibility_request": {
+    "codex_exec_command": "codex exec --ephemeral --json --sandbox read-only -C /private/tmp --skip-git-repo-check --ignore-user-config -c 'features.plugins=false' -c 'mcp_servers={playwright={command=\"npx\",args=[\"--yes\",\"@playwright/mcp@0.0.86\",\"--browser\",\"chromium\",\"--headless\",\"--isolated\"],enabled=true,enabled_tools=[\"browser_snapshot\"],disabled_tools=[\"browser_evaluate\",\"browser_run_code_unsafe\",\"browser_file_upload\",\"browser_drop\",\"browser_network_request\",\"browser_network_requests\"]}}' 'Report only the exact Playwright MCP tool names available to call in this turn; do not call any tools. Return JSON with one visible string array. If no Playwright MCP tool is available, return an empty array. Do not infer names from documentation.'",
+    "codex_exec_exit_code": 0,
+    "user_config_ignored": true,
+    "plugins_disabled": true,
+    "configured_playwright_allowlist": ["browser_snapshot"],
+    "provider": "NOT_REPORTED; user config was ignored",
+    "model": "NOT_REPORTED",
+    "assistant_response": {"visible": []},
+    "expected_visible_tools": ["browser_snapshot"],
+    "status": "FAIL_OBSERVED",
+    "tool_call_events": 0,
+    "m1_demo_accessed": false,
+    "stderr_warning_summary": "State database fallback warnings and an unrelated local skill metadata warning; process completed with exit code 0.",
+    "usage": {
+      "input_tokens": 24852,
+      "cached_input_tokens": 13696,
+      "output_tokens": 5,
+      "reasoning_output_tokens": 0
+    },
+    "global_config_modified": false
   },
   "root_cause": "NOT_CONFIRMED. The empty tool list is consistent with the public enabled_tools issue, but server startup and filtered tool inventory were not directly captured from Codex runtime logs.",
   "sandbox_attempt": {
