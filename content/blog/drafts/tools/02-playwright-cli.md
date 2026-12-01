@@ -174,7 +174,7 @@ await page.getByRole('button', { name: '创建沙盒订单' }).click();
 
 快照的 `e70` 等引用会随着新页面或新快照改变。每次操作前重新运行 `snapshot`，使用当前快照里的引用。动作录制可能产出更易读的 `getByRole` 定位器，但还要在测试中验证唯一性和稳定性。
 
-### Q3. `--test-mode` 下为什么 `npm run demo:reset` 失败？
+### Q3. `--test-mode` 下怎样运行 `npm run demo:reset`？
 
 最初两次尝试都因只读取 `.local/e1-control-token` 而失败；测试模式实际写入 `.local/e1-test-control-token`。现在 Reset CLI 提供显式参数：
 
