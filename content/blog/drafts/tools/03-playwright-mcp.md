@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次请求尝试验证延迟发现，但模型没有发出 `tool_search` 调用；延迟发现仍为 `NOT RUN`。临时 `CODEX_HOME` 的配置本机核验通过。持久 Host 注册、M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；前三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次请求没有产生搜索调用。第五次使用显式模型和 Code Mode 搜索开关后，模型报告找到该工具，但 CLI JSONL 没有显式 `exec` / `tool_search` 调用事件，仍不能记作实测通过。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -76,7 +76,7 @@ flowchart LR
 
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 通过本地运行日志或 Host 诊断确认第二次请求中 Playwright Server 是否启动、实际工具清单为何为空；目前只有模型返回值，没有 runtime inventory。第四次请求没有触发 `tool_search`；后续模型请求需另行批准，且不得连接 Demo。
+1. 通过本地运行日志或 Host 诊断确认第二次请求中 Playwright Server 是否启动、实际工具清单为何为空；目前只有模型返回值，没有 runtime inventory。第四次请求没有触发 `tool_search`；第五次模型报告找到工具但没有调用事件，仍需进一步可复核日志。后续模型请求需另行批准，且不得连接 Demo。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -129,13 +129,13 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次明确要求一次 `tool_search`，但模型回答未调用它，事件流也没有工具调用；所以延迟发现仍为 `NOT RUN`。本轮未调用 MCP 浏览器工具，也未访问 Demo。Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次没有产生搜索调用。第五次启用 Code Mode 搜索后，模型报告找到了 `mcp__playwright__browser_snapshot`，但 CLI JSONL 没有显式调用事件，因此搜索结果仍未核实。没有调用 MCP 浏览器工具，也没有访问 Demo。Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
 ### Q8. Codex 的工具白名单是否生效？
-首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。第二轮跳过用户配置、禁用插件并只声明 Playwright 白名单，仍返回空列表且没有工具调用。两次结果均为 `FAIL_OBSERVED`，根因未确认，不能据此使用白名单执行 M1。
+首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。后续本机预检发现，常规配置下内联覆盖后仍有 2 个其它 MCP 服务；模型请求因此使用 `--ignore-user-config`、禁用插件，并单独声明 Playwright 白名单。前三次可见性请求仍未确认工具可直接调用；第五次模型报告找到工具，但没有可复核的调用事件，不能据此连接 Demo。
 
 ### Q9. 为什么隔离配置没有马上重试？
 临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
@@ -152,10 +152,10 @@ Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就�
 
 更新后的对照削弱了启动竞态假设：本机用缓存 Node 入口启动 MCP，并保持默认 1,000 ms 宽限，Codex 仍回答 browser_snapshot 不可见；该请求没有触发工具调用，也没有捕获到可选服务省略日志。npx 冷启动可能仍是一个变量，但不能再当作当前最可能的根因。
 
-Codex CLI 0.171.0 源码显示：当所选模型支持 `tool_search` 时，MCP 工具会先以 deferred 方式注册。第四次请求明确要求只执行一次内置 `tool_search`，并将唯一 MCP 工具配置为需要人工批准；模型回合正常结束，但没有发出 `tool_search` 事件，回答也报告未调用。由于运行使用 `--ignore-user-config`，具体 provider/model 及其搜索能力仍未记录。当前证据不能区分搜索工具面未提供与模型没有遵循请求，因此延迟发现仍是 `NOT RUN`；也不能据此认定 MCP 工具不可用。本轮未访问 Demo 或修改全局配置。
+Codex CLI 0.171.0 源码显示，支持搜索的模型会延迟暴露 MCP 工具。本机模型目录显示 `gpt-6.1-terra` 支持搜索，但工具模式是 `code_mode_only`；该模式下嵌套搜索还受 `code_mode_tool_search` 开关控制。第四次请求没有启用此开关，但该次模型未记录，因此不能确认这是否解释了没有调用。第五次显式指定模型并启用开关后，模型报告找到 `mcp__playwright__browser_snapshot`；不过 JSONL 只显示线程、功能警告、模型答复和回合结束，没有显式 `exec` 或 `tool_search` 调用项，不能把自报结果记作 PASS。该功能会显示“under-development”警告。`codex login status` 显示使用 ChatGPT 登录；模型 Provider 未在配置中显式指定，响应 JSONL 也未报告具体 Provider。全程未调用 MCP 浏览器工具、未访问 Demo、未改全局配置；延迟发现的调用状态仍未核实，根因未确认。
 
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。需跟进的观察包括 `--help` 探查无输出，以及前三次 Codex CLI 检查未确认 `browser_snapshot` 可直接调用。第四次请求没有产生预期的 `tool_search` 调用，因此延迟发现仍未测试，根因仍待定位。
+当前没有已确认的 MCP 安装或浏览器启动故障。前三次可见性检查未确认 `browser_snapshot` 可直接调用；第四次没有产生搜索调用；第五次模型报告找到工具，但 JSONL 未记录显式调用事件。延迟发现仍未通过可复核证据确认，根因仍待定位。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
@@ -171,11 +171,11 @@ Codex CLI 0.171.0 源码显示：当所选模型支持 `tool_search` 时，MCP �
 ## 13. 写作验收与证据清单
 - [x] 直接 Node MCP 启动与 tools/list 的 214 ms 离线检查已记录；它没有测量 Codex 所用 npx 启动耗时。
 - [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；直接 Node 对照削弱了启动竞态假设，根因仍未确认。
-- [x] Codex CLI 0.171.0 对支持 `tool_search` 的模型会延迟暴露 MCP 工具；获批的后续请求没有产生搜索调用，延迟发现仍为 `NOT RUN`。
+- [x] Codex CLI 0.171.0 的延迟暴露与 Code Mode 搜索门控已核对；第五次模型报告找到工具，但没有显式调用事件，延迟发现仍未核实。
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
-- [x] 三次临时 Codex CLI 可见性检查及第四次搜索请求、隔离限制均已记录；前三次未确认直接工具可见性，第四次没有执行搜索，根因未确认。
+- [x] 三次临时 Codex CLI 可见性检查、第四次未调用搜索、第五次 Code Mode 搜索报告及隔离限制均已记录；延迟发现尚未以可复核事件确认。
 - [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
 - [ ] Codex Host 实际工具可见性和权限边界仍未通过；M1 业务路径及只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
@@ -192,6 +192,9 @@ Codex CLI 0.171.0 源码显示：当所选模型支持 `tool_search` 时，MCP �
 - [Codex CLI 0.171.0 MCP 启动宽限配置](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/config/src/config_toml.rs#L304-L308)
 - [Codex CLI 0.171.0 MCP 工具目录启动等待](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager/tool_catalog.rs#L305-L365)
 - [Codex CLI 0.171.0 MCP 工具延迟暴露](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/mcp_tool_exposure.rs#L145-L149)
+- [Codex CLI 0.171.0 Code Mode 搜索开关](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/features/src/lib.rs#L2429-L2435)
+- [Codex CLI 0.171.0 搜索工具注册条件](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/tools/spec_plan.rs#L2943-L2994)
+- [Codex CLI 0.171.0 Code Mode 内嵌搜索工具](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tools/src/code_mode.rs#L1142-L1199)
 - [Codex CLI 0.171.0 MCP 工具批准模式](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/config/src/mcp_types.rs#L1644-L1659)
 - [Codex CLI 0.171.0 MCP 服务批准配置](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/config/src/mcp_types.rs#L2067-L2073)
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
