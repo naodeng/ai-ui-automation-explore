@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 固定版本的独立 stdio 启动和 Codex CLI 的 Apps catalog 关闭已核验。针对被禁用的 `browser_evaluate` 发出一次只读负向搜索，Rollout Trace 原始结果只含允许的 `browser_snapshot`，未返回目标；本次目标探测记为 PASS。其他禁用工具未逐项探测，25 项 catalog 计数在工具过滤前还是过滤后也未确定，因此完整白名单执行效果仍未全部验证。没有调用浏览器工具或访问 Demo。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 固定版本的独立 stdio 启动和 Codex CLI 的 Apps catalog 关闭已核验。针对禁用的 `browser_evaluate` 与 RCE 等价工具 `browser_run_code_unsafe`，分别做了一次只读负向搜索；两份 Rollout Trace 原始结果都只含允许的 `browser_snapshot`，未返回查询目标，因此这两项目标探测记为 PASS。其他禁用工具未逐项探测，25 项 catalog 计数在工具过滤前还是过滤后也未确定，因此完整白名单执行效果仍未全部验证。没有调用浏览器工具或访问 Demo。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -38,7 +38,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - [x] 本机 Node.js `v26.13.1`、npm `11.20.0`、Codex CLI `0.171.0`。独立启动测试使用临时 stdio 客户端；另有两次不持久化的 Codex CLI 可见性请求，均返回空列表。没有写全局配置。
 - [x] `--browser chromium --headless --isolated` 下完成 MCP 握手、工具清单读取与 `about:blank` 浏览器快照；实测记录见 [`stdio-smoke-20261201.json`](../../../../evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json)。
 - [ ] 遥测仍为 `UNVERIFIED`；未观察真实外发流量，npm 下载流量与后续浏览器网络需分开评估。
-- [ ] 一次负向搜索确认禁用的 `browser_evaluate` 未出现在该查询结果中（目标探测 PASS）；其他禁用工具未逐项验证，完整白名单执行效果仍未全部验证。桌面发现行为待核验。独立 stdio 的 25 项工具清单含 `browser_run_code_unsafe`，未调用。
+- [ ] 两次只读负向搜索分别确认禁用的 `browser_evaluate` 与 `browser_run_code_unsafe` 未出现在相应搜索结果中（两项目标探测 PASS）；其他禁用工具未逐项验证，完整白名单执行效果仍未全部验证。桌面发现行为待核验。独立 stdio 的 25 项工具清单含 `browser_run_code_unsafe`，未调用。
 
 > 原始依据：[Playwright MCP 官方项目或文档](https://github.com/microsoft/playwright-mcp)。不得把其他工具的命令直接移植过来。
 
@@ -69,6 +69,7 @@ flowchart LR
   A[Apps-disabled trace] -->|Apps catalog PASS| P[Playwright catalog]
   A -->|tool_search PASS · payload captured| S[browser_snapshot schema]
   A -->|browser_evaluate search · target absent| W[targeted probe PASS]
+  A -->|browser_run_code_unsafe absent| Y[RCE tool targeted PASS]
   W -.other disabled tools NOT RUN.-> X[full allowlist NOT VERIFIED]
 ```
 
@@ -80,7 +81,7 @@ flowchart LR
 
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 原始 payload 捕获与 CLI 的 Apps catalog 边界均已验证。`browser_evaluate` 单项目标负向探测通过，完整运行证据见[负向查询记录](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)；其它禁用工具尚未逐项核验。M1 Demo、浏览器交互和只读 Oracle 尚未运行；开始这些业务步骤前需要单独批准，目前不得据此连接 Demo。
+1. 原始 payload 捕获与 CLI 的 Apps catalog 边界均已验证。禁用的 `browser_evaluate` 与 `browser_run_code_unsafe` 两项目标负向探测通过，证据见[一般脚本工具查询](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)和[RCE 等价工具查询](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-unsafe-tool-probe-20261202.json)；其它禁用工具尚未逐项核验。M1 Demo、浏览器交互和只读 Oracle 尚未运行；开始这些业务步骤前需要单独批准，目前不得据此连接 Demo。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -112,7 +113,7 @@ M1 页面截图、交互日志/Trace 与 Oracle 证据待业务实测后补充�
 - [ ] 在 CI 中使用环境隔离、失败证据保留和阻断/非阻断门禁。
 
 ## 8. 进阶：针对本工具必须展开的能力
-Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力参数变化；隔离 Profile 与测试 Run 如何对应；怎样把 MCP 操作记录与 Playwright Test / Oracle Run ID 关联。Codex CLI 0.171.0 源码会在准备模型工具时应用 `enabled_tools` / `disabled_tools`。本机针对禁用的 `browser_evaluate` 发起一次负向查询，捕获结果未含该目标；这项探测通过，但其它禁用工具还未逐项验证。旧 CLI 版本曾有 allowlist 问题报告，见[问题 #47102](https://github.com/openai/codex/issues/47102)。
+Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力参数变化；隔离 Profile 与测试 Run 如何对应；怎样把 MCP 操作记录与 Playwright Test / Oracle Run ID 关联。Codex CLI 0.171.0 源码会在准备模型工具时应用 `enabled_tools` / `disabled_tools`。本机分别针对禁用的 `browser_evaluate` 与 `browser_run_code_unsafe` 做了负向查询，两项目标均未出现在对应结果中；其它禁用工具还未逐项验证。旧 CLI 版本曾有 allowlist 问题报告，见[问题 #47102](https://github.com/openai/codex/issues/47102)。
 
 必须单独说明 `browser_run_code_unsafe` 的 RCE 等价风险。Origin 过滤只是便利限制，不是安全边界；如果客户端不能关闭危险工具，是否运行必须取决于可验证的宿主级权限限制。
 
@@ -133,15 +134,15 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-独立 stdio 检查完成 MCP 握手、25 项 `tools/list` 与隔离 Chromium 的 `about:blank` 快照。早期 Codex CLI 可见性请求曾返回空列表或没有可观察到的搜索调用。Apps-disabled 请求确认可发现允许的 `browser_snapshot`；针对禁用的 `browser_evaluate` 的只读负向搜索，在原始 payload 中只返回 `browser_snapshot`，未返回被禁用目标，见[负向探测证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)。
+独立 stdio 检查完成 MCP 握手、25 项 `tools/list` 与隔离 Chromium 的 `about:blank` 快照。早期 Codex CLI 可见性请求曾返回空列表或没有可观察到的搜索调用。Apps-disabled 请求确认可发现允许的 `browser_snapshot`；之后针对禁用的 `browser_evaluate` 和 `browser_run_code_unsafe` 各做一次只读负向搜索，两份原始 payload 都只返回 `browser_snapshot`，未返回相应目标，见[一般脚本工具证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)和[RCE 等价工具证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-unsafe-tool-probe-20261202.json)。
 
-Apps catalog 边界与 `browser_snapshot` 正向发现为 PASS。针对禁用的 `browser_evaluate`，本次负向查询结果未含目标，因此单项目标探测为 PASS；其它禁用工具还没有逐一查询。25 项 catalog 计数处于过滤前还是过滤后仍未确定，完整过滤范围尚未全部验证。全程没有调用 MCP 浏览器或 Codex Apps 工具，也没有访问 Demo。M1 页面、业务 Oracle、Demo 截图/浏览器 Trace 与遥测仍为 `NOT RUN`。
+Apps catalog 边界与 `browser_snapshot` 正向发现为 PASS。针对禁用的 `browser_evaluate` 和 `browser_run_code_unsafe`，两次负向查询都未返回目标，各自的单项目标探测为 PASS；其它禁用工具还没有逐一查询。25 项 catalog 计数处于过滤前还是过滤后仍未确定，完整过滤范围尚未全部验证。全程没有调用 MCP 浏览器或 Codex Apps 工具，也没有访问 Demo。M1 页面、业务 Oracle、Demo 截图/浏览器 Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
 ### Q8. Codex 的工具白名单是否生效？
-此前的 Apps-disabled 运行 trace 只记录 Playwright catalog、没有 `codex_apps`，因此 Apps catalog 边界通过，详见[该次运行证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-raw-payload-20261202.json)。本次针对禁用 `browser_evaluate` 的查询，其原始搜索 payload 只含允许的 `mcp__playwright__browser_snapshot`，未含目标，因此该单项目标探测为 PASS。由于其它禁用工具没有逐一查询，且本次 25 项 catalog 计数处于过滤前还是过滤后未确定，不能据此声称全套白名单均已验证。Codex CLI 0.171.0 源码确实实现了过滤，但完整运行时排除范围仍未全部验证。没有调用浏览器或 Codex Apps 工具，也没有连接 Demo。记录见[负向查询证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)。
+此前的 Apps-disabled 运行 trace 只记录 Playwright catalog、没有 `codex_apps`；这证明 Apps catalog 边界通过，详见[该次运行证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-raw-payload-20261202.json)。本次分别针对禁用 `browser_evaluate` 与 `browser_run_code_unsafe` 的查询，其原始搜索 payload 都只含允许的 `mcp__playwright__browser_snapshot`，未含各自目标；这两项目标探测为 PASS。其它禁用工具没有逐一查询，且 catalog 计数处于过滤前还是过滤后未确定，不能据此声称全套白名单均已验证。Codex CLI 0.171.0 源码确实实现了过滤，但完整运行时排除范围仍未全部验证。没有调用浏览器或 Codex Apps 工具，也没有连接 Demo。记录见[一般脚本工具查询](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)和[RCE 等价工具查询](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-unsafe-tool-probe-20261202.json)。
 
 ### Q9. 为什么隔离配置没有马上重试？
 临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
@@ -163,12 +164,12 @@ Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否�
 之前把 JSONL 中没有 `exec` / `tool_search` 项，以及 stderr 过滤无匹配，作为独立佐证不足。`codex exec --json` 的事件映射不含 Code Mode 嵌套调用项；源码将嵌套派发事件写到 `codex_otel.trace_safe`，而第六次的 `RUST_LOG` 只选了 `codex_core` / `codex_mcp`。CLI 请求还使用 `--ephemeral`，没有保存可回看的 rollout。源码和 prompt-input 审计解释了“为什么看不到”，但没有证明第五、六次实际发起了搜索或拿到了什么结果。以上为当时的可观察性结论。后续 Apps-disabled 请求已由 trace 验证只物化 Playwright catalog，确认一次成功 `tool_search`，并独立捕获原始结果；此前 410 项 `codex_apps` 目录的隔离疑问已在该次运行中关闭，完整记录见[原始 payload 证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-raw-payload-20261202.json)。较早轮次证据仍保留：[`codex-code-mode-observability-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-code-mode-observability-20261202.json)、[`codex-tool-search-dispatch-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-dispatch-20261202.json) 和遇到容量错误的 [`codex-tool-search-raw-payload-attempt-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-raw-payload-attempt-20261202.json)。
 
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。Apps-disabled trace 捕获了允许工具的正向查询；随后针对禁用的 `browser_evaluate` 做了一次负向查询，payload 中没有该目标，单项探测为 PASS。早期空结果的具体根因仍待定位，其他禁用工具的搜索排除效果尚未全部验证。M1 Demo、浏览器交互和独立 Oracle 尚未运行。
+当前没有已确认的 MCP 安装或浏览器启动故障。针对禁用的 `browser_evaluate` 与 `browser_run_code_unsafe` 做的两次只读负向搜索都未返回查询目标，各自的定向探测为 PASS；其它禁用工具的搜索排除效果尚未全部验证。早期空结果的具体根因仍待定位。M1 Demo、浏览器交互和独立 Oracle 尚未运行。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
 - 官方资料将 `browser_run_code_unsafe` 标记为 RCE 等价能力；Origin 过滤不影响 redirect，也不是安全边界。只连接获批的 Codex Host 与 localhost 合成 Demo，并在工具清单确认及宿主权限检查后再运行。
-- 独立 stdio 的原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。负向搜索确认 `browser_evaluate` 未出现在本次模型搜索结果中；其它禁用工具尚未逐项验证。本轮没有调用浏览器或访问 Demo，在确认目标 Host 的全部工具限制和宿主权限前不连接 Demo。
+- 独立 stdio 的原始 `tools/list` 包含 `browser_run_code_unsafe` 和 `browser_evaluate`，均未调用。Codex 负向搜索分别确认这两个禁用工具未出现在各自的模型搜索结果中；其它禁用工具尚未逐项验证。本轮没有调用浏览器或访问 Demo，在确认目标 Host 的全部工具限制和宿主权限前不连接 Demo。
 - 默认 Profile 会持久化登录状态；候选配置用 `--isolated`，不得使用个人 Profile 或 Extension 连接。
 - Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
 - 遥测和本机实际外发流量尚未验证，不能声称零遥测。
@@ -179,13 +180,13 @@ Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否�
 ## 13. 写作验收与证据清单
 - [x] 直接 Node MCP 启动与 tools/list 的 214 ms 离线检查已记录；它没有测量 Codex 所用 npx 启动耗时。
 - [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；直接 Node 对照削弱了启动竞态假设，根因仍未确认。
-- [x] Codex CLI 0.171.0 的 Code Mode 搜索门控、JSONL 事件映射与嵌套 trace target 已核对；Apps-disabled 请求捕获原始正向结果；针对禁用 `browser_evaluate` 的单项目标负向探测为 PASS。其它禁用工具未逐项核验，完整运行时白名单效果未全部验证。证据见 [`codex-tool-search-disabled-tool-probe-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)。
+- [x] Codex CLI 0.171.0 的 Code Mode 搜索门控、JSONL 事件映射与嵌套 trace target 已核对；Apps-disabled 请求捕获原始正向结果；针对禁用 `browser_evaluate` 与 `browser_run_code_unsafe` 的单项目标负向探测均为 PASS。其它禁用工具未逐项核验，完整运行时白名单效果未全部验证。证据见 [`codex-tool-search-disabled-tool-probe-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json) 与 [`codex-tool-search-unsafe-tool-probe-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-unsafe-tool-probe-20261202.json)。
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
 - [x] 三次临时 Codex CLI 可见性检查、第四次未调用搜索、第五和第六次未能核验的搜索报告、两次 `tool_search` trace（包括一次模型容量错误）及一次 Apps-disabled 的原始 payload 捕获均已记录。
 - [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
-- [ ] `tool_search`、原始 payload 捕获、Apps-disabled 的 Apps catalog 边界及禁用 `browser_evaluate` 的单项负向探测均为 PASS；其余禁用 Playwright 工具的运行时排除仍未逐项验证。浏览器交互、宿主业务权限边界和 M1 业务路径/只读 Oracle 仍为 `NOT RUN`。
+- [ ] `tool_search`、原始 payload 捕获、Apps-disabled 的 Apps catalog 边界以及禁用 `browser_evaluate`、`browser_run_code_unsafe` 的两项目标负向探测均为 PASS；其余禁用 Playwright 工具的运行时排除仍未逐项验证。浏览器交互、宿主业务权限边界和 M1 业务路径/只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
 ## 参考
@@ -219,5 +220,6 @@ Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否�
 - [Codex CLI 0.171.0 `codex_apps` compatibility registration](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/mcp.rs#L2301-L2349)
 - [Codex CLI 0.171.0 Rollout Trace Zstandard payload record format](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/README.md)
 - 单项负向探测：[`codex-tool-search-disabled-tool-probe-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-disabled-tool-probe-20261202.json)
+- RCE 等价工具负向探测：[`codex-tool-search-unsafe-tool-probe-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-unsafe-tool-probe-20261202.json)
 - 研究记录：[`tools/playwright-mcp/research-2026-12-01.md`](../../../../tools/playwright-mcp/research-2026-12-01.md)
 - 业务契约：[`contracts/cases/M1.yaml`](../../../../contracts/cases/M1.yaml)，只采用 `approved_for_demo` 中明确规则；`unknowns_to_approve` 保持范围外。
