@@ -465,14 +465,23 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     return;
   }
 
-  if (path === "/" || path === "/app.js" || path === "/styles.css") {
+  if (path === "/favicon.ico") {
+    requireMethod(req, "GET");
+    res.writeHead(302, { location: "/favicon.svg", "cache-control": "no-store" });
+    res.end();
+    return;
+  }
+
+  if (path === "/" || path === "/app.js" || path === "/styles.css" || path === "/favicon.svg") {
     requireMethod(req, "GET");
     const filename = path === "/" ? "index.html" : path.slice(1);
     const contentType = filename.endsWith(".js")
       ? "text/javascript; charset=utf-8"
       : filename.endsWith(".css")
         ? "text/css; charset=utf-8"
-        : "text/html; charset=utf-8";
+        : filename.endsWith(".svg")
+          ? "image/svg+xml"
+          : "text/html; charset=utf-8";
     res.writeHead(200, {
       "content-type": contentType,
       "cache-control": "no-store",

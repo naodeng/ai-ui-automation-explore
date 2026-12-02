@@ -1,0 +1,189 @@
+{
+  "run_id": "pwmcp-m1-r01-20261202",
+  "observed_at_utc": {
+    "started": "2026-12-02T10:26:40Z",
+    "finished": "2026-12-02T10:27:20Z"
+  },
+  "scope_status": "PASS",
+  "scope": "One approved synthetic M1-R01 Silver-to-Gold browser scenario on the loopback demo, followed by an independent read-only Oracle GET.",
+  "application_run": {
+    "case_id": "M1",
+    "scenario_id": "silver_to_gold",
+    "run_id": "m1-4bcd01c2-e1be-40d9-8d6b-b89bdc925bf7",
+    "ui_observation": {
+      "tier": "Gold",
+      "event_version": 6,
+      "rule_id": "M1-R01",
+      "authorization": "allowed"
+    },
+    "oracle_get": {
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:4180/api/oracle?run_id=m1-4bcd01c2-e1be-40d9-8d6b-b89bdc925bf7",
+      "exit_code": 0,
+      "response": {
+        "case_id": "M1",
+        "run_id": "m1-4bcd01c2-e1be-40d9-8d6b-b89bdc925bf7",
+        "seed_id": "m1-gold-to-silver",
+        "observed_at": "2026-11-23T10:00:00.000Z",
+        "membership_authorization": {
+          "rule_id": "M1-R01",
+          "resource": "gold-only purchase",
+          "session_kind": "current",
+          "session_id": "session_m1_current",
+          "decision": "allowed",
+          "effective_tier": "gold",
+          "event_version": 6,
+          "observed_at": "2026-11-23T10:00:00.000Z"
+        },
+        "membership_events": {
+          "effective_tier": "gold",
+          "current_event_version": 6,
+          "transitions": [
+            {
+              "event_version": 6,
+              "event_type": "threshold_reached",
+              "from_tier": "silver",
+              "to_tier": "gold",
+              "disposition": "applied",
+              "observed_at": "2026-11-23T10:00:00.000Z"
+            }
+          ],
+          "replay_attempts": []
+        },
+        "entitlement_ledger": {
+          "historical_coupon": {
+            "claimed": true,
+            "current_status": "valid_at_seed",
+            "expiry_policy": "retain_until_expiry",
+            "exact_expiry": "2026-11-23T10:00:30.000Z"
+          }
+        }
+      }
+    }
+  },
+  "environment": {
+    "codex_cli": "0.171.0",
+    "model": "gpt-6.1-terra",
+    "auth_mode": "ChatGPT",
+    "approval_review_model": "codex-auto-review",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "playwright_mcp_package": "@playwright/mcp@0.0.86",
+    "browser": "Chromium, headless, isolated"
+  },
+  "codex_invocation": {
+    "environment": {
+      "CODEX_ROLLOUT_TRACE_ROOT": "/private/tmp/codex-pwmcp-m1-r01-20261202/trace",
+      "RUST_LOG": "codex_otel.trace_safe=info"
+    },
+    "arguments": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--approve-for-me",
+      "--skip-git-repo-check",
+      "-C",
+      "/private/tmp",
+      "--model",
+      "gpt-6.1-terra",
+      "--enable",
+      "code_mode",
+      "--enable",
+      "code_mode_tool_search",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "-c",
+      "suppress_unstable_features_warning=true",
+      "-c",
+      "mcp_servers.playwright.enabled=true",
+      "-c",
+      "mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"",
+      "-c",
+      "mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]",
+      "-c",
+      "mcp_servers.playwright.startup_timeout_sec=15",
+      "-c",
+      "mcp_servers.playwright.default_tools_approval_mode=\"prompt\"",
+      "-c",
+      "mcp_servers.playwright.enabled_tools=[\"browser_navigate\", \"browser_snapshot\", \"browser_click\", \"browser_take_screenshot\"]",
+      "-c",
+      "mcp_servers.playwright.disabled_tools=[\"browser_evaluate\", \"browser_run_code_unsafe\", \"browser_file_upload\", \"browser_drop\", \"browser_network_request\", \"browser_network_requests\"]"
+    ],
+    "request": "Use exactly one Code Mode tool_search query: playwright browser_navigate browser_snapshot browser_click browser_take_screenshot. If any of those four tools is absent from the result, stop without browser actions. Otherwise navigate exactly once to http://127.0.0.1:4180/, take a snapshot, click exactly once on the visible Silver to Gold scenario button for silver_to_gold, take a second snapshot, then take one screenshot. Use only those four returned browser tools; do not call shell, any other tool, external URL, browser evaluation, unsafe code, uploads, drops, or network-request tools. Report whether the tier is Gold, event version is v6, and M1-R01 shows allowed, plus any screenshot artifact path or content indicator returned by the tool.",
+    "exit_code": 0
+  },
+  "mcp_configuration": {
+    "apps_disabled": true,
+    "plugins_disabled": true,
+    "enabled_tools": [
+      "browser_navigate",
+      "browser_snapshot",
+      "browser_click",
+      "browser_take_screenshot"
+    ],
+    "disabled_tools": [
+      "browser_evaluate",
+      "browser_run_code_unsafe",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_network_request",
+      "browser_network_requests"
+    ],
+    "effective_approval_and_sandbox": "approval_policy=on-request; sandbox_policy=workspace-write; Codex automatic review enabled with --approve-for-me"
+  },
+  "tool_calls": [
+    { "name": "tool_search", "count": 1, "result": "All four enabled browser tools were found." },
+    { "name": "browser_navigate", "count": 1, "result": "completed" },
+    { "name": "browser_snapshot", "count": 2, "result": "completed" },
+    { "name": "browser_click", "count": 1, "result": "completed; clicked silver_to_gold once" },
+    { "name": "browser_take_screenshot", "count": 1, "result": "completed" }
+  ],
+  "commands": [
+    { "command": "npm run dev:m1", "sandbox_attempt_exit_code": 1, "sandbox_error": "listen EPERM on 127.0.0.1:4180", "approved_local_start": "server started and listened on http://127.0.0.1:4180" },
+    { "command": "codex exec --ignore-user-config --ephemeral --json --approve-for-me --skip-git-repo-check -C /private/tmp --model gpt-6.1-terra --enable code_mode --enable code_mode_tool_search --disable apps --disable plugins", "exit_code": 0 },
+    { "command": "curl --noproxy '*' --fail-with-body --silent --show-error 'http://127.0.0.1:4180/api/oracle?run_id=m1-4bcd01c2-e1be-40d9-8d6b-b89bdc925bf7'", "sandbox_attempt_exit_code": 7, "approved_loopback_get_exit_code": 0 },
+    { "command": "SIGINT M1 demo process after Oracle read", "exit_code": 130, "listener_after_stop": false }
+  ],
+  "artifacts": {
+    "screenshot": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r01-20261202.png",
+      "sha256": "9f09eef1db3e009076c0f6e158e0e14c9ea7bc971917ad3b9f9fd1bffdad3969",
+      "bytes": 176195
+    },
+    "pre_snapshot": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r01-pre-snapshot-20261202.yml",
+      "sha256": "2a6c5cd2bc0929bfc53a5b90ea8514ca4c333273f91f3d55614364a0bacb04a1",
+      "bytes": 7017
+    },
+    "post_snapshot": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r01-post-snapshot-20261202.yml",
+      "sha256": "529f259b04273b344bf7b3caaf052eb0156c7d79b85d581dea8953ae849ac4b4",
+      "bytes": 7370
+    },
+    "console_log_before_followup_fix": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r01-console-before-favicon-fix-20261202.log",
+      "sha256": "bf8d7872c9ed09d8218aad6c9c4a3bc196d6866f5179e03d2d294bb5a17af481",
+      "bytes": 276
+    }
+  },
+  "follow_up_issue": {
+    "observed": "The browser's /favicon.ico request returned 404 twice during navigation and post-click refresh.",
+    "change": "Added an explicit M1 favicon.svg and a /favicon.ico redirect to it.",
+    "post_change_browser_recheck": "NOT RUN"
+  },
+  "privacy_and_network": {
+    "browser_navigation_target": "http://127.0.0.1:4180/ only",
+    "external_websites_visited": false,
+    "model_service": "Codex used ChatGPT-authenticated model inference and automatic review; page snapshots and the synthetic screenshot were returned to those model calls.",
+    "telemetry_or_other_egress_measurement": "NOT RUN",
+    "data": "M1 synthetic fixture only; this was not an air-gapped or local-only model run."
+  },
+  "limitations": [
+    "Only M1-R01 was run. M1-R02 through M1-R05 and the remaining M1 behaviors are NOT RUN in this experiment.",
+    "The successful tool calls prove availability in this ephemeral Codex CLI invocation, not persistent Codex Desktop registration or the complete runtime inventory.",
+    "No npm test suite or deterministic Playwright regression suite was run in this round."
+  ]
+}
