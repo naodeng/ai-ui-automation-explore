@@ -2,7 +2,7 @@
   "run_id": "pwmcp-codex-tool-search-dispatch-20261202",
   "date": "2026-12-02",
   "started_at_utc": "2026-12-02T07:36:10.017Z",
-  "scope": "One approved Code Mode tool_search query for the isolated Playwright MCP tool catalog; no MCP browser call and no Demo navigation",
+  "scope": "One approved Code Mode tool_search query with one user-configured Playwright MCP server; the host also materialized a separate Codex Apps catalog; no MCP browser call and no Demo navigation",
   "preflight_attempt": {
     "execution": "sandboxed",
     "codex_exec_exit_code": 1,
@@ -38,6 +38,14 @@
     "ignore_user_config": true,
     "ephemeral": true,
     "trace_filter": "RUST_LOG=codex_otel.trace_safe=info",
+    "host_catalog_observations": {
+      "configured_mcp_server_count": 1,
+      "configured_playwright_tool_count": 25,
+      "codex_apps_tool_count": 410,
+      "codex_apps_catalog_sources_seen": ["cached", "live"],
+      "plugins_feature": false,
+      "interpretation": "The runtime contained one user-configured Playwright MCP server, but the Codex Apps catalog was also materialized. This run did not establish whether all Codex Apps definitions were searchable through Code Mode; no Codex Apps tool was called. Do not describe this as a single-catalog tool surface."
+    },
     "query": "playwright browser_snapshot",
     "prompt_constraints": "Exactly one built-in Code Mode tool_search call; do not call returned MCP tools or any other tool; no shell, browser, navigation, or Demo operations.",
     "jsonl_event_count": 5,

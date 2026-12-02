@@ -1,0 +1,65 @@
+{
+  "run_id": "pwmcp-codex-tool-search-raw-payload-attempt-20261202",
+  "date": "2026-12-02",
+  "started_at_utc": "2026-12-02T07:51:43.176Z",
+  "scope": "One approved request to capture the Playwright MCP tool_search result through the local Codex rollout trace; no browser tool call and no Demo navigation",
+  "codex_cli": "0.171.0",
+  "model": "gpt-6.1-terra",
+  "auth_mode": "Chatgpt",
+  "provider_identifier": "NOT_REPORTED",
+  "trace_capture": {
+    "environment_variable": "CODEX_ROLLOUT_TRACE_ROOT",
+    "trace_root": "/private/tmp/codex-pwmcp-payload-20261202.S5wDlg/trace",
+    "trace_bundle": "/private/tmp/codex-pwmcp-payload-20261202.S5wDlg/trace/trace-6f9b39bb-0362-438d-9751-6be0276f1311-01a235bc-dccf-7293-80be-8564743005aa",
+    "bundle_files": ["manifest.json", "trace.jsonl", "payloads/000001.zst", "state.json"],
+    "bundle_contains_raw_prompt_context": true,
+    "raw_bundle_copied_into_repository": false,
+    "privacy_note": "Raw trace bundles can contain prompts, responses, tool inputs/outputs, and paths. The bundle remains local under /private/tmp; only aggregate metadata is recorded here."
+  },
+  "request": {
+    "command": "CODEX_ROLLOUT_TRACE_ROOT=/private/tmp/codex-pwmcp-payload-20261202.S5wDlg/trace RUST_LOG=codex_otel.trace_safe=info codex exec --ignore-user-config --ephemeral --json --sandbox read-only --skip-git-repo-check -C /private/tmp --model gpt-6.1-terra --enable code_mode --enable code_mode_tool_search --disable plugins -c 'mcp_servers.playwright.enabled=true' -c 'mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"' -c 'mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]' -c 'mcp_servers.playwright.startup_timeout_sec=15' -c 'mcp_servers.playwright.default_tools_approval_mode=\"prompt\"' -c 'mcp_servers.playwright.enabled_tools=[\"browser_snapshot\"]' -c 'mcp_servers.playwright.disabled_tools=[\"browser_evaluate\", \"browser_run_code_unsafe\", \"browser_file_upload\", \"browser_drop\", \"browser_network_request\", \"browser_network_requests\"]' 'Call exactly one built-in Code Mode tool_search with query \"playwright browser_snapshot\". Return the complete tool_search result or, if a structured result cannot be shown, the exact names and short descriptions returned. Do not call any returned MCP tool. Do not call any other tool. Do not use shell, open a browser, navigate to any website, or access any Demo. If the search function is unavailable or returns an error, report that directly without guessing.'",
+    "websocket_request_success": true,
+    "server_error": "Selected model is at capacity. Please try a different model.",
+    "server_error_event": "codex.sse_event event.kind=response.completed",
+    "tool_search_dispatch_status": "NOT_RUN",
+    "codex_exec_exit_code": 1,
+    "exit_context": "The model endpoint returned the capacity error before Code Mode execution. After no further progress, the CLI process received SIGINT and exited with code 1.",
+    "usage": "NOT_REPORTED"
+  },
+  "trace_reduction": {
+    "command": "codex debug trace-reduce /private/tmp/codex-pwmcp-payload-20261202.S5wDlg/trace/trace-6f9b39bb-0362-438d-9751-6be0276f1311-01a235bc-dccf-7293-80be-8564743005aa",
+    "exit_code": 0,
+    "trace_status": "completed",
+    "inference_calls": 1,
+    "code_cells": 0,
+    "tool_calls": 0,
+    "raw_payload_references": 16,
+    "tool_result_payload_reference": "ABSENT"
+  },
+  "capture_method_audit": {
+    "tool_result_reference_field": "ToolCall.raw_result_payload_id",
+    "raw_payload_storage": "payloads/*.zst in the local trace bundle",
+    "reducer": "codex debug trace-reduce",
+    "method_status": "CONFIRMED_BY_VERSION_PINNED_SOURCE_AND_LOCAL_HELP",
+    "sources": [
+      "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/README.md#L171-L180",
+      "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/README.md#L242-L259",
+      "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/src/model/runtime.rs#L1065-L1145"
+    ]
+  },
+  "host_tool_catalogs": {
+    "configured_mcp_server": {"name": "playwright", "tool_count": 25, "catalog_source": "live"},
+    "codex_apps": {"tool_count": 410, "catalog_sources_seen": ["cached", "live"], "plugins_feature": false},
+    "codex_apps_tools_called": 0,
+    "interpretation": "One user-configured MCP server does not mean the host exposed only one tool catalog. Code Mode search coverage of all 410 Codex Apps definitions remains unverified. No Codex Apps tool was called."
+  },
+  "result": {
+    "raw_tool_search_payload_captured": false,
+    "tool_search_status": "NOT_RUN",
+    "mcp_browser_tool_called": false,
+    "demo_accessed": false,
+    "global_config_modified": false,
+    "next_request_requires_fresh_approval": true,
+    "root_cause_of_earlier_empty_search": "NOT_CONFIRMED"
+  }
+}
