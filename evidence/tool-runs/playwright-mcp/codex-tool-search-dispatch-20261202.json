@@ -1,0 +1,83 @@
+{
+  "run_id": "pwmcp-codex-tool-search-dispatch-20261202",
+  "date": "2026-12-02",
+  "started_at_utc": "2026-12-02T07:36:10.017Z",
+  "scope": "One approved Code Mode tool_search query for the isolated Playwright MCP tool catalog; no MCP browser call and no Demo navigation",
+  "preflight_attempt": {
+    "execution": "sandboxed",
+    "codex_exec_exit_code": 1,
+    "jsonl_bytes": 0,
+    "stderr": "failed to initialize in-process app-server client: Operation not permitted (os error 1)",
+    "model_turn_started": false
+  },
+  "successful_execution": {
+    "execution": "one-time sandbox escalation after the preflight app-server permission failure",
+    "codex_cli": "0.171.0",
+    "codex_exec_exit_code": 0,
+    "command": "RUST_LOG=codex_otel.trace_safe=info codex exec --ignore-user-config --ephemeral --json --sandbox read-only --skip-git-repo-check -C /private/tmp --model gpt-6.1-terra --enable code_mode --enable code_mode_tool_search --disable plugins -c 'mcp_servers.playwright.enabled=true' -c 'mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"' -c 'mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]' -c 'mcp_servers.playwright.startup_timeout_sec=15' -c 'mcp_servers.playwright.default_tools_approval_mode=\"prompt\"' -c 'mcp_servers.playwright.enabled_tools=[\"browser_snapshot\"]' -c 'mcp_servers.playwright.disabled_tools=[\"browser_evaluate\", \"browser_run_code_unsafe\", \"browser_file_upload\", \"browser_drop\", \"browser_network_request\", \"browser_network_requests\"]' 'Call exactly one built-in Code Mode tool_search with query \"playwright browser_snapshot\". Return the complete tool_search result or, if a structured result cannot be shown, the exact names and short descriptions returned. Do not call any returned MCP tool. Do not call any other tool. Do not use shell, open a browser, navigate to any website, or access any Demo. If the search function is unavailable or returns an error, report that directly without guessing.'",
+    "model": "gpt-6.1-terra",
+    "auth_mode": "Chatgpt",
+    "provider_identifier": "NOT_REPORTED",
+    "features": {
+      "code_mode": true,
+      "code_mode_tool_search": true,
+      "plugins": false
+    },
+    "mcp_server": {
+      "name": "playwright",
+      "package_entry": "/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js",
+      "browser": "chromium",
+      "headless": true,
+      "isolated": true,
+      "enabled_tools": ["browser_snapshot"],
+      "disabled_tools": ["browser_evaluate", "browser_run_code_unsafe", "browser_file_upload", "browser_drop", "browser_network_request", "browser_network_requests"],
+      "default_tools_approval_mode": "prompt"
+    },
+    "sandbox": "read-only",
+    "working_directory": "/private/tmp",
+    "ignore_user_config": true,
+    "ephemeral": true,
+    "trace_filter": "RUST_LOG=codex_otel.trace_safe=info",
+    "query": "playwright browser_snapshot",
+    "prompt_constraints": "Exactly one built-in Code Mode tool_search call; do not call returned MCP tools or any other tool; no shell, browser, navigation, or Demo operations.",
+    "jsonl_event_count": 5,
+    "trace_events": {
+      "nested_dispatch_event": "codex.code_mode.nested_tool_dispatched",
+      "nested_dispatch_count": 1,
+      "nested_tool_name": "tool_search",
+      "tool_namespace": "functions",
+      "tool_source": "code_mode",
+      "tool_result_event": "codex.tool_result",
+      "tool_result_success": true,
+      "tool_result_output_length": 804,
+      "tool_result_output_truncated": false,
+      "tool_origin": "builtin",
+      "mcp_tool": false
+    },
+    "assistant_final_reported_tools": ["mcp__playwright__browser_snapshot"],
+    "assistant_final_included_tool_schema": true,
+    "raw_tool_search_result_payload_captured_in_trace": false,
+    "usage": {
+      "input_tokens": 47370,
+      "cached_input_tokens": 23424,
+      "output_tokens": 239,
+      "reasoning_output_tokens": 0
+    },
+    "captured_logs": {
+      "stdout_jsonl": "/private/tmp/codex-pwmcp-search-20261202.xRmZpR/stdout.jsonl",
+      "stderr_trace": "/private/tmp/codex-pwmcp-search-20261202.xRmZpR/stderr.log",
+      "raw_logs_copied_into_repository": false
+    }
+  },
+  "result": {
+    "tool_search_dispatch_status": "PASS",
+    "tool_search_execution_status": "PASS",
+    "tool_search_result_payload_status": "NOT_VERIFIED",
+    "assistant_reported_found_tools": ["mcp__playwright__browser_snapshot"],
+    "browser_mcp_tool_called": false,
+    "demo_accessed": false,
+    "global_config_modified": false,
+    "prior_empty_search_root_cause": "NOT_CONFIRMED",
+    "interpretation": "The corrected trace directly confirms one successful built-in tool_search dispatch and a successful 804-character result. The trace does not contain the result payload; the assistant final message reports one matching Playwright tool and includes its schema, so the exact result content is not independently captured. This confirms the current isolated configuration can dispatch tool_search but does not establish the cause of earlier empty results."
+  }
+}
