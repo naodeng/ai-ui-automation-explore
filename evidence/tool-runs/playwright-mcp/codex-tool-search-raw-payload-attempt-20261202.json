@@ -53,6 +53,29 @@
     "codex_apps_tools_called": 0,
     "interpretation": "One user-configured MCP server does not mean the host exposed only one tool catalog. Code Mode search coverage of all 410 Codex Apps definitions remains unverified. No Codex Apps tool was called."
   },
+  "apps_catalog_control_preflight": {
+    "command": "codex features list --disable apps --disable plugins | rg '^(apps|plugins)\\s'",
+    "exit_code": 0,
+    "observed_features": {"apps": false, "plugins": false},
+    "override_persistence": "CLI feature overrides only; no global config was modified",
+    "source_audit": {
+      "feature_definition": "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/features/src/lib.rs#L2681-L2683",
+      "apps_auth_gate": "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/features/src/lib.rs#L3433-L3437",
+      "implicit_codex_apps_registration_gate": "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/mcp.rs#L2301-L2349"
+    },
+    "source_based_expectation": "With apps disabled, the Codex CLI 0.171.0 MCP runtime should remove the implicit codex_apps compatibility registration. This is a source-based expectation, not yet verified in a model request or runtime catalog trace.",
+    "offline_prompt_input_probe": {
+      "command": "codex debug prompt-input --disable apps --disable plugins --disable code_mode",
+      "exit_code": 1,
+      "error": "Operation not permitted (os error 1) while initializing local Codex runtime",
+      "model_request_sent": false
+    },
+    "next_request_plan": {
+      "flags_to_add": ["--disable apps", "--disable plugins"],
+      "runtime_assertion": "Trace must show no codex_apps catalog and only the configured Playwright catalog before evaluating the tool_search result.",
+      "approval_required": true
+    }
+  },
   "result": {
     "raw_tool_search_payload_captured": false,
     "tool_search_status": "NOT_RUN",

@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；前三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次模型没有产生搜索调用。第五、六次记录仍为 `NOT_VERIFIED`。后续一次隔离请求通过修正 trace 确认 `tool_search` 派发及成功返回（804 字符）；最终答复列出 `mcp__playwright__browser_snapshot`，但原始搜索结果 payload 尚未独立捕获。随后启用 Rollout Trace 的捕获尝试遇到模型容量错误，未进入 Code Mode。trace 还记录 Host 同时物化 410 项 `codex_apps` 工具目录；没有调用其中的工具，隔离范围仍需复核。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；前三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次模型没有产生搜索调用。第五、六次记录仍为 `NOT_VERIFIED`。后续一次隔离请求通过修正 trace 确认 `tool_search` 派发及成功返回（804 字符）；最终答复列出 `mcp__playwright__browser_snapshot`，但原始搜索结果 payload 尚未独立捕获。随后启用 Rollout Trace 的捕获尝试遇到模型容量错误，未进入 Code Mode。trace 还记录 Host 同时物化 410 项 `codex_apps` 工具目录；没有调用其中的工具。CLI feature list 确认 `--disable apps --disable plugins` 可关闭两项功能，且 0.171.0 源码将隐式 Apps catalog 注册置于 Apps 开关之后；实际运行目录是否已收窄仍待验证。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -76,7 +76,7 @@ flowchart LR
 
 ### 下一步的业务 Quick Start（NOT RUN）
 
-1. 直接 payload 捕获方法已由官方 trace 格式和本机 reducer 确认，但当前尝试因模型容量错误停在 `NOT RUN`；Host 还加载了 410 项 Codex Apps 定义。再次核验前需另行批准请求，并先收窄或明确接受工具目录范围；目前不得据此连接 Demo。
+1. 直接 payload 捕获方法已由官方 trace 格式和本机 reducer 确认，但当前尝试因模型容量错误停在 `NOT RUN`；Host 还加载了 410 项 Codex Apps 定义。下次获批请求将加 `--disable apps --disable plugins`，并先从 trace 核实 `codex_apps` 目录确实消失、仅保留指定 Playwright catalog，再读取搜索结果；源码门控尚未代替运行证据。目前不得据此连接 Demo。
 2. 工具过滤和宿主权限边界通过后，再单独获批运行 `npm run dev:m1`，仅访问 `http://127.0.0.1:4180/` 的合成会员 Demo。
 3. 仅操作批准的 Fixture 场景，记录 Run ID、Seed、Fake Clock、工具结果、页面截图和脱敏日志。
 4. 用 M1 只读 Oracle 验证会员事件、授权、权益账本与 Fake Clock；页面快照本身不能证明业务正确。
@@ -129,13 +129,13 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次模型没有产生搜索调用。第五、六次启用 Code Mode 搜索后，模型报告找到了 `mcp__playwright__browser_snapshot`，但当时采集方式不能观察嵌套调用。后续一次请求的修正 trace 确认恰好一次 `tool_search` 派发且内置工具返回成功、输出 804 字符；最终答复列出该 Playwright 工具及 schema，但原始搜索 payload 未被 trace 保存。再后一次启用 Rollout Trace 的捕获尝试遇到模型容量错误；还原结果为 1 个 inference、0 个 CodeCell 和 0 个 ToolCall，因此没有搜索结果可提取。两次 trace 均显示 Host 还物化了 410 项 `codex_apps` 工具目录；没有调用 MCP 浏览器或 Codex Apps 工具，也没有访问 Demo。M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次模型没有产生搜索调用。第五、六次启用 Code Mode 搜索后，模型报告找到了 `mcp__playwright__browser_snapshot`，但当时采集方式不能观察嵌套调用。后续一次请求的修正 trace 确认恰好一次 `tool_search` 派发且内置工具返回成功、输出 804 字符；最终答复列出该 Playwright 工具及 schema，但原始搜索 payload 未被 trace 保存。再后一次启用 Rollout Trace 的捕获尝试遇到模型容量错误；还原结果为 1 个 inference、0 个 CodeCell 和 0 个 ToolCall，因此没有搜索结果可提取。两次 trace 均显示 Host 还物化了 410 项 `codex_apps` 工具目录。后续只读检查中，`codex features list --disable apps --disable plugins` 显示两个开关均为 `false`；0.171.0 源码将隐式 `codex_apps` 注册置于 Apps 功能门控之后。`debug prompt-input` 初始化因本机权限错误失败，所以实际请求目录尚未核实。没有调用 MCP 浏览器或 Codex Apps 工具，也没有访问 Demo。M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
 ### Q8. Codex 的工具白名单是否生效？
-首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。后续请求使用 `--ignore-user-config`、关闭 plugins，并只配置 Playwright MCP；trace 确认了一次成功的 `tool_search` 派发，但原始结果 payload 未保存。trace 还显示 Host 物化了 410 项 `codex_apps` 工具目录；这不等于只有 Playwright 的工具面，且该目录的 Code Mode 可见性尚未核实。没有调用浏览器或 Codex Apps 工具，也没有连接 Demo。
+首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。后续请求使用 `--ignore-user-config`、关闭 plugins，并只配置 Playwright MCP；trace 确认了一次成功的 `tool_search` 派发，但原始结果 payload 未保存。trace 还显示 Host 物化了 410 项 `codex_apps` 工具目录；这不等于只有 Playwright 的工具面，且该目录的 Code Mode 可见性尚未核实。CLI feature list 验证 `--disable apps --disable plugins` 会把两项都设为 `false`；Codex 0.171.0 源码显示隐式 `codex_apps` compatibility registration 受 `apps_enabled` 控制，因此这是下一次核查的收窄方法。`debug prompt-input` 本机预检因 `Operation not permitted` 退出码 `1`，尚无运行时 trace 证明目录已收窄。没有调用浏览器或 Codex Apps 工具，也没有连接 Demo。记录见[原始 payload 捕获尝试及预检证据](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-raw-payload-attempt-20261202.json)。
 
 ### Q9. 为什么隔离配置没有马上重试？
 临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
@@ -179,7 +179,7 @@ Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否�
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
 - [x] 三次临时 Codex CLI 可见性检查、第四次未调用搜索、第五和第六次未能核验的搜索报告、一次成功 `tool_search` trace 和一次容量错误的 payload 捕获尝试均已记录。
 - [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
-- [ ] 一次 Code Mode 搜索派发已通过；原始 payload 捕获尝试遇容量错误，浏览器调用权限边界和 M1 业务路径/只读 Oracle 仍为 `NOT RUN`。Host 的 410 项 Codex Apps 工具目录范围待审查。
+- [ ] 一次 Code Mode 搜索派发已通过；原始 payload 捕获尝试遇容量错误。CLI Apps 开关预检和源码审计找到收窄候选，但运行目录尚未验证；浏览器调用权限边界和 M1 业务路径/只读 Oracle 仍为 `NOT RUN`。
 - [ ] M1 实测后再补截图、日志与 Oracle 证据；技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
 ## 参考
