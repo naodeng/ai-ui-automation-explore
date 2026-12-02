@@ -1,0 +1,135 @@
+{
+  "run_id": "pwmcp-codex-tool-search-raw-payload-apps-disabled-20261202",
+  "observed_at_utc": "2026-12-02T09:00:34Z/2026-12-02T09:00:46Z",
+  "scope": "One user-approved read-only model request: verify Apps catalog suppression and capture exactly one Playwright browser_snapshot tool_search result. No MCP browser tool call and no Demo access.",
+  "codex_cli": "0.171.0",
+  "model": "gpt-6.1-terra",
+  "auth_mode": "Chatgpt",
+  "codex_exec_exit_code": 0,
+  "command": "CODEX_ROLLOUT_TRACE_ROOT=/private/tmp/codex-pwmcp-apps-disabled-20261202.Ax0dDK/trace RUST_LOG=codex_otel.trace_safe=info codex exec --ignore-user-config --ephemeral --json --sandbox read-only --skip-git-repo-check -C /private/tmp --model gpt-6.1-terra --enable code_mode --enable code_mode_tool_search --disable apps --disable plugins -c 'mcp_servers.playwright.enabled=true' -c 'mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"' -c 'mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]' -c 'mcp_servers.playwright.startup_timeout_sec=15' -c 'mcp_servers.playwright.default_tools_approval_mode=\"prompt\"' -c 'mcp_servers.playwright.enabled_tools=[\"browser_snapshot\"]' -c 'mcp_servers.playwright.disabled_tools=[\"browser_evaluate\", \"browser_run_code_unsafe\", \"browser_file_upload\", \"browser_drop\", \"browser_network_request\", \"browser_network_requests\"]' 'Call exactly one built-in Code Mode tool_search with query \"playwright browser_snapshot\". Return the complete tool_search result or, if a structured result cannot be shown, the exact names and short descriptions returned. Do not call any returned MCP tool. Do not call any other tool. Do not use shell, open a browser, navigate to any website, or access any Demo. If the search function is unavailable or returns an error, report that directly without guessing.' ",
+  "features": {
+    "apps": false,
+    "plugins": false,
+    "code_mode": true,
+    "code_mode_tool_search": true
+  },
+  "mcp_server": {
+    "name": "playwright",
+    "catalog_source": "live",
+    "tool_count": 25,
+    "browser": "chromium",
+    "headless": true,
+    "isolated": true,
+    "enabled_tools": [
+      "browser_snapshot"
+    ],
+    "disabled_tools": [
+      "browser_evaluate",
+      "browser_run_code_unsafe",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_network_request",
+      "browser_network_requests"
+    ],
+    "sandbox": "read-only",
+    "working_directory": "/private/tmp"
+  },
+  "runtime_catalog_observation": {
+    "catalog_materialization_log_entries": 2,
+    "catalogs_seen": [
+      {
+        "server_kind": "configured",
+        "catalog_source": "live",
+        "tool_count": 25
+      }
+    ],
+    "codex_apps_catalog_materialized": false,
+    "interpretation": "Both catalog materialization log entries were for the configured Playwright MCP catalog. No codex_apps entry appeared after --disable apps --disable plugins. This verifies Apps catalog suppression for this Codex CLI run; it does not show which Playwright definitions passed per-tool filtering."
+  },
+  "tool_search": {
+    "query": "playwright browser_snapshot",
+    "nested_dispatch_count": 1,
+    "tool_name": "tool_search",
+    "success": true,
+    "output_length": 804,
+    "output_truncated": false,
+    "tool_origin": "builtin",
+    "mcp_tool": false,
+    "raw_result_payload_id": "raw_payload:18",
+    "raw_result_payload_shard": 1,
+    "raw_result_body_bytes": 842,
+    "raw_result_sha256": "e8d558eec49e0fcd1b28a1f48dc35b9e41628d0a99f063cada57e8603e96b6a3",
+    "raw_payload_format": "JSON record decoded from the local Zstandard shard using the version-pinned Rollout Trace record framing",
+    "raw_trace_bundle": "/private/tmp/codex-pwmcp-apps-disabled-20261202.Ax0dDK/trace/trace-65fe6275-5e70-4e9f-bf13-cc912a9c39be-01a235fb-f589-7d52-8a6f-952ff73c7f90",
+    "raw_payload_file_kept_local": "/private/tmp/codex-pwmcp-apps-disabled-20261202.Ax0dDK/tool-search-result-raw_payload-18.json",
+    "raw_trace_bundle_copied_into_repository": false,
+    "raw_result_payload": {
+      "type": "code_mode_response",
+      "value": {
+        "tools": [
+          {
+            "name": "mcp__playwright__browser_snapshot",
+            "description": "Capture accessibility snapshot of the current page, this is better than screenshot\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__playwright__browser_snapshot(args: {\n  // Include each element's bounding box as [box=x,y,width,height] in the snapshot. Coordinates are viewport-relative, in CSS pixels (Element.getBoundingClientRect)\n  boxes?: boolean;\n  // Limit the depth of the snapshot tree\n  depth?: number;\n  // Save snapshot to a file instead of returning it in the response. Relative file names are resolved against the workspace root.\n  filename?: string;\n  // Exact target element reference from the page snapshot, or a unique element selector\n  target?: string;\n}): Promise<CallToolResult>; };\n```"
+          }
+        ]
+      }
+    }
+  },
+  "trace_reduction": {
+    "command": "codex debug trace-reduce <trace-bundle>",
+    "exit_code": 0,
+    "recording_status": "complete",
+    "raw_payload_reference_present": true,
+    "inference_calls": 2,
+    "code_cells": 1,
+    "tool_calls": 2,
+    "raw_payload_references": 29
+  },
+  "usage": {
+    "input_tokens": 45970,
+    "cached_input_tokens": 22656,
+    "output_tokens": 239
+  },
+  "result": {
+    "apps_catalog_boundary": "PASS",
+    "tool_search_dispatch": "PASS",
+    "raw_result_payload_capture": "PASS",
+    "returned_tools": [
+      "mcp__playwright__browser_snapshot"
+    ],
+    "browser_mcp_tool_called": false,
+    "codex_apps_tool_called": false,
+    "demo_accessed": false,
+    "global_config_modified": false,
+    "m1_business_flow_and_oracle": "NOT RUN",
+    "allowed_tool_discovery": "PASS",
+    "playwright_enabled_tools_filter": "NOT_VERIFIED"
+  },
+  "sources": [
+    "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/README.md",
+    "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/src/model/runtime.rs"
+  ],
+  "privacy_note": "The raw trace contains prompt and runtime material and remains in /private/tmp. The repository evidence stores only the captured tool_search result and sanitized run metadata.",
+  "playwright_enabled_tools_filter": {
+    "configured_enabled_tools": [
+      "browser_snapshot"
+    ],
+    "configured_disabled_tools": [
+      "browser_evaluate",
+      "browser_run_code_unsafe",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_network_request",
+      "browser_network_requests"
+    ],
+    "catalog_materialized_tool_count": 25,
+    "catalog_count_filter_stage": "NOT ESTABLISHED",
+    "source_implementation": "Codex CLI 0.171.0 source applies enabled_tools and disabled_tools while preparing MCP tools for model exposure.",
+    "source_refs": [
+      "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-mcp/src/tools.rs#L1018-L1084",
+      "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-mcp/src/connection_manager.rs#L2761-L2824"
+    ],
+    "excluded_tool_negative_probe": "NOT RUN",
+    "interpretation": "This run queried only for the allowed browser_snapshot tool and returned that one match. A positive query cannot establish whether other Playwright tools were hidden. The 25-entry materialization count is not established to be post-filter; runtime enabled_tools exclusion remains unverified."
+  }
+}
