@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；前三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次请求没有产生搜索调用。第五、六次使用显式模型和 Code Mode 搜索开关后，模型报告找到该工具，但捕获的 CLI JSONL 没有显式 `exec` / `tool_search` 调用事件，仍不能记作实测通过。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
+> **写作状态：`draft / unverified`。** 官方资料与固定版本的独立 stdio 启动已核验；前三次 Codex CLI 可见性检查均未确认 `browser_snapshot` 可直接调用。第四次模型没有产生搜索调用。第五、六次模型报告找到该工具，但之前的 JSONL/日志采集路径不能显示 Code Mode 嵌套调用；实际调用与返回结果仍为 `NOT_VERIFIED`。本机 prompt-input 预览显示 `tool_search` 与延迟命名空间 `mcp__playwright`，但未列出工具 schema。M1 Demo 业务操作与 Oracle 均为 `NOT RUN`。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -129,13 +129,13 @@ Host MCP 配置如何发现和启动 Server；实际工具清单怎样随能力�
 实测确认该包运行时使用 Playwright alpha 依赖；握手与浏览器启动通过，但这不等于生产兼容性或稳定性评估。
 
 ### Q6. 这次运行已经验证了什么？
-验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次没有产生搜索调用。第五、六次启用 Code Mode 搜索后，模型都报告找到了 `mcp__playwright__browser_snapshot`，但 CLI JSONL 没有显式调用事件；第六次过滤的 trace stderr 也没有相关条目，因此搜索结果仍未核实。没有调用 MCP 浏览器工具，也没有访问 Demo。Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
+验证了 stdio 握手、25 项工具清单与 `about:blank` 快照。前三次 Codex CLI 可见性检查均为 `FAIL_OBSERVED`：前两次返回空列表，第三次在直接 Node 启动下回答不可见。第四次模型没有产生搜索调用。第五、六次启用 Code Mode 搜索后，模型报告找到了 `mcp__playwright__browser_snapshot`；源码审计发现 `exec --json` 不提供 Code Mode 嵌套调用事件，第六次使用的 stderr 过滤也未包含嵌套派发事件 target。因此第五、六次实际调用和搜索结果都应记为 `NOT_VERIFIED`，日志缺失不能视为没有执行。没有调用 MCP 浏览器工具，也没有访问 Demo。Desktop、M1 页面、业务 Oracle、截图/Trace 与遥测仍为 `NOT RUN`。
 
 ### Q7. 为什么 `--help` 没有给出帮助？
 本机一次 `npx ... --help` 探查 10 秒没有输出，随后以 SIGINT 中断。原因未查明，因此只记录为单次观察，不把它写成已确认缺陷；安装验证使用了实际 MCP 握手，而不是依赖该帮助输出。
 
 ### Q8. Codex 的工具白名单是否生效？
-首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。后续本机预检发现，常规配置下内联覆盖后仍有 2 个其它 MCP 服务；模型请求因此使用 `--ignore-user-config`、禁用插件，并单独声明 Playwright 白名单。前三次可见性请求仍未确认工具可直接调用；第五、六次模型报告找到工具，但没有可复核的调用事件，不能据此连接 Demo。
+首轮请求的配置覆盖还合并了其它用户 MCP 项，因此隔离不合格。后续本机预检发现，常规配置下内联覆盖后仍有 2 个其它 MCP 服务；模型请求因此使用 `--ignore-user-config`、禁用插件，并单独声明 Playwright 白名单。prompt-input 预览显示 `tool_search` 指引和 `mcp__playwright` 延迟命名空间，但不列出 `browser_snapshot` schema；这符合延迟发现，不能证明该工具当次可搜索。第五、六次模型报告找到工具，但实际调用和结果仍不可复核，不能据此连接 Demo。
 
 ### Q9. 为什么隔离配置没有马上重试？
 临时 `CODEX_HOME` 已核验只含 Playwright MCP 和 `browser_snapshot` 白名单，但没有登录态。随后改用 `--ignore-user-config` 执行了第二次请求，仍返回空列表；该命令的实际 MCP 清单没有直接捕获，根因未确认。
@@ -152,10 +152,12 @@ Codex CLI 0.171.0 的源码显示，构建本轮工具目录时，对尚未就�
 
 更新后的对照削弱了启动竞态假设：本机用缓存 Node 入口启动 MCP，并保持默认 1,000 ms 宽限，Codex 仍回答 browser_snapshot 不可见；该请求没有触发工具调用，也没有捕获到可选服务省略日志。npx 冷启动可能仍是一个变量，但不能再当作当前最可能的根因。
 
-Codex CLI 0.171.0 源码显示，支持搜索的模型会延迟暴露 MCP 工具。本机模型目录显示 `gpt-6.1-terra` 支持搜索，但工具模式是 `code_mode_only`；该模式下嵌套搜索还受 `code_mode_tool_search` 开关控制。第四次请求没有启用此开关，但该次模型未记录，因此不能确认这是否解释了没有调用。第五、六次显式指定模型并启用开关后，模型都报告找到 `mcp__playwright__browser_snapshot`；但捕获的 JSONL 均没有显式 `exec` 或 `tool_search` 调用项。第六次还启用了 `codex_core` / `codex_mcp` trace；stderr 共 34 行，过滤搜索、工具名和 MCP Server 关键词后没有匹配。日志只能说明调用未被这些捕获面显式记录，不能证明嵌套调用绝对没有发生，因此两次都不能把模型自报记作 PASS。第六次记录见 [`codex-tool-search-trace-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-trace-20261202.json)。该功能会显示“under-development”警告。`codex login status` 显示使用 ChatGPT 登录；模型 Provider 未在配置中显式指定，响应 JSONL 也未报告具体 Provider。全程未调用 MCP 浏览器工具、未访问 Demo、未改全局配置；延迟发现的调用状态仍未核实，根因未确认。
+Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否进入工具目录还受模型能力、`code_mode_tool_search` 开关、工具策略及可搜索延迟工具影响。本机模型目录显示 `gpt-6.1-terra` 支持搜索，工具模式是 `code_mode_only`。隔离 prompt-input 预览出现 `tool_search` 指引与 `mcp__playwright` 延迟命名空间，未列出 `browser_snapshot` schema；这是延迟发现形式，不等于运行时搜索成功。
+
+之前把 JSONL 中没有 `exec` / `tool_search` 项，以及 stderr 过滤无匹配，作为独立佐证不足。`codex exec --json` 的事件映射不含 Code Mode 嵌套调用项；源码将嵌套派发事件写到 `codex_otel.trace_safe`，而第六次的 `RUST_LOG` 只选了 `codex_core` / `codex_mcp`。CLI 请求还使用 `--ephemeral`，没有保存可回看的 rollout。源码和 prompt-input 审计因此解释了“为什么看不到”，但没有证明第五、六次实际发起了搜索或拿到了什么结果。两轮状态仍是 `NOT_VERIFIED`，根因未确认。审计细节见 [`codex-code-mode-observability-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-code-mode-observability-20261202.json)；第六次模型答复记录见 [`codex-tool-search-trace-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-trace-20261202.json)。
 
 ## 10. 常见失败与排查
-当前没有已确认的 MCP 安装或浏览器启动故障。前三次可见性检查未确认 `browser_snapshot` 可直接调用；第四次没有产生搜索调用；第五、六次模型报告找到工具，但 JSONL 均未记录显式调用事件，第六次过滤的 trace stderr 也没有相关条目。延迟发现仍未通过可复核证据确认，根因仍待定位。
+当前没有已确认的 MCP 安装或浏览器启动故障。第四次模型没有产生搜索调用；第五、六次答复报告找到工具，但此前捕获方式不能呈现 Code Mode 嵌套调用。源码审计确认了日志盲区；实际派发和搜索结果仍为 `NOT_VERIFIED`。后续若获批，使用 `codex_otel.trace_safe` target 核验 `tool_search` 派发，并单独捕获结果 payload。
 
 ## 11. 权限与安全
 - 只在授权 `localhost` Demo 测试；禁用真实会员、生产站点和真实账户数据。
@@ -171,7 +173,7 @@ Codex CLI 0.171.0 源码显示，支持搜索的模型会延迟暴露 MCP 工具
 ## 13. 写作验收与证据清单
 - [x] 直接 Node MCP 启动与 tools/list 的 214 ms 离线检查已记录；它没有测量 Codex 所用 npx 启动耗时。
 - [x] Codex CLI 0.171.0 可选 MCP 启动宽限源码已核对；直接 Node 对照削弱了启动竞态假设，根因仍未确认。
-- [x] Codex CLI 0.171.0 的延迟暴露与 Code Mode 搜索门控已核对；第五、六次模型报告找到工具，但 JSONL 没有显式调用事件；第六次 trace stderr 过滤也无相关条目。延迟发现仍未核实，见 [`codex-tool-search-trace-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-tool-search-trace-20261202.json)。
+- [x] Codex CLI 0.171.0 的 Code Mode 搜索门控、JSONL 事件映射与嵌套 trace target 已核对；本机 prompt-input 预览看到 `tool_search` 和 `mcp__playwright` 延迟命名空间。历史请求的实际派发和搜索结果仍为 `NOT_VERIFIED`，审计见 [`codex-code-mode-observability-20261202.json`](../../../../evidence/tool-runs/playwright-mcp/codex-code-mode-observability-20261202.json)。
 - [x] 官方版本、许可证、Node 要求、安全提示与依赖版本已核对；研究记录在 `tools/playwright-mcp/research-2026-12-01.md`。
 - [x] M1 主案例限定为 M1-R01–R05；排除未知会员规则与未批准行为。
 - [x] 固定版本安装、独立 stdio 握手、25 项工具清单与隔离浏览器快照已记录；见 `evidence/tool-runs/playwright-mcp/stdio-smoke-20261201.json`。
@@ -200,5 +202,8 @@ Codex CLI 0.171.0 源码显示，支持搜索的模型会延迟暴露 MCP 工具
 - [Codex enabled_tools 问题报告 #47102](https://github.com/openai/codex/issues/47102)
 - [本机 Codex CLI 工具过滤检查](../../../../evidence/tool-runs/playwright-mcp/codex-filter-20261201.json)
 - [Codex CLI `--ignore-user-config` 参数源码](https://github.com/openai/codex/blob/main/codex-rs/exec/src/cli.rs)
+- [Codex CLI 0.171.0 Code Mode `tool_search` 转换](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tools/src/code_mode.rs#L217-L249)
+- [Codex CLI 0.171.0 `exec --json` 事件映射](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L132-L312)
+- [Codex CLI 0.171.0 Code Mode 嵌套派发 trace](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/tools/code_mode/mod.rs#L327-L364)
 - 研究记录：[`tools/playwright-mcp/research-2026-12-01.md`](../../../../tools/playwright-mcp/research-2026-12-01.md)
 - 业务契约：[`contracts/cases/M1.yaml`](../../../../contracts/cases/M1.yaml)，只采用 `approved_for_demo` 中明确规则；`unknowns_to_approve` 保持范围外。
