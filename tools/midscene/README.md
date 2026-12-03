@@ -1,6 +1,6 @@
 # Midscene.js
 
-**Status: a narrow P4 E1 screenshot trial ran; the full tool assessment remains incomplete.** The article is still `draft / unverified`.
+**Status: narrow P4 E1 screenshot runs and one M1-R02 visual sample ran; the full tool assessment remains incomplete.** The article is still `draft / unverified`.
 
 - Article depth: full article
 - Primary case: M1
@@ -20,10 +20,11 @@
 - The corrected path excluded DOM and sent the current viewport image to the configured ChatGPT service. Before reauthorization, two corrected-path attempts returned HTTP 400. The later pass is consistent with an expired SIWC credential being involved, but the provider did not confirm the cause.
 - The independent E1 Oracle checked subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, and zero orders. No real or sandbox order was created.
 - Evidence and limitations: [P4 review](../../reports/P4_B_REVIEW.md), [reauthorized run record](../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json), and [article draft](../../content/blog/drafts/tools/07-midscene.md).
+- One separately approved M1-R02 visual slice passed on a synthetic Gold→Silver scenario. The model checked only whether the visible Silver tier and denied Gold-only outcome were readable; the independent Oracle confirmed denial for the old session, Silver at event version 6, retained historical coupon, and zero orders. See the [M1 run record](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json) and [actual model input](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg). The visual result does not prove authorization correctness.
 
 ## Remaining work
 
-- **NOT RUN:** Midscene on the M1 primary case; clean-install Quick Start; full install/upgrade/uninstall path; cross-case and cross-viewport evaluation.
+- **Partially run:** one M1-R02 visual slice. The full M1 primary-case assessment, clean-install Quick Start, complete install/upgrade/uninstall path, and cross-case and cross-viewport evaluation remain **NOT RUN**.
 - Accuracy, false-positive/negative rates, monetary cost, telemetry, and other process network traffic remain unmeasured or unverified. The model output is candidate evidence and does not replace the business Oracle.
 - No further model run is authorized by this record. Keep the article `draft / unverified` until the missing evidence and technical, QA, and editorial reviews are complete.
 

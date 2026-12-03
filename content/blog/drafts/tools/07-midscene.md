@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Midscene.js 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 已补入本地 P4 视觉试验及重新授权后的复测记录；它们只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft / unverified`。** 已补入本地 P4 E1 视觉试验、重新授权后的复测及一次 M1-R02 视觉切片；这些证据只覆盖两个单独规则和视口，不能代替完整 Quick Start、完整 M1 评估或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
 
 ## 0. 本篇读完能做什么
 - 认识 `Midscene.js` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -81,6 +81,21 @@ MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMIL
 ## 5. 主案例：M1｜会员等级升级与降级
 - 示例业务规则：Demo：普通/银/金/铂金；银升金解锁金卡专享，金降银后旧会话不得继续新建金卡专享订单；旧领券按自身有效期保留；UI 30 模拟秒内同步。
 - **风险假设：** 降级越权、旧会话、缓存陈旧、历史权益误删。
+
+### 本机 M1-R02 视觉切片（2026-12-03）
+
+在本地合成 M1 Demo 中执行了一次 Playwright 测试，固定 Midscene `@midscene/web@1.18.3`、Playwright Test `1.65.1` 和模型 `gpt-6-sol`。场景从 Gold 降至 Silver，旧会话仍可用；测试向模型发送一张 390×844 当前视口截图，不含 DOM。模型只判断 Oracle 卡片中的 Silver 等级与 Gold-only 拒绝结果是否清晰可读、无裁切或重叠，并返回 `PASS`。它没有判断服务端授权是否正确。
+
+运行命令和结果：
+
+```sh
+MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-m1-r02-visual-20261203 npm run test:p4:m1-r02-visual -- --grep P4-M1-R02-V01 --max-failures=1
+```
+
+退出码为 0，Playwright 1 项通过，Runner 重试 0 次。Seed Run ID 为 `m1-697f59c9-de3b-4aaa-b36b-6bed21537c0d`，场景 Run ID 为 `m1-6ce3209e-1d27-4607-b344-84e7124eeb15`。运行记录中的应用提交为 `f98dfd64903b094b51860cb2566262ebe15699de`；测试 harness 当时未提交。模型输入 JPEG 的 SHA-256 是 `88bc1f2e8455f20db96341c7083a73f0f94abd3e750cc709b3d45389ca99c8d4`；390×2335 全页上下文图未发送。
+
+独立 Oracle 在推理前后都确认：M1-R02 金卡专享请求被旧会话拒绝，当前等级为 Silver，事件版本为 6；旧会话仍可用，历史优惠券仍为 `valid_at_seed`，订单数为 0。Oracle 在推理期间没有变化。可复核[脱敏记录](../../../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json)、[实际模型输入 JPEG](../../../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg)、[视口 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-viewport-20261203.png)和未发送的[全页上下文图](../../../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-full-page-context-20261203.png)。这是一个规则和视口的候选视觉判断，不是 Midscene 的 M1 准确率或完整工具评估；token、货币成本、遥测和其他进程网络流量均未测量或核实。
+
 - 测试动作（根据该工具实际能力删减）：
   1. 使用测试事件将银卡升级为金卡，验证展示与服务端鉴权。
   2. 模拟金卡降银卡，不刷新旧 Token 检查高级权益无法再次使用。

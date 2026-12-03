@@ -24,6 +24,7 @@
     "test:s1:e2e": "playwright test --config=playwright.s1.config.ts --project=ui",
     "test:s1": "npm run typecheck && npm run test:s1:api && npm run test:s1:e2e",
     "test:p4:e1-visual": "playwright test --config=playwright.p4.config.ts --project=p4-e1-visual",
+    "test:p4:m1-r02-visual": "playwright test --config=playwright.p4.m1.config.ts --project=p4-m1-r02-visual",
     "p4:dry-run": "node experiments/p4-visual-dry-run/run.mjs"
   },
   "devDependencies": {

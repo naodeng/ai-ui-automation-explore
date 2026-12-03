@@ -1,6 +1,6 @@
 # P4-B｜视觉实验评审
 
-**状态：已完成获批的三轮截图视觉试验。** 三次模型断言均返回真，独立 E1 Oracle 也确认报价与零订单。本结果只作为单个案例和视口的候选证据，不是视觉准确率评估。
+**状态：已完成获批的 E1 截图试验和另行获批的一次 M1-R02 视觉样本。** E1 样本包含最初三次运行及一次重新授权后的复测；M1 样本包含一次运行。各视觉断言均返回 `PASS`，并分别由 E1/M1 Oracle 独立核验。这些只是两个单独规则和视口的候选观察，不构成视觉准确率评估，也不等于完成 M1 评估。
 
 ## 范围与证据
 
@@ -82,15 +82,30 @@ Provider 返回的错误信息很笼统，无法证明这次请求的具体拒�
 
 相同的修正截图路径在重新授权后通过，支持此前 HTTP 400 与过期 SIWC 凭证有关的判断；Provider 并未直接确认失败原因。该结果只是一项案例和视口的候选证据。没有测量准确率、货币费用、遥测或其他进程网络流量。
 
+### M1-R02 视觉样本（2026-12-03）
+
+| 项目 | 结果 |
+|---|---|
+| 场景 / Run ID | `m1-697f59c9-de3b-4aaa-b36b-6bed21537c0d`（初始种子）/ `m1-6ce3209e-1d27-4607-b344-84e7124eeb15`（金降银场景） |
+| 规则与提交 | M1-R02 / 应用提交 `f98dfd64903b094b51860cb2566262ebe15699de`；运行时测试 harness 文件尚未提交 |
+| 命令 | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-m1-r02-visual-20261203 npm run test:p4:m1-r02-visual -- --grep P4-M1-R02-V01 --max-failures=1` |
+| 退出码 | 0；1 个 Playwright 测试通过，Runner 重试 0 次 |
+| 环境 | Node.js 26.13.1；npm 11.20.0；Playwright Test 1.65.1；`@midscene/web` 1.18.3；模型 `gpt-6-sol` |
+| 模型输入与范围 | 一张 390×844 当前视口 JPEG，不含 DOM，SHA-256 `88bc1f2e8455f20db96341c7083a73f0f94abd3e750cc709b3d45389ca99c8d4`。断言只判断可见的 Silver 等级和 Gold-only 拒绝结果是否清晰可读、无裁切或重叠。模型结果：`PASS`。390×2335 全页上下文图未发送。 |
+| 独立 M1 Oracle | 在合成 M1-R02 场景中，旧会话仍可用，但其 Gold-only 请求被拒绝；事件版本 6 的有效等级为 Silver。固定场景时钟下，历史优惠券仍为 `valid_at_seed`。推理前后 Oracle 状态不变；创建订单：0。 |
+| 证据 | [脱敏运行记录](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json)、[实际模型输入 JPEG](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg)、[视口 PNG](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-viewport-20261203.png)和[未发送的全页上下文图](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-full-page-context-20261203.png)。 |
+
+这只是一个合成规则和视口的样本。视觉 `PASS` 表示展示内容看起来清晰可读；授权结果以独立 Oracle 为证。它不能证明 Midscene 在 M1 上的准确率，也不能代表完整 M1 教程或工具评估。Provider HTTP 尝试数未单独埋点；tokens、费用、准确率、遥测和其他进程网络流量均未测量或核实。
+
 ## 发现与限制
 
 - 新视觉发现：无。与 P3 的重叠率：NOT MEASURED；唯一输入复用已有 P3 合成故障证据，不构成视觉工具输出样本。
-- 原始三轮与重新授权后的一轮模型输出均为真，范围仍只有一个合成布局和视口。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 Oracle。
+- 四个 E1 视觉结果（最初三轮及一次重新授权复测）和一个 M1-R02 结果，均只在各自合成输入上为真。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 或 M1 Oracle。
 - 添加 Midscene 后，`npm audit --json` 报告 16 项 HIGH、0 项 CRITICAL。`npm audit fix --dry-run --json` 没有给出兼容的原位修复，建议将 Midscene 降至 1.12.5。未运行 audit fix 或添加 overrides；这个实验开发依赖仍有未解决风险。
 - 截图离开本机供模型推理，因此本试验不是 air-gapped。P5/Agent 执行不属于本次范围。
 
 ## 下一道门禁
 
-原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径先在过期 SIWC 凭证下返回 HTTP 400；重新授权后，单项复测通过并得到截图断言 `PASS`。该结果支持凭证过期是前次失败原因的判断，但 Provider 未直接确认。跨案例视觉采样、准确率、遥测核验仍为 NOT RUN 或 UNVERIFIED。
+原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的 E1 截图路径先在过期 SIWC 凭证下返回 HTTP 400；重新授权后，单项复测通过。前次失败及复测支持凭证过期的推断，但 Provider 未直接确认。此后还完成一次 M1-R02 视觉样本，授权结果由 M1 Oracle 独立确认。完整 M1 评估、跨案例准确率和遥测核验仍为 NOT RUN 或 UNVERIFIED。
 
 官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[Midscene ChatGPT 订阅配置](https://www.midscenejs.com/chatgpt-subscription.html)、[模型连接排查](https://www.midscenejs.com/model-config)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。

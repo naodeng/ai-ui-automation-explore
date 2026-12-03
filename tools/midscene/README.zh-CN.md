@@ -1,6 +1,6 @@
 # Midscene.js
 
-**状态：已运行 P4 E1 窄范围截图试验；完整工具评估尚未完成。** 实战文章仍为 `draft / unverified`。
+**状态：已运行 P4 E1 窄范围截图试验和一次 M1-R02 视觉样本；完整工具评估尚未完成。** 实战文章仍为 `draft / unverified`。
 
 - 文章深度：完整篇
 - 主案例：M1
@@ -20,10 +20,11 @@
 - 修正后的路径排除 DOM，并将当前视口截图发送到配置的 ChatGPT 服务。重新授权前，两次修正路径都返回 HTTP 400。之后通过与 SIWC 凭证过期有关的推断相符，但 Provider 未确认原因。
 - 独立 E1 Oracle 核对小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、零订单。没有创建真实或沙盒订单。
 - 证据与限制见：[P4 评审](../../reports/P4_B_REVIEW.zh-CN.md)、[重新授权后的运行记录](../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json)和[实战文章草稿](../../content/blog/drafts/tools/07-midscene.md)。
+- 另获批执行一次合成金降银场景的 M1-R02 视觉切片并通过。模型只判断可见的 Silver 等级与 Gold-only 拒绝结果是否清晰；独立 Oracle 确认旧会话请求被拒绝、事件版本 6 的等级为 Silver、历史优惠券仍保留、订单为 0。见[M1 运行记录](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json)及[实际模型输入](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg)。视觉结果不能证明授权逻辑正确。
 
 ## 尚未完成
 
-- **NOT RUN：** 用 Midscene 执行 M1 主案例、干净环境 Quick Start、完整安装/升级/卸载流程，以及跨案例和跨视口评估。
+- **部分运行：** 一次 M1-R02 视觉切片。完整 M1 主案例评估、干净环境 Quick Start、安装/升级/卸载全流程，以及跨案例和跨视口评估仍为 **NOT RUN**。
 - 准确率、误报/漏报率、货币成本、遥测和其他进程的网络流量仍未测量或核实。模型输出只是候选证据，不能替代业务 Oracle。
 - 本记录没有授权后续模型调用。缺少证据及技术、QA、编辑复核完成前，文章保持 `draft / unverified`。
 
