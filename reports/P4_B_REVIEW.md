@@ -65,17 +65,32 @@ The generic provider error does not establish why that request was rejected. Loc
 | Independent Oracle | Before inference: subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, orders 0. After the failed inference: coupon `available`, orders 0. |
 | Evidence | [Sanitized run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json) and [exact current-viewport JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg). Raw report and trace stay in ignored local directories; request IDs and cookies are omitted. |
 
-This run confirms Midscene captured and included the current viewport with DOM disabled, but it still produced no visual judgment. Secret-safe offline triage found the saved SIWC access credential was expired at run time. In pinned Midscene 1.18.3, automatic credential refresh is triggered only for HTTP 401 with code `token_expired`; the observed generic HTTP 400 did not enter that path. Expired SIWC authorization is therefore the leading cause, though the provider response does not confirm it. Credential values were not recorded. `visual_result` remains `NOT RUN`; no further model request was made and no real or sandbox order was created. Any post-reauthorization run requires separate approval.
+This run confirms Midscene captured and included the current viewport with DOM disabled, but it still produced no visual judgment. Secret-safe offline triage found the saved SIWC access credential was expired at run time. In pinned Midscene 1.18.3, automatic credential refresh is triggered only for HTTP 401 with code `token_expired`; the observed generic HTTP 400 did not enter that path. Expired SIWC authorization was the leading cause at the time, though the provider response did not confirm it. Credential values were not recorded. No real or sandbox order was created. The later reauthorized retest is recorded below; any additional model call requires separate approval.
+
+### Reauthorized retest (2026-12-03)
+
+| Item | Result |
+|---|---|
+| Run ID / commit | `e1-p4-742e6ef1-816a-4f4f-ab87-fa753c598c6d` / `7d0e1655cebab962bc4449a9882c9e95a242d86e` |
+| Reauthorization | `pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open`; the CLI reported successful sign-in. Its access-token output was filtered and discarded; no credential values were recorded. |
+| Command | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-reauthorized-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1` |
+| Exit code | 0; one Playwright test passed |
+| Model output | Midscene screenshot assertion `PASS`; the runner reported no automatic retry. Provider HTTP attempts were not instrumented separately. |
+| Screenshot input | Same corrected path and 390×844 current-viewport JPEG, SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`; `domIncluded: false`. The 390×1131 full-page PNG was not sent. |
+| Independent Oracle | Before and after inference: subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, orders 0; no off-origin page requests were observed. |
+| Evidence | [Sanitized run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json), [model-input JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg), [viewport PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png), and the [unsent full-page image](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png). |
+
+The same corrected capture path passed after SIWC reauthorization, supporting the hypothesis that the preceding HTTP 400s were related to the expired credential; the provider did not confirm the cause directly. This is candidate evidence for one case and viewport only. Accuracy, monetary cost, telemetry, and other-process network traffic were not measured.
 
 ## Findings and limits
 
 - New visual findings: none. P3 overlap rate: NOT MEASURED; this single input replays existing P3 seeded-fault evidence and is not a sample of visual-tool output.
-- The three model outputs were positive for this one synthetic layout. Cross-case accuracy, false-positive/negative rates, other viewports, and monetary cost were NOT MEASURED; the model output remains candidate evidence and does not replace the E1 Oracle.
+- The original three-run sample and the single reauthorized run were positive for this one synthetic layout. Cross-case accuracy, false-positive/negative rates, other viewports, and monetary cost were NOT MEASURED; the model output remains candidate evidence and does not replace the E1 Oracle.
 - `npm audit --json` reported 16 HIGH and 0 CRITICAL advisories after adding Midscene. `npm audit fix --dry-run --json` offered no in-place compatible fix and suggested downgrading Midscene to 1.12.5. No audit fix or overrides were applied; treat this experimental dev dependency as unresolved risk.
 - The screenshots left the machine for model inference, so this was not air-gapped. P5/Agent execution remains outside this trial.
 
 ## Next gate
 
-The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #4 was merged; its PR and post-merge `project-quality-gates` runs passed. The corrected capture path has now been exercised once, and its report confirms a current 390×844 viewport frame with DOM excluded. The provider returned HTTP 400 after one automatic retry and yielded no visual judgment. Secret-safe local triage points to expired SIWC authorization; the generic response does not independently confirm the cause. Cross-case visual sampling, telemetry, and a usable corrected-path model result remain NOT RUN or UNVERIFIED.
+The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #4 was merged; its PR and post-merge `project-quality-gates` runs passed. The corrected capture path first returned HTTP 400 while the SIWC access credential was expired. After reauthorization, one Playwright run passed and the screenshot assertion returned true. This supports the stale-credential hypothesis, though the provider did not state the cause directly. Cross-case visual sampling, accuracy, and telemetry remain NOT RUN or UNVERIFIED.
 
 Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [Midscene ChatGPT subscription setup](https://www.midscenejs.com/chatgpt-subscription.html), [model connectivity troubleshooting](https://www.midscenejs.com/model-config), [data privacy and transmission](https://www.midscenejs.com/data-privacy), and [screenshot and DOM data](https://www.midscenejs.com/faq).

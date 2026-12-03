@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Midscene.js 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 已补入一次本地 P4 视觉试验记录；它只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft / unverified`。** 已补入本地 P4 视觉试验及重新授权后的复测记录；它们只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
 
 ## 0. 本篇读完能做什么
 - 认识 `Midscene.js` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -63,7 +63,9 @@ env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_F
 
 2026-12-03 在本地 E1 合成结算页面执行一次 P4 测试。运行将 390×844 截图作为参考图传入，同时关闭了当前页面截图；Midscene 1.18.3 因而没有生成当前页帧。Provider 返回 HTTP 400，Midscene 自动重试一次，最终测试退出码 1，没有可用视觉结论。[失败运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)记录了实际参考图、全页上下文图和 Oracle 状态。推理前后 Oracle 都确认小计 9,900 分、优惠 0 分、优惠券可用、订单 0。
 
-当前代码已改成让 Midscene 直接捕获当前页面视口（`screenshotIncluded: true`），并继续排除 DOM；TypeScript 检查与三个定向单测通过。之后获批执行了一个修正路径 Run：Midscene 报告包含当前 390×844 视口 JPEG，SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`；全页图未发送。Provider 返回 HTTP 400，自动重试一次，共两次请求，仍无视觉判断。脱敏离线核对显示本机 SIWC 访问凭证在运行时已过期；锁定版 Midscene 1.18.3 仅对 HTTP 401 `token_expired` 自动刷新，本次 400 未触发该路径，因此授权过期是最可能原因，但服务响应未独立证实。凭证值未记录。推理前 Oracle 为小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券可用、零订单；推理后券仍可用、订单仍为 0。[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)、[实际输入 JPEG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)、[视口 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-viewport-20261203.png)及[全页上下文 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-full-page-20261203.png)可复核。没有再次调用模型；文章仍为 `draft / unverified`。
+当前代码让 Midscene 直接捕获当前页面视口（`screenshotIncluded: true`），并排除 DOM；TypeScript 检查与三个定向单测通过。重新授权前的一次修正路径 Run 中，Midscene 报告包含当前 390×844 视口 JPEG，SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`；全页图未发送。Provider 返回 HTTP 400，自动重试一次后仍无视觉判断。脱敏离线核对显示本机 SIWC 访问凭证当时已过期；锁定版 Midscene 1.18.3 仅对 HTTP 401 `token_expired` 自动刷新，本次 400 未触发该路径。凭证值未记录。推理前 Oracle 为小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券可用、零订单；推理后状态不变。[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)及[图片证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)可复核。
+
+随后通过官方 Midscene CLI 重新授权，并获批再执行一次相同修正路径：`pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open` 登录成功；CLI 的访问令牌输出被过滤丢弃。新 Run ID 为 `e1-p4-742e6ef1-816a-4f4f-ab87-fa753c598c6d`，Playwright 单测退出码 0，Midscene 截图断言返回 `PASS`。推理前独立 Oracle 核对小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0；推理后仍为优惠券可用、订单 0。模型输入仍为 390×844 当前视口 JPEG，哈希与之前完全相同；DOM 未发送，全页图仅为未发送的上下文证据。相同路径在重新授权后通过，支持凭证过期是此前 HTTP 400 的原因，但 Provider 没有直接确认。见[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json)、[实际输入 JPEG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg)、[推理前视口 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png)及[未发送的全页图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png)。这是一个单案例、单视口候选判断，不是准确率结论；文章仍为 `draft / unverified`。
 
 试验后 npm 审计记录了 16 项 HIGH、0 项 CRITICAL；Midscene 为实验开发依赖，未运行自动修复。单案例三次通过不是准确率结论，视觉输出仍只能作为候选，需业务 Oracle 独立确认。
 

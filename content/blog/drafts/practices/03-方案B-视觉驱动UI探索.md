@@ -5,7 +5,7 @@ publication: not_approved
 source: legacy-v1.0
 ---
 
-> **历史长文草稿，状态仍为 `draft / unverified`。** 已补记 2026-12-03 的本机合成 E1 窄屏试验；M1/S1 案例、完整教程、安装步骤和其他建议未因此全部复核。发布前仍需核验版本、安装方法和业务证据。
+> **历史长文草稿，状态仍为 `draft / unverified`。** 已补记 2026-12-03 的本机合成 E1 窄屏试验和 SIWC 重新授权后的复测；M1/S1 案例、完整教程、安装步骤和其他建议未因此全部复核。发布前仍需核验版本、安装方法和业务证据。
 
 # 方案 B：视觉驱动的 UI 探索性测试
 
@@ -84,7 +84,9 @@ Reproduce: 分别在桌面/移动视口执行，反复两次
 
 截图离开本机发送到 ChatGPT 服务，因此试验不是 air-gapped；没有观察到跨源页面请求，但遥测和模型以外的外发流量未验证。三次总用量为 3,951 tokens，货币费用未测。完整范围与逐 Run 哈希见[P4 运行证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)与[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。添加的 Midscene 开发依赖另有 16 项 HIGH npm audit 结果，细节见运行报告。
 
-之后获批执行的一个修正路径 Run 确认报告中包含 390×844 当前视口帧且未发送 DOM，但 Provider 返回 HTTP 400，Midscene 自动重试一次后仍未给出视觉判断。脱敏离线核对指向运行时已过期的 SIWC 授权；Midscene 1.18.3 的自动刷新仅匹配 HTTP 401 `token_expired`，本次通用 400 未触发刷新。Provider 正文没有独立确认该原因。Oracle 仍确认 99 元应付、优惠券可用且零订单；没有再次调用模型。见[复核记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)与[实际模型输入](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。
+之后获批执行的一个修正路径 Run 确认报告中包含 390×844 当前视口帧且未发送 DOM，但 Provider 返回 HTTP 400，Midscene 自动重试一次后仍未给出视觉判断。脱敏离线核对指向运行时已过期的 SIWC 授权；Midscene 1.18.3 的自动刷新仅匹配 HTTP 401 `token_expired`，本次通用 400 未触发刷新。Provider 正文没有独立确认该原因。Oracle 仍确认 99 元应付、优惠券可用且零订单。见[复核记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)与[实际模型输入](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。
+
+之后使用官方 Midscene CLI 重新授权，并获批执行一次相同修正路径的复测。一个 Playwright Run 退出码为 0，截图断言返回 `PASS`；模型输入仍是同一张 390×844 视口 JPEG（哈希 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`），没有发送 DOM。独立 Oracle 核实应付 99 元、优惠券可用且订单为 0。授权后相同路径成功，支持前次 400 与过期凭证有关，但 Provider 未披露确切原因。模型输出仍是单案例候选证据；没有测准确率或货币成本。见[复测记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json)、[模型输入 JPEG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg)、[视口 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png)和[未发送的全页上下文图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png)。
 
 ## 5. 案例 M1：会员升级与降级的视觉探索
 

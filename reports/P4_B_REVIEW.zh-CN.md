@@ -65,17 +65,32 @@ Provider 返回的错误信息很笼统，无法证明这次请求的具体拒�
 | 独立 Oracle | 推理前：小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0。推理失败后：优惠券 `available`、订单 0。 |
 | 证据 | [脱敏运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)和[当前视口 JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。原始报告和 Trace 留在 Git 忽略目录；未记录请求 ID 和 Cookie。 |
 
-本次运行确认 Midscene 捕获并提供了当前视口，且排除了 DOM；但仍未得到视觉判断。脱敏的离线核对发现运行时 SIWC 访问凭证已过期。锁定版本 Midscene 1.18.3 仅在收到 HTTP 401 且错误码为 `token_expired` 时进入自动凭证刷新；本次是通用 HTTP 400，因此没有触发该刷新路径。SIWC 授权过期是目前最可能的原因，但 Provider 的通用响应无法独立证实；没有记录任何凭证值。`visual_result` 仍为 `NOT RUN`，没有创建真实订单或沙盒订单，也没有再次请求模型。重新授权后的视觉 Run 需单独批准。
+本次运行确认 Midscene 捕获并提供了当前视口，且排除了 DOM；但仍未得到视觉判断。脱敏的离线核对发现运行时 SIWC 访问凭证已过期。锁定版本 Midscene 1.18.3 仅在收到 HTTP 401 且错误码为 `token_expired` 时进入自动凭证刷新；本次是通用 HTTP 400，因此没有触发该刷新路径。SIWC 授权过期是当时最可能的原因，但 Provider 的通用响应无法独立证实；没有记录任何凭证值。没有创建真实订单或沙盒订单。之后的重新授权复测见下节；此后的其他模型调用仍需单独批准。
+
+### SIWC 重新授权后的复测（2026-12-03）
+
+| 项目 | 结果 |
+|---|---|
+| Run ID / commit | `e1-p4-742e6ef1-816a-4f4f-ab87-fa753c598c6d` / `7d0e1655cebab962bc4449a9882c9e95a242d86e` |
+| 重新授权 | `pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open`；CLI 报告登录成功。访问令牌输出已过滤并丢弃，凭证值未记录。 |
+| 命令 | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-reauthorized-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1` |
+| 退出码 | 0；1 个 Playwright 测试通过 |
+| 模型输出 | Midscene 截图断言 `PASS`；Runner 未报告自动重试。Provider HTTP 尝试数未单独埋点。 |
+| 截图输入 | 同一修正路径的 390×844 当前视口 JPEG，SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`；`domIncluded: false`。390×1131 全页 PNG 未发送。 |
+| 独立 Oracle | 推理前后均为小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0；页面未发起跨源请求。 |
+| 证据 | [脱敏运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json)、[模型输入 JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg)、[视口 PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png)、[未发送的全页图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png)。 |
+
+相同的修正截图路径在重新授权后通过，支持此前 HTTP 400 与过期 SIWC 凭证有关的判断；Provider 并未直接确认失败原因。该结果只是一项案例和视口的候选证据。没有测量准确率、货币费用、遥测或其他进程网络流量。
 
 ## 发现与限制
 
 - 新视觉发现：无。与 P3 的重叠率：NOT MEASURED；唯一输入复用已有 P3 合成故障证据，不构成视觉工具输出样本。
-- 本次单个合成布局的三次模型输出均为真。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 Oracle。
+- 原始三轮与重新授权后的一轮模型输出均为真，范围仍只有一个合成布局和视口。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 Oracle。
 - 添加 Midscene 后，`npm audit --json` 报告 16 项 HIGH、0 项 CRITICAL。`npm audit fix --dry-run --json` 没有给出兼容的原位修复，建议将 Midscene 降至 1.12.5。未运行 audit fix 或添加 overrides；这个实验开发依赖仍有未解决风险。
 - 截图离开本机供模型推理，因此本试验不是 air-gapped。P5/Agent 执行不属于本次范围。
 
 ## 下一道门禁
 
-原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径已实际执行一次，报告确认捕获 390×844 当前视口且未发送 DOM；Provider 返回 HTTP 400 并自动重试一次，没有视觉判断。脱敏离线核对指向已过期的 SIWC 授权，但错误正文未能独立确认。跨案例视觉采样、遥测核验和成功的模型判断仍为 NOT RUN 或 UNVERIFIED。
+原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径先在过期 SIWC 凭证下返回 HTTP 400；重新授权后，单项复测通过并得到截图断言 `PASS`。该结果支持凭证过期是前次失败原因的判断，但 Provider 未直接确认。跨案例视觉采样、准确率、遥测核验仍为 NOT RUN 或 UNVERIFIED。
 
 官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[Midscene ChatGPT 订阅配置](https://www.midscenejs.com/chatgpt-subscription.html)、[模型连接排查](https://www.midscenejs.com/model-config)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。

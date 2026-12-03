@@ -1,0 +1,84 @@
+{
+  "run_id": "e1-p4-742e6ef1-816a-4f4f-ab87-fa753c598c6d",
+  "case_id": "E1",
+  "rule_id": "E1-R01",
+  "seed_id": "e1-threshold",
+  "app_commit": "7d0e1655cebab962bc4449a9882c9e95a242d86e",
+  "command": "MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-reauthorized-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1",
+  "exit_code": 0,
+  "playwright_runs": 1,
+  "result": {
+    "passed": 1,
+    "failed": 0,
+    "inference_status": "PASS",
+    "visual_result": "PASS"
+  },
+  "authorization": {
+    "command": "pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open",
+    "status": "PASS",
+    "credential_values_recorded": false,
+    "access_token_output": "filtered and discarded"
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "playwright_test": "1.65.1",
+    "midscene_web": "1.18.3",
+    "midscene_cli": "1.18.3",
+    "model": "gpt-6-sol",
+    "model_auth_mode": "siwc"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "model_input": {
+    "source": "Midscene current viewport screenshot; exact image is embedded in the execution report.",
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg",
+    "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "dom_included": false
+  },
+  "viewport_screenshot_evidence": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png",
+    "sha256": "7787bc80fcc6ce3f8809e80ff50fd8f0c73573fbf9e48f1021c0674a3507d18e",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "captured_before_inference": true
+  },
+  "full_page_context_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png",
+    "sha256": "637387fe9c537b61885791237e545347f50d683e5c62afe6fb9bf8f5cf8b48b5",
+    "pixel_width": 390,
+    "pixel_height": 1131,
+    "sent_to_model": false
+  },
+  "assertion": "At this 390 by 844 mobile viewport, the C20 coupon card and checkout amount summary are readable and their text is not clipped, overlapped, or forced outside the page layout. Judge only visible layout; do not infer whether the coupon is valid from its color or wording.",
+  "oracle_before_inference": {
+    "status": "PASS",
+    "quote_id": "21a718e4-6be8-4a43-86dc-40d43c6a560e",
+    "subtotal_cents": 9900,
+    "discount_cents": 0,
+    "payable_cents": 9900,
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "oracle_after_inference": {
+    "status": "PASS",
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "blocked_external_page_requests": [],
+  "provider_retries": "none reported in the successful run; HTTP attempt count was not independently instrumented",
+  "inference_error_root_cause": "The same screenshot path succeeded after SIWC reauthorization, supporting expired authorization as the likely cause of the preceding HTTP 400; the provider did not identify that cause directly.",
+  "started_at": "2026-12-03T09:38:47.153Z",
+  "ended_at": "2026-12-03T09:38:53.086Z",
+  "diagnostics": "Raw Midscene report and logs remain in ignored local artifact directories. Access tokens, request IDs, cookies, and raw headers were not recorded.",
+  "limitations": [
+    "One synthetic case and viewport only; this is candidate evidence, not a visual accuracy estimate.",
+    "Model token consumption and monetary cost were not measured.",
+    "No real or sandbox order was created.",
+    "The screenshot was sent to the configured ChatGPT service; telemetry and other process network traffic remain unverified."
+  ]
+}
