@@ -2,25 +2,25 @@
   "case_id": "M1",
   "seed_id": "m1-gold-to-silver",
   "fake_clock_epoch": "2026-11-23T10:00:00Z",
-  "captured_at": "2026-11-26T08:11:20.595Z",
+  "captured_at": "2026-12-03T04:26:03.960Z",
   "runs": [
     {
       "scenario": "seed",
-      "run_id": "m1-d1525620-d7b3-4533-87bb-1c4efde9e424",
+      "run_id": "m1-1fd7ee75-f38e-4ceb-8025-7ebda0ad44a9",
       "tier": "gold",
       "event_version": 5,
       "coupon_status": "valid_at_seed"
     },
     {
       "scenario": "silver_to_gold",
-      "run_id": "m1-4e2b36e7-89a8-45e7-9abc-5bf44bf565ea",
+      "run_id": "m1-af49cfdb-6924-432c-ab9e-a9f46c68ceb0",
       "tier": "gold",
       "event_version": 6,
       "authorization": "allowed"
     },
     {
       "scenario": "gold_to_silver",
-      "run_id": "m1-0e0b6a47-a88c-4c67-b622-d87970aca499",
+      "run_id": "m1-d1280a7d-b574-4cdf-b5b3-e817dffbb64d",
       "tier": "silver",
       "event_version": 6,
       "old_session": "available",

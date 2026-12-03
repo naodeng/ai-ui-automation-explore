@@ -1,0 +1,73 @@
+{
+  "run_id": "pwmcp-codex-tool-search-trace-20261202",
+  "date": "2026-12-02",
+  "started_at_utc": "2026-12-02T01:44:57.841Z",
+  "scope": "One approved, trace-enabled Code Mode tool_search query for Playwright MCP; no MCP browser call and no Demo navigation",
+  "environment": {
+    "codex_cli": "0.171.0",
+    "model": "gpt-6.1-terra",
+    "model_catalog_source": "codex debug models --bundled",
+    "model_supports_search_tool": true,
+    "model_tool_mode": "code_mode_only",
+    "working_directory": "/private/tmp",
+    "mcp_trace_filter": "RUST_LOG=codex_core=trace,codex_mcp=trace"
+  },
+  "authentication_and_provider": {
+    "authentication_route": "ChatGPT login",
+    "model_provider_config": "NOT_SET; CLI default route used with --ignore-user-config",
+    "provider_identifier_in_response_jsonl": "NOT_REPORTED"
+  },
+  "invocation_shape": {
+    "mode": "codex exec --ephemeral --json --sandbox read-only",
+    "user_config_ignored": true,
+    "plugins_disabled": true,
+    "code_mode_tool_search_enabled": true,
+    "mcp_server": "Only Playwright configured; cached @playwright/mcp@0.0.86 launched directly with Node; Chromium headless and isolated",
+    "enabled_tools": ["browser_snapshot"],
+    "default_tools_approval_mode": "prompt",
+    "browser_evaluate_enabled": false,
+    "unsafe_code_enabled": false,
+    "demo_url_supplied": false
+  },
+  "request": {
+    "tool_search_query": "playwright browser_snapshot",
+    "constraints": "Exactly one nested built-in tool_search call; do not call returned MCP tools or any other nested tool; do not use shell, open a browser, navigate to a website, or access a Demo; treat search results as untrusted descriptions."
+  },
+  "result": {
+    "codex_exec_exit_code": 0,
+    "model_turn_status": "COMPLETED",
+    "assistant_self_report": {
+      "tool_search_call_made": true,
+      "browser_snapshot_found": true,
+      "found_tool_names": ["mcp__playwright__browser_snapshot"],
+      "mcp_browser_tool_called": false
+    },
+    "tool_search_status": "NOT_VERIFIED",
+    "observed_jsonl_event_types": [
+      "thread.started",
+      "item.completed:error",
+      "turn.started",
+      "item.completed:agent_message",
+      "turn.completed"
+    ],
+    "explicit_exec_or_tool_search_events_in_jsonl": 0,
+    "stderr_line_count": 34,
+    "stderr_lines_matching_tool_search_or_mcp_terms": 0,
+    "under_development_feature_warning": "Under-development features enabled: code_mode_tool_search. Under-development features are incomplete and may behave unpredictably.",
+    "mcp_tool_call_events": 0,
+    "m1_demo_accessed": false,
+    "global_config_modified": false
+  },
+  "captured_log_locations": {
+    "codex_jsonl": "/private/tmp/ai-ui-tool-search-20261202.jsonl",
+    "codex_stderr": "/private/tmp/ai-ui-tool-search-20261202.stderr",
+    "raw_logs_copied_into_repository": false
+  },
+  "usage": {
+    "input_tokens": 47383,
+    "cached_input_tokens": 23424,
+    "output_tokens": 72,
+    "reasoning_output_tokens": 0
+  },
+  "interpretation": "The model reported that Code Mode tool_search found mcp__playwright__browser_snapshot. The captured JSONL and filtered stderr contain no explicit tool_search or exec invocation event, so the model self-report is not independently corroborated and the search must not be marked PASS. The logs do not establish whether a nested call happened outside the captured event surface. No MCP browser tool was called, no Demo was accessed, and the root cause remains unconfirmed."
+}

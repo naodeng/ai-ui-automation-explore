@@ -1,0 +1,139 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "跳到主要内容" [ref=e4] [cursor=pointer]:
+        - /url: "#main"
+      - link "AI UI Automation Explore" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e6]: QA
+        - generic [ref=e7]: AI UI Automation
+        - generic [ref=e8]: / Explore
+      - generic [ref=e9]:
+        - generic [ref=e10]: M1 · Membership Demo
+        - generic [ref=e11]: 本地合成沙盒
+  - main [ref=e13]:
+    - region "会员生命周期验证台" [ref=e14]:
+      - generic [ref=e15]:
+        - heading "会员生命周期验证台" [level=1] [ref=e16]
+        - paragraph [ref=e17]: 查看合成会员状态，并演练已批准的等级、旧会话与事件版本规则。
+      - generic [ref=e18]:
+        - generic [ref=e19]: M1 · 合成场景
+        - generic [ref=e20]: Run m1-8fe9edfa-dbf6-42f8-a999-930312d4925e
+    - generic [ref=e21]:
+      - region "合成用户当前状态" [ref=e22]:
+        - generic [ref=e24]:
+          - heading "合成用户当前状态" [level=2] [ref=e25]
+          - button "重置合成夹具" [ref=e26] [cursor=pointer]
+        - generic [ref=e27]:
+          - generic [ref=e28]:
+            - generic [ref=e29]:
+              - term [ref=e30]: 合成用户
+              - definition [ref=e31]: user_m1
+            - generic [ref=e32]:
+              - term [ref=e33]: 当前会员等级
+              - definition [ref=e34]:
+                - generic [ref=e35]: Gold
+            - generic [ref=e36]:
+              - term [ref=e37]: 事件版本
+              - definition [ref=e38]: v5
+            - generic [ref=e39]:
+              - term [ref=e40]: 旧会话
+              - definition [ref=e41]:
+                - generic [ref=e42]: 可用
+          - generic [ref=e44]:
+            - heading "生命周期场景 （本地夹具操作）" [level=3] [ref=e45]
+            - paragraph [ref=e46]: 每次运行都会创建独立的合成 Run。
+          - generic [ref=e47]:
+            - article [ref=e48]:
+              - generic [ref=e49]: Silver → Gold
+              - generic [ref=e50]:
+                - heading "达到升级阈值" [level=4] [ref=e51]
+                - paragraph [ref=e52]: 准备 Silver 夹具并应用升级事件，再读取 Gold-only 授权 Oracle。
+              - button "运行场景" [ref=e53] [cursor=pointer]
+            - article [ref=e54]:
+              - generic [ref=e55]: Gold → Silver
+              - generic [ref=e56]:
+                - heading "续期失败后降级" [level=4] [ref=e57]
+                - paragraph [ref=e58]: 保留夹具中的旧会话，并读取其发起新 Gold-only 购买的授权结果。
+              - button "运行场景" [ref=e59] [cursor=pointer]
+            - article [ref=e60]:
+              - generic [ref=e61]: Platinum → Gold
+              - generic [ref=e62]:
+                - heading "Platinum 续期失败后降级" [level=4] [ref=e63]
+                - paragraph [ref=e64]: 按契约示例应用降级事件；本场景只观察等级和事件版本，不读取 Gold-only 授权。
+              - button "运行场景" [ref=e65] [cursor=pointer]
+      - complementary "夹具和只读 Oracle" [ref=e66]:
+        - region "已领取优惠券" [ref=e67]:
+          - generic [ref=e68]:
+            - heading "已领取优惠券" [level=2] [ref=e69]
+            - generic [ref=e70]: 合成夹具状态
+          - generic [ref=e71]:
+            - generic [ref=e75]:
+              - paragraph [ref=e76]: 历史优惠券
+              - paragraph [ref=e77]: Seed 时点有效
+            - generic [ref=e78]: 已领取
+          - paragraph [ref=e79]: 契约要求保留至自身过期；Seed 仅记录起始时点有效，未定义具体过期时间。
+        - region "只读会员 Oracle" [ref=e80]:
+          - generic [ref=e81]:
+            - heading "只读会员 Oracle" [level=2] [ref=e82]
+            - generic [ref=e83]: 服务端事实
+          - generic [ref=e84]:
+            - generic [ref=e85]:
+              - term [ref=e86]: 有效等级
+              - definition [ref=e87]: Gold
+            - generic [ref=e88]:
+              - term [ref=e89]: Gold-only 授权
+              - definition [ref=e90]: 尚未探测
+            - generic [ref=e91]:
+              - term [ref=e92]: 会员事件
+              - definition [ref=e93]: 0 条变更 · 0 次重放
+            - generic [ref=e94]:
+              - term [ref=e95]: 历史优惠券账本
+              - definition [ref=e96]: 已领取 · Seed 时点有效
+          - paragraph [ref=e97]: Oracle 观察时间（模拟）：2026-11-23T10:00:00.000Z
+    - region "本轮预期检查" [ref=e98]:
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - heading "本轮预期检查" [level=2] [ref=e102]
+          - paragraph [ref=e103]: 契约预期和本地观察分开显示；运行结果不代表外部系统结论。
+        - generic [ref=e104]: M1-R01—R05
+      - list [ref=e105]:
+        - listitem [ref=e106]:
+          - generic [ref=e107]: "1"
+          - generic [ref=e108]: 预期检查
+          - paragraph [ref=e109]: Silver → Gold 达到阈值后，允许发起仅限 Gold 的购买。
+          - generic [ref=e110]: 待运行
+        - listitem [ref=e111]:
+          - generic [ref=e112]: "2"
+          - generic [ref=e113]: 预期检查
+          - paragraph [ref=e114]: Gold → Silver 后，旧会话不能发起新的仅限 Gold 的购买。
+          - generic [ref=e115]: 待运行
+        - listitem [ref=e116]:
+          - generic [ref=e117]: "3"
+          - generic [ref=e118]: 预期检查
+          - paragraph [ref=e119]: 已领取的历史优惠券在其自身有效期内保持有效。
+          - generic [ref=e120]: 夹具观察：Seed 时点有效
+        - listitem [ref=e121]:
+          - generic [ref=e122]: "4"
+          - generic [ref=e123]: 预期检查
+          - paragraph [ref=e124]: 重复当前事件版本或重放较旧版本，不造成无效等级转换。
+          - generic [ref=e125]: 待运行
+          - generic [ref=e126]:
+            - button "重放当前版本 v5" [ref=e127] [cursor=pointer]
+            - button "重放较旧版本 v4" [ref=e128] [cursor=pointer]
+        - listitem [ref=e129]:
+          - generic [ref=e130]: "5"
+          - generic [ref=e131]: 预期检查
+          - paragraph [ref=e132]: 会员状态变更在 ≤30 个模拟秒内反映到界面。
+          - generic [ref=e133]: 待运行
+          - button "模拟时间 +30 秒" [ref=e135] [cursor=pointer]
+    - paragraph [ref=e136]: 仅操作本地合成夹具；不会修改真实会员、权益或支付数据。
+  - contentinfo [ref=e138]:
+    - text: Run
+    - code [ref=e139]: m1-8fe9edfa-dbf6-42f8-a999-930312d4925e
+    - generic [aria-hidden] [ref=e140]: ·
+    - text: Seed
+    - code [ref=e141]: m1-gold-to-silver
+    - generic [aria-hidden] [ref=e142]: ·
+    - text: 模拟时钟
+    - code [ref=e143]: 2026-11-23 10:00:00 UTC

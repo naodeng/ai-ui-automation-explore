@@ -5,8 +5,8 @@ series: "AI 驱动的 Web UI 自动化测试工具实战"
 tool: "Midscene.js"
 depth: "完整篇"
 priority: "P0"
-status: "outline"
-reference_entry_checked_at: "2026-11-24"
+status: "draft"
+reference_entry_checked_at: "2026-12-03"
 source: "https://github.com/web-infra-dev/midscene"
 primary_case: "M1"
 tags: ["QA", "UI自动化", "AI测试", "工具实战"]
@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Midscene.js 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：待撰写的详细骨架，不是已验证教程。** 文章发布前必须核查版本、安装命令、截图/Trace 与业务证据。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft / unverified`。** 已补入一次本地 P4 视觉试验记录；它只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
 
 ## 0. 本篇读完能做什么
 - 认识 `Midscene.js` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -46,6 +46,20 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **When**：使用 `Midscene.js` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
 - **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
 - 待补：逐条安装命令、操作步骤、关键配置、预期输出、失败排查图。
+
+### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
+
+此试验使用 `@midscene/web@1.18.3`、Playwright Test `1.65.1` 和 `gpt-6-sol`，不是 Playwright MCP。命令为：
+
+```sh
+env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1
+```
+
+三个独立 Run 各向模型发送一张本地 E1 页面视口截图，不发送 DOM。测试视口及实际模型输入均为 390×844；[恢复出的模型输入图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg) SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`，三份 Midscene 报告中的图像字节一致。390×1131 全页 PNG 是单独的上下文证据，不是模型输入。三次模型结果均为真。每次独立 Oracle 都核对 subtotal 9,900¢、discount 0¢、payable 9,900¢、优惠券 `available`、订单 0。运行未下单或模拟支付；页面请求拦截没有观察到跨源页面请求，但截图已离开本机供模型推理，因此运行不属 air-gapped。三次共 3,951 tokens，货币费用未核实。
+
+第一版运行摘要误将 Midscene 成功返回的 `undefined` 判成候选，原因是 `aiAssert` 设置 `keepRawResponse: false` 后成功时不会返回 `pass` 对象。原始模型日志保留三次真值；修正分类器的三个单元测试通过，没有追加模型调用。可复核的[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)和[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。P4 后完整 `npm test` 通过 29 项 unit 与 36 项 Playwright；[基线](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
+
+试验后 npm 审计记录了 16 项 HIGH、0 项 CRITICAL；Midscene 为实验开发依赖，未运行自动修复。单案例三次通过不是准确率结论，视觉输出仍只能作为候选，需业务 Oracle 独立确认。
 
 ## 5. 主案例：M1｜会员等级升级与降级
 - 示例业务规则：Demo：普通/银/金/铂金；银升金解锁金卡专享，金降银后旧会话不得继续新建金卡专享订单；旧领券按自身有效期保留；UI 30 模拟秒内同步。

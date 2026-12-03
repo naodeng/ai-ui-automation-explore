@@ -5,7 +5,7 @@ publication: not_approved
 source: legacy-v1.0
 ---
 
-> **历史长文草稿，当前未重新实测。发布前需重新核验工具版本、安装方法和业务证据。**
+> **历史长文草稿，状态仍为 `draft / unverified`。** 已补记 2026-12-03 的本机合成 E1 窄屏试验；M1/S1 案例、完整教程、安装步骤和其他建议未因此全部复核。发布前仍需核验版本、安装方法和业务证据。
 
 # 方案 B：视觉驱动的 UI 探索性测试
 
@@ -77,6 +77,12 @@ Reproduce: 分别在桌面/移动视口执行，反复两次
 - 弹窗盖住提交按钮而未提供可见关闭方式。
 
 验证时应区分**纯视觉表现问题**与**金额计算错误**；后者不能只凭屏幕截图定性。
+
+### 4.4 本机合成试验记录（2026-12-03）
+
+在 390×844 视口对 E1 C20 的 99 元边界运行三个独立 Run，每轮通过 `@midscene/web@1.18.3` 调用一次截图断言，未发送 DOM。保存的全页截图宽 390px、实际高 1131px；模型三次均返回真。相同 Run 的 Oracle 核对小计 9,900 分、优惠 0 分、应付 9,900 分，券仍可用且没有订单。模型判断只表示该截图符合提示词，不能证明其他视口或案例正确，也不替代业务 Oracle。
+
+截图离开本机发送到 ChatGPT 服务，因此试验不是 air-gapped；没有观察到跨源页面请求，但遥测和模型以外的外发流量未验证。三次总用量为 3,951 tokens，货币费用未测。完整范围与逐 Run 哈希见[P4 运行证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)与[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。添加的 Midscene 开发依赖另有 16 项 HIGH npm audit 结果，细节见运行报告。
 
 ## 5. 案例 M1：会员升级与降级的视觉探索
 
@@ -192,4 +198,4 @@ tasks:
 - https://github.com/dequelabs/axe-core
 - https://playwright.dev/docs/visual-comparisons
 
-> 三个案例与评估方法是 QA 工程建议；Midscene 的实际行为取决于模型、配置和版本。本文没有执行针对任何真实业务界面的视觉测试。
+> 三个案例与评估方法是 QA 工程建议；Midscene 的实际行为取决于模型、配置和版本。本文记录了本机合成 E1 的单案例试验，没有测试生产界面、真实用户数据或 M1/S1 主案例。

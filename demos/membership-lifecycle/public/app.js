@@ -323,7 +323,7 @@ async function advanceClock() {
     });
     renderResponse(body);
     showRunResult("模拟时钟已推进 30 秒。当前界面已读取最新服务端状态；本次不是独立的 SLA 回归证据。");
-    showFeedback("模拟时钟已推进 30 秒；优惠券不会在未定义的过期时间上自动失效。");
+    showFeedback("模拟时钟已推进 30 秒；已领取的优惠券在自身到期时失效。");
   } catch (error) {
     showFeedback(error instanceof Error ? error.message : "模拟时钟推进失败。", true);
   } finally {

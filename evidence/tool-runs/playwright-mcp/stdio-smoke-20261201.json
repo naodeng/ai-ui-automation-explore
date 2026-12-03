@@ -1,0 +1,87 @@
+{
+  "run_id": "pwmcp-stdio-smoke-20261201",
+  "date": "2026-12-01",
+  "scope": "Pinned npm-cache install, standalone MCP stdio handshake, tools/list, and isolated headless browser startup only",
+  "environment": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "codex_cli": "0.171.0"
+  },
+  "package": {
+    "name": "@playwright/mcp",
+    "version": "0.0.86",
+    "install_location": "npm cache via npx; no project dependency added",
+    "playwright_runtime": "1.66.0-alpha-2026-11-18"
+  },
+  "server_command": "npx --yes @playwright/mcp@0.0.86 --browser chromium --headless --isolated",
+  "client": "Temporary Python MCP stdio JSON-RPC verifier; not Codex Host",
+  "initialize": {
+    "status": "PASS",
+    "protocol_version": "2025-06-18",
+    "server_info": {
+      "name": "Playwright",
+      "version": "1.66.0-alpha-2026-11-18"
+    }
+  },
+  "tools_list": {
+    "status": "PASS",
+    "count": 25,
+    "names": [
+      "browser_close",
+      "browser_resize",
+      "browser_console_messages",
+      "browser_handle_dialog",
+      "browser_emulate_media",
+      "browser_evaluate",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_find",
+      "browser_fill_form",
+      "browser_press_key",
+      "browser_type",
+      "browser_navigate",
+      "browser_navigate_back",
+      "browser_network_requests",
+      "browser_network_request",
+      "browser_run_code_unsafe",
+      "browser_take_screenshot",
+      "browser_snapshot",
+      "browser_click",
+      "browser_drag",
+      "browser_hover",
+      "browser_select_option",
+      "browser_tabs",
+      "browser_wait_for"
+    ],
+    "unsafe_or_code_execution_tools_present": [
+      "browser_evaluate",
+      "browser_run_code_unsafe"
+    ],
+    "unsafe_tools_called": false
+  },
+  "browser_snapshot": {
+    "status": "PASS",
+    "is_error": false,
+    "url": "about:blank",
+    "output": "### Page\n- Page URL: about:blank\n### Snapshot\n```yaml\n\n```",
+    "screenshot_captured": false
+  },
+  "verification_exit_codes": {
+    "temporary_client_process": 0,
+    "server_after_graceful_cleanup": 0
+  },
+  "not_run": [
+    "Codex CLI or Desktop MCP Host registration and tool-filter behavior",
+    "M1 Demo navigation or business operations",
+    "M1 Oracle verification",
+    "Telemetry or outbound-network observation",
+    "Screenshot or Trace capture"
+  ],
+  "codex_configuration_modified": false,
+  "auxiliary_help_probe": {
+    "command": "npx --yes @playwright/mcp@0.0.86 --help",
+    "observation": "No stdout or exit within 10 seconds; interrupted with SIGINT.",
+    "exit_code": 130,
+    "classification": "Observed only; not confirmed as a defect and not used as documentation evidence."
+  }
+}

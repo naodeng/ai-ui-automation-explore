@@ -1,0 +1,78 @@
+{
+  "run_id": "pwmcp-code-mode-observability-20261202",
+  "date": "2026-12-02",
+  "kind": "Local prompt-input diagnostic and official source audit; no model request",
+  "codex_cli": "0.171.0",
+  "local_prompt_input_diagnostic": {
+    "command": "codex debug prompt-input 'Inspect the available tool interface; do not execute tools.'",
+    "environment": {
+      "code_mode_tool_search": true,
+      "model": "gpt-6.1-terra",
+      "code_mode": true,
+      "mcp_server": "playwright",
+      "mcp_package": "@playwright/mcp@0.0.86",
+      "headless": true,
+      "isolated": true,
+      "enabled_tools": ["browser_snapshot"],
+      "disabled_tools": ["browser_evaluate", "browser_run_code_unsafe", "browser_file_upload", "browser_drop", "browser_network_request", "browser_network_requests"]
+    },
+    "codex_exec_exit_code": 0,
+    "prompt_input_json_items": 7,
+    "prompt_input_contains_tool_search_guidance": true,
+    "prompt_input_mentions_deferred_namespace": "mcp__playwright",
+    "prompt_input_contains_browser_snapshot_tool_name": false,
+    "stderr_lines": 0,
+    "interpretation": "The prompt-input preview contains Code Mode tool_search guidance and the deferred Playwright namespace, while the browser_snapshot schema/name is absent from the initial prompt. This is consistent with deferred tool discovery. The command did not make a model request and does not establish the server's runtime tools/list inventory or a tool_search result."
+  },
+  "temporary_config_check": {
+    "command": "CODEX_HOME=<temporary-home> codex mcp list --json; codex mcp get playwright --json",
+    "mcp_list_exit_code": 0,
+    "configured_server_count": 1,
+    "server_name": "playwright",
+    "mcp_get_exit_code": 0,
+    "enabled_tools": ["browser_snapshot"],
+    "disabled_tools": ["browser_evaluate", "browser_run_code_unsafe", "browser_file_upload", "browser_drop", "browser_network_request", "browser_network_requests"]
+  },
+  "source_audit": {
+    "nested_tool_search": {
+      "status": "SUPPORTED_BEHIND_GATES_IN_CODEX_0.171.0",
+      "finding": "The Code Mode converter maps ToolSpec::ToolSearch to a nested function. The planner includes it only when the model supports search, the Code Mode tool-search feature is enabled, policy allows the tool, and a searchable deferred tool is registered.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tools/src/code_mode.rs#L217-L249",
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/tools/spec_plan.rs#L408-L475",
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/tools/spec_plan.rs#L974-L985"
+      ]
+    },
+    "exec_jsonl_visibility": {
+      "finding": "codex exec --json exposes a limited ThreadItemDetails union and maps unsupported item payloads to None. It has no dedicated Code Mode nested-call event type, so absence of an explicit exec/tool_search item is not evidence that the nested call did not happen.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/exec_events.rs#L88-L123",
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L132-L312"
+      ]
+    },
+    "runtime_trace": {
+      "finding": "The separate rollout trace has CodeCell and nested ToolCall records. Code Mode emits codex.code_mode.nested_tool_dispatched with the nested tool_name to target codex_otel.trace_safe.",
+      "sources": [
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/rollout-trace/src/model/runtime.rs#L20-L53",
+        "https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/core/src/tools/code_mode/mod.rs#L327-L364"
+      ]
+    },
+    "prior_capture_limit": {
+      "previous_rust_log_targets": ["codex_core=trace", "codex_mcp=trace"],
+      "nested_dispatch_target_in_source": "codex_otel.trace_safe",
+      "codex_exec_ephemeral": true,
+      "ephemeral_help": "Run without persisting session files to disk",
+      "finding": "The previous stderr filter did not target the nested Code Mode dispatch event. The ephemeral request also left no saved rollout trace to inspect. The earlier 34-line stderr result and JSONL event list therefore cannot distinguish a missing call from an unobserved nested call."
+    }
+  },
+  "result": {
+    "model_request_made_during_this_audit": false,
+    "mcp_browser_tool_called": false,
+    "demo_accessed": false,
+    "global_config_modified": false,
+    "prior_search_invocation_status": "NOT_VERIFIED",
+    "prior_search_result_status": "NOT_VERIFIED",
+    "root_cause_of_the_actual_prior_search_outcome": "NOT_CONFIRMED",
+    "conclusion": "The audit identified an observability gap in the prior evidence collection, not proof that tool_search failed or succeeded. A new request with codex_otel.trace_safe logging could verify a nested tool_search dispatch, but is NOT RUN and requires fresh approval; returned tool names must still be corroborated separately if no result payload is captured."
+  }
+}

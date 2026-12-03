@@ -1,0 +1,246 @@
+{
+  "experiment": "P4-B Midscene visual assertion on synthetic E1 C20 99-unit boundary",
+  "recorded_at_utc": "2026-12-03T06:30:19Z",
+  "branch": "develop",
+  "base_commit": "e7b131e5ae606ce29c34b066c1b1f812a75a9111",
+  "worktree_dirty": true,
+  "command": "env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1",
+  "exit_code": 0,
+  "playwright": {
+    "test_version": "1.65.1",
+    "browser_engine": "bundled Chromium",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "device_scale_factor": 1,
+    "workers": 1
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "midscene_web": "1.18.3",
+    "model": "gpt-6-sol",
+    "auth_mode": "SIWC"
+  },
+  "target": "http://127.0.0.1:4179 (local synthetic E1 demo)",
+  "data_flow": {
+    "screenshot_sent_to_configured_model_service": true,
+    "dom_included": false,
+    "model_assertion_calls": 3,
+    "off_origin_page_requests_observed": 0,
+    "telemetry_and_other_process_network": "UNVERIFIED",
+    "model_input_screenshot_preserved": true
+  },
+  "safety": {
+    "order_creation": false,
+    "payment_simulation": false,
+    "oracle_coupon_status_after_each_run": "available",
+    "oracle_orders_after_each_run": 0
+  },
+  "runs": [
+    {
+      "run_id": "e1-p4-8805905f-9f47-45c2-94e5-2da519de9279",
+      "quote_id": "6f7704e3-2ce4-4811-9b71-0207b1b835e3",
+      "started_at_utc": "2026-12-03T06:18:14.757Z",
+      "ended_at_utc": "2026-12-03T06:18:22.067Z",
+      "model_assertion": {
+        "status": "PASS",
+        "statement_is_truthy": true,
+        "candidate_only": true,
+        "observation": "截图中，C20 优惠券卡片的文字完整可读，没有裁切或重叠。下方金额明细卡片中当前可见的各行文字和金额也清晰、位于页面布局内；卡片底部延伸到视口之外，但可见文字未被裁切。"
+      },
+      "oracle_before_model": {
+        "quote_id": "6f7704e3-2ce4-4811-9b71-0207b1b835e3",
+        "subtotal_cents": 9900,
+        "discount_cents": 0,
+        "payable_cents": 9900
+      },
+      "oracle_after_model": {
+        "coupon_status": "available",
+        "orders": 0
+      },
+      "screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png",
+        "sha256": "b098e4a4c4de76da18d6bd205529543b18634cd2e91f775fa9e6ab5b9cb1fffa",
+        "pixel_width": 390,
+        "pixel_height": 1131,
+        "role": "full_page_evidence_not_model_input"
+      },
+      "dom_included": false,
+      "blocked_external_page_requests": [],
+      "usage": {
+        "prompt_tokens": 1228,
+        "completion_tokens": 94,
+        "total_tokens": 1322,
+        "request_retry_count": 0,
+        "parse_retry_count": 0,
+        "time_cost": 6334,
+        "model_name": "gpt-6-sol"
+      },
+      "initial_summary_status": "CANDIDATE",
+      "model_input_screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg",
+        "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+        "pixel_width": 390,
+        "pixel_height": 844,
+        "source": "Identical image recovered from each of the three Midscene HTML reports."
+      }
+    },
+    {
+      "run_id": "e1-p4-e7578582-e956-4228-be17-5c13b9e0b4fb",
+      "quote_id": "0e38f07e-a510-40db-b397-5e646fddf49d",
+      "started_at_utc": "2026-12-03T06:18:22.695Z",
+      "ended_at_utc": "2026-12-03T06:18:27.367Z",
+      "model_assertion": {
+        "status": "PASS",
+        "statement_is_truthy": true,
+        "candidate_only": true,
+        "observation": "截图中，C20 优惠券卡片的文字位于卡片内，没有裁切或重叠。下方金额明细区域可见的标题、项目和金额均清晰可读，未超出页面布局；截图底部之后的内容不可见。"
+      },
+      "oracle_before_model": {
+        "quote_id": "0e38f07e-a510-40db-b397-5e646fddf49d",
+        "subtotal_cents": 9900,
+        "discount_cents": 0,
+        "payable_cents": 9900
+      },
+      "oracle_after_model": {
+        "coupon_status": "available",
+        "orders": 0
+      },
+      "screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png",
+        "sha256": "b098e4a4c4de76da18d6bd205529543b18634cd2e91f775fa9e6ab5b9cb1fffa",
+        "pixel_width": 390,
+        "pixel_height": 1131,
+        "role": "full_page_evidence_not_model_input"
+      },
+      "dom_included": false,
+      "blocked_external_page_requests": [],
+      "usage": {
+        "prompt_tokens": 1228,
+        "completion_tokens": 83,
+        "total_tokens": 1311,
+        "request_retry_count": 0,
+        "parse_retry_count": 0,
+        "time_cost": 4377,
+        "model_name": "gpt-6-sol"
+      },
+      "initial_summary_status": "CANDIDATE",
+      "model_input_screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg",
+        "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+        "pixel_width": 390,
+        "pixel_height": 844,
+        "source": "Identical image recovered from each of the three Midscene HTML reports."
+      }
+    },
+    {
+      "run_id": "e1-p4-a00213c9-8a13-4997-b81d-4e0db916129b",
+      "quote_id": "4a745596-bbf4-455d-8ad7-a5c074f84785",
+      "started_at_utc": "2026-12-03T06:18:27.922Z",
+      "ended_at_utc": "2026-12-03T06:18:31.744Z",
+      "model_assertion": {
+        "status": "PASS",
+        "statement_is_truthy": true,
+        "candidate_only": true,
+        "observation": "截图中，C20 优惠券卡片的文字清晰可读，未见裁切或重叠；下方金额明细中可见的文字和金额也排列正常。金额明细卡片延伸至截图底部，但可见内容未被挤出页面布局。"
+      },
+      "oracle_before_model": {
+        "quote_id": "4a745596-bbf4-455d-8ad7-a5c074f84785",
+        "subtotal_cents": 9900,
+        "discount_cents": 0,
+        "payable_cents": 9900
+      },
+      "oracle_after_model": {
+        "coupon_status": "available",
+        "orders": 0
+      },
+      "screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png",
+        "sha256": "bc4776cf51bc8c5b3ec64401ab2db40e6eb03936e6e166a2b5072e8b4c33e5a6",
+        "pixel_width": 390,
+        "pixel_height": 1131,
+        "role": "full_page_evidence_not_model_input"
+      },
+      "dom_included": false,
+      "blocked_external_page_requests": [],
+      "usage": {
+        "prompt_tokens": 1228,
+        "completion_tokens": 90,
+        "total_tokens": 1318,
+        "request_retry_count": 0,
+        "parse_retry_count": 0,
+        "time_cost": 3635,
+        "model_name": "gpt-6-sol"
+      },
+      "initial_summary_status": "CANDIDATE",
+      "model_input_screenshot": {
+        "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg",
+        "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+        "pixel_width": 390,
+        "pixel_height": 844,
+        "source": "Identical image recovered from each of the three Midscene HTML reports."
+      }
+    }
+  ],
+  "recording_correction": {
+    "issue": "Initial Playwright run summaries marked each fulfilled aiAssert call as CANDIDATE because they expected a result.pass value.",
+    "cause": "In @midscene/core 1.18.3, aiAssert with keepRawResponse=false resolves undefined for a true assertion and throws for a false assertion.",
+    "raw_result": "All three raw model responses contain StatementIsTruthy=true.",
+    "fix": "tests/p4/visual-outcome.ts now classifies a fulfilled undefined result as PASS; tests/unit/p4-visual-outcome.test.ts passed 3/3. No extra model calls were made.",
+    "original_summary_files_preserved": true
+  },
+  "dependency_audit": {
+    "command": "npm audit --json",
+    "exit_code": 1,
+    "critical": 0,
+    "high": 16,
+    "note": "A dry-run fix offered no compatible in-place fix; the suggested Midscene downgrade was 1.12.5. Review before reusing this dev dependency."
+  },
+  "raw_reports_ignored_path": "evidence/raw/p4-e1-visual-20261203/",
+  "limitations": [
+    "One synthetic case, one viewport, one assertion per independent run; not a general visual accuracy or false-positive estimate.",
+    "Visual results are candidate evidence only; the independent E1 Oracle remains authoritative.",
+    "The screenshot was transmitted to the configured ChatGPT model service; the run was not air-gapped.",
+    "The deterministic full npm test baseline passed after the live visual experiment; see evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json."
+  ],
+  "baseline_after_p4": {
+    "path": "evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json",
+    "status": "PASS",
+    "exit_code": 0,
+    "unit_passed": 29,
+    "playwright_passed": 36,
+    "failed": 0,
+    "ci": "NOT_RUN"
+  },
+  "outcome_classifier_tdd": {
+    "red": {
+      "command": "node --test tests/unit/p4-visual-outcome.test.ts",
+      "exit_code": 1,
+      "result": "ERR_MODULE_NOT_FOUND for the not-yet-added helper module"
+    },
+    "green": {
+      "command": "node --test tests/unit/p4-visual-outcome.test.ts",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    "full_post_p4_baseline": {
+      "command": "npm test",
+      "exit_code": 0,
+      "typecheck": "PASS",
+      "unit_passed": 29,
+      "playwright_passed": 36
+    }
+  },
+  "model_input_screenshot_provenance": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg",
+    "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "identical_across_run_reports": 3,
+    "extracted_from": "evidence/raw/p4-e1-visual-20261203/report/*.html",
+    "note": "Exact viewport image embedded in each Midscene execution report; the separately saved 390x1131 PNGs are full-page evidence and were not the model input."
+  }
+}

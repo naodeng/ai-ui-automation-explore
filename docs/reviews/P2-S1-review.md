@@ -22,11 +22,12 @@
 
 ## 验证记录
 
-- `npm test`：PASS，退出码 0；TypeScript 与 24 项 Node 单元测试通过；E1 9 项 API/4 项 UI、M1 7 项 API/4 项 UI、S1 5 项 API/5 项 UI 均通过，共 34 项 Playwright 测试。
+- 2026-12-03 P4 Mock 后本机 `npm test`：PASS，退出码 0；TypeScript 与 26 项 Node 单元测试通过；E1 9 项 API/5 项 UI、M1 7 项 API/5 项 UI、S1 5 项 API/5 项 UI 均通过，共 36 项 Playwright 测试。当前工作树 CI 未重跑。
 - S1 API 覆盖含 101 请求有界并发与 100 个预约完成后的库存守恒检查；S1 UI 5 项全部通过，含桌面和 390px 窄屏取消/超时生命周期。
 - `.venv/bin/python -m unittest discover -s tests -q`：PASS，17 项；`.venv/bin/python scripts/validate_project.py`：PASS。
 - `node --check demos/flash-sale/public/app.js && git diff --check`：PASS。
 - Playwright API/UI 使用项目随附无头 Chromium。本机回环测试首次遇到沙箱 `EPERM`，随后按一次性沙箱外授权执行，没有在沙箱内重试。
+- 本机汇总及 36 个 Run ID：[P3 回归证据](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-mock-20261203.json)。
 
 ## 证据
 

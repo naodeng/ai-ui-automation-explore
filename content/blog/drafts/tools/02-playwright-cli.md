@@ -221,7 +221,7 @@ npm run demo:reset -- --test-mode --case E1 --seed e1-threshold --run-id e1-test
 
 这轮证据支持 Playwright CLI 用于受控页面操作、初步理解流程以及采集快照、截图、请求和 Trace。CLI 可录制出后续测试的定位器线索。业务正确性仍由 Demo 契约与独立 Oracle 证明；持续回归需另行实现和验证。
 
-**不能据此宣称**它已自主探索、稳定替代测试框架、完成 CI 验证或比较胜过 MCP。P4 Provider 评估和 P5 Agent 探索仍为 **NOT RUN**。
+**不能据此宣称**它已自主探索、稳定替代测试框架、完成 CI 验证或比较胜过 MCP。P4 Provider 评估已通过 Midscene + Playwright Test 在本地合成 E1 中运行；这不是 Playwright CLI 的视觉评估或与 MCP 的对比，详情见[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)。P5 Agent 探索仍为 **NOT RUN**。
 
 ## 12. 写作验收与证据清单
 

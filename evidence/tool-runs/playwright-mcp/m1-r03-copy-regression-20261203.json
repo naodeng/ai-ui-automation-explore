@@ -1,0 +1,32 @@
+{
+  "run_id": "m1-r03-copy-regression-20261203",
+  "observed_at_utc": "2026-12-03",
+  "command": "npm run test:m1:e2e -- --grep 'M1-R03 copy follows the synthetic coupon expiry'",
+  "environment": {
+    "node": "v26.13.1",
+    "playwright_test": "1.65.1",
+    "branch": "develop",
+    "base_commit": "e7b131e5ae606ce29c34b066c1b1f812a75a9111"
+  },
+  "steps": [
+    {
+      "phase": "RED",
+      "exit_code": 1,
+      "status": "PASS_FOR_TDD",
+      "test_result_manifest": "test-results/p3-evidence/M1/M1-pw-b7104bab-e77f-4225-a8a6-a2cc7557f642/test-result.json",
+      "test_run_id": "M1-pw-b7104bab-e77f-4225-a8a6-a2cc7557f642",
+      "seed_id": "m1-gold-to-silver",
+      "reason": "Temporarily restored the two original contradictory copy strings; the new assertion failed on both expected strings. The source fix was then restored."
+    },
+    {
+      "phase": "GREEN",
+      "exit_code": 0,
+      "status": "PASS",
+      "test_result_manifest": "test-results/p3-evidence/M1/M1-pw-3731dff4-dbad-4a1b-9138-fed6831255d6/test-result.json",
+      "test_run_id": "M1-pw-3731dff4-dbad-4a1b-9138-fed6831255d6",
+      "seed_id": "m1-gold-to-silver"
+    }
+  ],
+  "failure_artifacts": [],
+  "source_revision_note": "The focused run used the dirty worktree. The temporary RED phase changed only the two M1 copy strings; GREEN restored the approved copy fix."
+}

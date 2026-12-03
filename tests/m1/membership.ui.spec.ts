@@ -74,6 +74,19 @@ test("state overview runs both transitions, replay checks and simulated time", a
   );
 });
 
+test("M1-R03 copy follows the synthetic coupon expiry", async ({ page }) => {
+  await page.goto("/");
+  const couponPolicy = await page.locator(".coupon-policy").innerText();
+  await page.locator("#advance-clock").click();
+  await expect(page.locator("#coupon-status")).toHaveText("已过期（本地模拟）");
+  const clockFeedback = await page.locator("#feedback").innerText();
+
+  expect({ couponPolicy, clockFeedback }).toEqual({
+    couponPolicy: "本地合成优惠券在自身到期时间之前有效，到期时失效。",
+    clockFeedback: "模拟时钟已推进 30 秒；已领取的优惠券在自身到期时失效。",
+  });
+});
+
 test("Platinum renewal failure example is available in the UI", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "会员生命周期验证台" })).toBeVisible();

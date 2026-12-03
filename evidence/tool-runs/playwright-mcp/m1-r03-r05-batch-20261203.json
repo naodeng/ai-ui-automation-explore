@@ -1,0 +1,320 @@
+{
+  "run_id": "pwmcp-m1-r03-r05-batch-20261203",
+  "observed_at_utc": "2026-12-03",
+  "branch": "develop",
+  "environment": {
+    "codex_cli": "0.171.0",
+    "model": "gpt-6.1-terra",
+    "auth_mode": "ChatGPT",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "playwright_mcp": "@playwright/mcp@0.0.86",
+    "playwright_runtime": "1.66.0-alpha-2026-11-18",
+    "browser": "Chromium headless isolated",
+    "target": "http://127.0.0.1:4180/",
+    "seed_id": "m1-gold-to-silver",
+    "CODEX_ROLLOUT_TRACE_ROOT": "/private/tmp/codex-pwmcp-m1-r04-r05-20261203/trace",
+    "RUST_LOG": "codex_otel.trace_safe=info"
+  },
+  "scope": [
+    "M1-R03 exact +30s coupon expiry",
+    "M1-R04 replay v5 then v4 once",
+    "M1-R05 Silver-to-Gold UI synchronization",
+    "Independent read-only /api/oracle GET for each Run"
+  ],
+  "codex_invocation": {
+    "arguments": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--approve-for-me",
+      "--skip-git-repo-check",
+      "-C",
+      "/private/tmp",
+      "--model",
+      "gpt-6.1-terra",
+      "--enable",
+      "code_mode",
+      "--enable",
+      "code_mode_tool_search",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "-c",
+      "suppress_unstable_features_warning=true",
+      "-c",
+      "mcp_servers.playwright.enabled=true",
+      "-c",
+      "mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"",
+      "-c",
+      "mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]",
+      "-c",
+      "mcp_servers.playwright.startup_timeout_sec=15",
+      "-c",
+      "mcp_servers.playwright.default_tools_approval_mode=\"prompt\"",
+      "-c",
+      "mcp_servers.playwright.enabled_tools=[\"browser_navigate\",\"browser_snapshot\",\"browser_click\",\"browser_take_screenshot\"]",
+      "-c",
+      "mcp_servers.playwright.disabled_tools=[\"browser_evaluate\",\"browser_run_code_unsafe\",\"browser_file_upload\",\"browser_drop\",\"browser_network_request\",\"browser_network_requests\"]"
+    ],
+    "request": "Exactly one Code Mode tool_search for the four enabled Playwright tools. Navigate once to http://127.0.0.1:4180/ and snapshot. For R04 click 重放当前版本 v5 once, snapshot, then 重放较旧版本 v4 once, snapshot; record run ID/state/dispositions. Stop if state changes unexpectedly. Then click the visible Silver → Gold scenario once for a fresh R05 Run; snapshot and take one full-page screenshot. Do not repeat R03; its coupon copy mismatch is already documented. No shell, external URLs, browser evaluation, unsafe code, uploads, drops, or network-request tools.",
+    "tool_calls": {
+      "tool_search": 1,
+      "browser_navigate": 1,
+      "browser_snapshot": 4,
+      "browser_click": 3,
+      "browser_take_screenshot": 1,
+      "exit_code": 0
+    },
+    "enabled_tools": [
+      "browser_navigate",
+      "browser_snapshot",
+      "browser_click",
+      "browser_take_screenshot"
+    ],
+    "disabled_tools": [
+      "browser_evaluate",
+      "browser_run_code_unsafe",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_network_request",
+      "browser_network_requests"
+    ],
+    "trace_tool_count": 25,
+    "filter_stage": "UNRESOLVED"
+  },
+  "runs": [
+    {
+      "rule": "M1-R03",
+      "run_id": "m1-cc866c95-ffd4-4a62-9282-a49a9d26ce0e",
+      "tool_calls": {
+        "tool_search": 1,
+        "browser_navigate": 1,
+        "browser_snapshot": 2,
+        "browser_click": 1,
+        "browser_take_screenshot": 1,
+        "codex_cli_exit_code": 0
+      },
+      "action": "Advance Fake Clock +30 seconds exactly once.",
+      "ui": {
+        "seed_time": "2026-11-23T10:00:00.000Z",
+        "coupon_at_seed": "valid",
+        "result_time": "2026-11-23T10:00:30.000Z",
+        "coupon": "expired",
+        "check": "到期边界：已过期"
+      },
+      "oracle": {
+        "command_exit_code": 0,
+        "endpoint": "/api/oracle?run_id=m1-cc866c95-ffd4-4a62-9282-a49a9d26ce0e",
+        "observed_at": "2026-11-23T10:00:30.000Z",
+        "membership_authorization": {
+          "status": "not_observed"
+        },
+        "membership_events": {
+          "effective_tier": "gold",
+          "current_event_version": 5,
+          "transitions": [],
+          "replay_attempts": []
+        },
+        "entitlement_ledger": {
+          "historical_coupon": {
+            "claimed": true,
+            "current_status": "expired",
+            "expiry_policy": "retain_until_expiry",
+            "exact_expiry": "2026-11-23T10:00:30.000Z"
+          }
+        }
+      },
+      "result": "PASS at exact +30s expiry; +29s pre-boundary NOT RUN.",
+      "finding": "Page copy says the Seed has no defined exact expiry, contradicting the contract and Oracle exact_expiry. Behavior matches the contract; the explanatory copy is inconsistent."
+    },
+    {
+      "rule": "M1-R04",
+      "run_id": "m1-1c2e6d7d-31b0-4266-b15b-31310fb138fe",
+      "actions": [
+        "Replay current v5 once",
+        "Replay older v4 once"
+      ],
+      "ui": {
+        "effective_tier": "gold",
+        "current_event_version": 5,
+        "dispositions": [
+          "duplicate",
+          "older"
+        ],
+        "changes_displayed": 0,
+        "replay_count": 2,
+        "gold_only_authorization": "尚未探测"
+      },
+      "oracle": {
+        "command_exit_code": 0,
+        "endpoint": "/api/oracle?run_id=m1-1c2e6d7d-31b0-4266-b15b-31310fb138fe",
+        "observed_at": "2026-11-23T10:00:00.000Z",
+        "membership_authorization": {
+          "status": "not_observed"
+        },
+        "membership_events": {
+          "effective_tier": "gold",
+          "current_event_version": 5,
+          "transitions": [],
+          "replay_attempts": [
+            {
+              "requested_version": 5,
+              "disposition": "duplicate",
+              "tier_before": "gold",
+              "tier_after": "gold",
+              "version_before": 5,
+              "version_after": 5,
+              "observed_at": "2026-11-23T10:00:00.000Z"
+            },
+            {
+              "requested_version": 4,
+              "disposition": "older",
+              "tier_before": "gold",
+              "tier_after": "gold",
+              "version_before": 5,
+              "version_after": 5,
+              "observed_at": "2026-11-23T10:00:00.000Z"
+            }
+          ]
+        },
+        "entitlement_ledger": {
+          "historical_coupon": {
+            "claimed": true,
+            "current_status": "valid_at_seed",
+            "expiry_policy": "retain_until_expiry",
+            "exact_expiry": "2026-11-23T10:00:30.000Z"
+          }
+        }
+      },
+      "result": "PASS for unchanged tier/version after duplicate and older replay; Gold-only authorization was not probed."
+    },
+    {
+      "rule": "M1-R05",
+      "scenario": "silver_to_gold",
+      "run_id": "m1-f5a17dfc-24cc-4eeb-b3fc-6ae348bcc59b",
+      "action": "Click Silver → Gold scenario once to create a fresh Run.",
+      "ui": {
+        "effective_tier": "gold",
+        "event_version": 6,
+        "gold_only_authorization": "allowed",
+        "elapsed_simulated_seconds": 0,
+        "sync": "即时同步"
+      },
+      "oracle": {
+        "command_exit_code": 0,
+        "endpoint": "/api/oracle?run_id=m1-f5a17dfc-24cc-4eeb-b3fc-6ae348bcc59b",
+        "observed_at": "2026-11-23T10:00:00.000Z",
+        "membership_authorization": {
+          "rule_id": "M1-R01",
+          "resource": "gold-only purchase",
+          "session_kind": "current",
+          "session_id": "session_m1_current",
+          "decision": "allowed",
+          "effective_tier": "gold",
+          "event_version": 6,
+          "observed_at": "2026-11-23T10:00:00.000Z"
+        },
+        "membership_events": {
+          "effective_tier": "gold",
+          "current_event_version": 6,
+          "transitions": [
+            {
+              "event_version": 6,
+              "event_type": "threshold_reached",
+              "from_tier": "silver",
+              "to_tier": "gold",
+              "disposition": "applied",
+              "observed_at": "2026-11-23T10:00:00.000Z"
+            }
+          ],
+          "replay_attempts": []
+        },
+        "entitlement_ledger": {
+          "historical_coupon": {
+            "claimed": true,
+            "current_status": "valid_at_seed",
+            "expiry_policy": "retain_until_expiry",
+            "exact_expiry": "2026-11-23T10:00:30.000Z"
+          }
+        }
+      },
+      "result": "PASS for single-run displayed <=30s sync bound (0s observed) and independent membership/authorization state; not an SLA measurement."
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run dev:m1",
+      "sandbox_attempt_exit_code": 1,
+      "sandbox_error": "listen EPERM on 127.0.0.1:4180",
+      "external": "started on 127.0.0.1:4180; session 24064; stopped with SIGINT, exit 130; listener after stop=false"
+    },
+    {
+      "command": "Codex CLI invocation recorded above",
+      "external_exit_code": 0,
+      "stdout": "/private/tmp/codex-pwmcp-m1-r04-r05-20261203/codex.jsonl",
+      "stderr": "/private/tmp/codex-pwmcp-m1-r04-r05-20261203/codex.stderr.log"
+    },
+    {
+      "command": "set -euo pipefail\nfor run_id in m1-cc866c95-ffd4-4a62-9282-a49a9d26ce0e m1-1c2e6d7d-31b0-4266-b15b-31310fb138fe m1-f5a17dfc-24cc-4eeb-b3fc-6ae348bcc59b; do\n  curl --noproxy '*' --fail-with-body --silent --show-error \"http://127.0.0.1:4180/api/oracle?run_id=$run_id\" | jq '{case_id,run_id,seed_id,observed_at,membership_authorization,membership_events,entitlement_ledger}'\ndone",
+      "exit_code": 0
+    },
+    {
+      "command": "shasum -a 256 evidence/tool-runs/playwright-mcp/m1-r03-pre-snapshot-20261203.yml evidence/tool-runs/playwright-mcp/m1-r03-post-snapshot-20261203.yml evidence/tool-runs/playwright-mcp/m1-r03-20261203.png evidence/tool-runs/playwright-mcp/m1-r04-pre-snapshot-20261203.yml evidence/tool-runs/playwright-mcp/m1-r04-after-v5-20261203.yml evidence/tool-runs/playwright-mcp/m1-r04-after-v4-20261203.yml evidence/tool-runs/playwright-mcp/m1-r05-post-snapshot-20261203.yml evidence/tool-runs/playwright-mcp/m1-r05-20261203.png",
+      "exit_code": 0
+    },
+    {
+      "command": "if lsof -nP -iTCP:4180 -sTCP:LISTEN; then exit 1; else echo 'listener=false'; fi",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r03-pre-snapshot-20261203.yml",
+      "sha256": "59c004a4f31ab5acb942949d1305a0e9310c86c202c6fc2704f93583b8bf8e4a"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r03-post-snapshot-20261203.yml",
+      "sha256": "8f267ecbd096dca48c25d19edabcaecff1c373ed8c0993afd743d6ffdf05262f"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r03-20261203.png",
+      "sha256": "e2ddee054457ced092eef6e0478a248bc07d6336997abf608ef143f90d54f49d"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r04-pre-snapshot-20261203.yml",
+      "sha256": "df0f57607c2db4489f9bcc999392d32fe827d9cb82f079da7b1f74f3a1fd4b96"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r04-after-v5-20261203.yml",
+      "sha256": "f4ee925c3d0b3e74ca1f1b9e3a12bcfb4fb70af5d9080e6c41923b07e452a1db"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r04-after-v4-20261203.yml",
+      "sha256": "451905648b35ff56d4aeb0ca4c9cfa2236da512098b08c1846814912e9c6115e"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r05-post-snapshot-20261203.yml",
+      "sha256": "6aff2297c1d570d755a3312693c8d18cbeba7c2a184ddd05dc0bd318dab103a4"
+    },
+    {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r05-20261203.png",
+      "sha256": "85b3eec79fad2c229d56c55d3b242ce2f8d89a6013b57d1c508d58963a070eba"
+    }
+  ],
+  "limitations": [
+    "M1-R03 +29s pre-boundary NOT RUN.",
+    "M1-R04 Gold-only authorization not observed.",
+    "R05 was a single synthetic Fake Clock observation, not real latency/SLA.",
+    "Snapshots/screenshots were processed by the ChatGPT login model; not air-gapped.",
+    "Deterministic full regression, favicon post-fix browser check, persistent Desktop Host, telemetry, and full runtime inventory remain NOT RUN/UNVERIFIED."
+  ],
+  "scope_status": "PASS_WITH_DOCUMENTED_R03_UI_COPY_INCONSISTENCY",
+  "repository_revision": {
+    "capture_status": "NOT_RECORDED_AT_EXECUTION",
+    "commit_sha": null,
+    "note": "The historical browser-driven run did not capture a repository commit. The current HEAD is not asserted to be the exact run-time revision."
+  }
+}

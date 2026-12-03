@@ -1,6 +1,6 @@
 # P4-B | Visual Experiment Review
 
-**Status: DRY RUN ONLY; visual evaluation NOT RUN.** This report records a local mock of the candidate-to-Oracle review gate. No visual model or computer-use tool was invoked.
+**Status: the approved three-run screenshot-only visual trial completed.** Each model assertion returned true and the independent E1 Oracle agreed on the quote and zero orders. This is candidate evidence for one case and viewport, not a visual-accuracy estimate.
 
 ## Scope and evidence
 
@@ -14,20 +14,41 @@
 
 | Item | Result |
 |---|---|
-| Command | `npm run --silent p4:dry-run > evidence/p4/e1-99-mock-dry-run.json` |
-| Exit code | 0 (after the output redirection was corrected) |
-| Runtime | Node.js 26.13.1; npm 11.20.0 |
+| Command | `npm run p4:dry-run` |
+| Exit code | 0 |
+| Runtime | Node.js 26.13.1; npm 11.20.0; branch `develop`; base commit `e7b131e5ae606ce29c34b066c1b1f812a75a9111` |
 | Model / browser / external request | NOT RUN / NOT RUN / none |
 | Model cost | 0; no provider was called |
-| Output | [Dry-run result JSON](../evidence/p4/e1-99-mock-dry-run.json) |
+| Output | [Dry-run result](../evidence/p4/e1-99-mock-dry-run.json); [run record and input hashes](../evidence/tool-runs/playwright-mcp/p4-visual-dry-run-20261203.json) |
+
+## Actual visual trial (2026-12-03)
+
+The dry run above remains a mock-only gate check. The live experiment used Midscene with Playwright Test against the local synthetic E1 demo. Each independent run made one screenshot assertion at a 390×844 viewport; the captured full-page PNGs are 390×1131 pixels.
+
+| Item | Result |
+|---|---|
+| Command | `env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1` |
+| Exit code | 0; 3/3 Playwright repetitions passed |
+| Runtime | Node.js `v26.13.1`; npm `11.20.0`; Playwright Test `1.65.1`; `@midscene/web@1.18.3`; model `gpt-6-sol` |
+| Data sent | One 390×844 synthetic viewport screenshot per run; `domIncluded: false`; screenshots were sent to the configured ChatGPT service |
+| Model output | Three `StatementIsTruthy: true` responses; 3,951 total tokens; monetary cost NOT MEASURED |
+| Oracle | Each Run: subtotal 9,900¢, discount 0¢, payable 9,900¢; coupon remained `available`; orders remained 0 before and after the model call |
+| Page requests | No off-origin page requests observed; provider requests are external. Telemetry and other process network traffic remain UNVERIFIED |
+| Evidence | [Run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json); [actual model-input viewport image](../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg); separate [Run 1](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png) and [Run 3](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) full-page images |
+
+The first generated per-run summaries labelled fulfilled assertions `CANDIDATE` because the harness expected `result.pass`. In Midscene 1.18.3, `aiAssert` resolves `undefined` on a passing assertion when `keepRawResponse` is false; the raw responses above are true. The classifier was corrected in `tests/p4/visual-outcome.ts`, and its three focused unit tests passed. The three model calls were not repeated.
+
+The three Midscene HTML reports preserve the actual 390×844 viewport image used for inference. Its identical JPEG bytes were extracted from all three reports and committed with SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`. The 390×1131 PNGs are separate full-page evidence and were not the model input. The harness now captures and explicitly supplies the viewport image to `aiBoolean` with automatic screenshots and DOM disabled. A false visual judgment remains a candidate; an inference error is recorded as `ERROR`, its summary is written, and the test then fails. No additional model request was made while addressing this review.
 
 ## Findings and limits
 
 - New visual findings: none. P3 overlap rate: NOT MEASURED; this single input replays existing P3 seeded-fault evidence and is not a sample of visual-tool output.
-- False-positive rate, repeated-run success rate, latency, and actual tool cost: NOT MEASURED.
-- Midscene is not installed in this workspace. No version/API investigation or dependency installation was performed because no model provider and screenshot data flow have been approved.
-- No page or screenshot was uploaded. This dry run created no new E1 business Run. P5 and Agent execution remain deferred until all MVP v0.1-v0.3 functionality and acceptance are complete.
+- The three model outputs were positive for this one synthetic layout. Cross-case accuracy, false-positive/negative rates, other viewports, and monetary cost were NOT MEASURED; the model output remains candidate evidence and does not replace the E1 Oracle.
+- `npm audit --json` reported 16 HIGH and 0 CRITICAL advisories after adding Midscene. `npm audit fix --dry-run --json` offered no in-place compatible fix and suggested downgrading Midscene to 1.12.5. No audit fix or overrides were applied; treat this experimental dev dependency as unresolved risk.
+- The screenshots left the machine for model inference, so this was not air-gapped. P5/Agent execution remains outside this trial.
 
 ## Next gate
 
-Before a real P4 visual trial, approve a specific tool/provider and whether the two local synthetic E1 screenshots (desktop and mobile, 99-unit boundary) may be sent to that provider. Then verify the provider's current official API and data handling, pin the tool version, and run the same scenario three times with P3 Oracle review. Do not describe this dry run as visual validation or a completed P4 evaluation.
+The approved sample is complete. The full deterministic `npm test` run after the visual trial also passed: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). At the time this review was written, current-worktree CI had not run. The PR follow-up at `d9e83be` later passed both GitHub Actions `validate` and `playwright`; broader visual sampling and telemetry verification remain NOT RUN or UNVERIFIED.
+
+Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [data privacy and transmission](https://www.midscenejs.com/data-privacy), [screenshot and DOM data](https://www.midscenejs.com/faq).
