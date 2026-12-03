@@ -65,7 +65,7 @@ Provider 返回的错误信息很笼统，无法证明这次请求的具体拒�
 | 独立 Oracle | 推理前：小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0。推理失败后：优惠券 `available`、订单 0。 |
 | 证据 | [脱敏运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)和[当前视口 JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。原始报告和 Trace 留在 Git 忽略目录；未记录请求 ID 和 Cookie。 |
 
-本次运行确认 Midscene 捕获并提供了当前视口，且排除了 DOM；但仍未得到视觉判断。错误信息没有说明具体原因，Provider/认证或请求兼容性问题尚未查明，之后没有再次请求模型。`visual_result` 仍为 `NOT RUN`，没有创建真实订单或沙盒订单。
+本次运行确认 Midscene 捕获并提供了当前视口，且排除了 DOM；但仍未得到视觉判断。脱敏的离线核对发现运行时 SIWC 访问凭证已过期。锁定版本 Midscene 1.18.3 仅在收到 HTTP 401 且错误码为 `token_expired` 时进入自动凭证刷新；本次是通用 HTTP 400，因此没有触发该刷新路径。SIWC 授权过期是目前最可能的原因，但 Provider 的通用响应无法独立证实；没有记录任何凭证值。`visual_result` 仍为 `NOT RUN`，没有创建真实订单或沙盒订单，也没有再次请求模型。重新授权后的视觉 Run 需单独批准。
 
 ## 发现与限制
 
@@ -76,6 +76,6 @@ Provider 返回的错误信息很笼统，无法证明这次请求的具体拒�
 
 ## 下一道门禁
 
-原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径已实际执行一次，报告确认捕获 390×844 当前视口且未发送 DOM；Provider 返回 HTTP 400 并自动重试一次，仍未产生视觉判断。根因待查；跨案例视觉采样、遥测核验和成功的模型判断仍为 NOT RUN 或 UNVERIFIED。
+原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径已实际执行一次，报告确认捕获 390×844 当前视口且未发送 DOM；Provider 返回 HTTP 400 并自动重试一次，没有视觉判断。脱敏离线核对指向已过期的 SIWC 授权，但错误正文未能独立确认。跨案例视觉采样、遥测核验和成功的模型判断仍为 NOT RUN 或 UNVERIFIED。
 
-官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。
+官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[Midscene ChatGPT 订阅配置](https://www.midscenejs.com/chatgpt-subscription.html)、[模型连接排查](https://www.midscenejs.com/model-config)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。

@@ -84,7 +84,7 @@ Reproduce: 分别在桌面/移动视口执行，反复两次
 
 截图离开本机发送到 ChatGPT 服务，因此试验不是 air-gapped；没有观察到跨源页面请求，但遥测和模型以外的外发流量未验证。三次总用量为 3,951 tokens，货币费用未测。完整范围与逐 Run 哈希见[P4 运行证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)与[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。添加的 Midscene 开发依赖另有 16 项 HIGH npm audit 结果，细节见运行报告。
 
-之后获批执行的一个修正路径 Run 确认报告中包含 390×844 当前视口帧且未发送 DOM，但 Provider 返回 HTTP 400，Midscene 自动重试一次后仍未给出视觉判断。独立 Oracle 仍确认 99 元应付、优惠券可用且零订单；请求拒绝原因未确定，也未再调用模型。见[复核记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)与[实际模型输入](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。
+之后获批执行的一个修正路径 Run 确认报告中包含 390×844 当前视口帧且未发送 DOM，但 Provider 返回 HTTP 400，Midscene 自动重试一次后仍未给出视觉判断。脱敏离线核对指向运行时已过期的 SIWC 授权；Midscene 1.18.3 的自动刷新仅匹配 HTTP 401 `token_expired`，本次通用 400 未触发刷新。Provider 正文没有独立确认该原因。Oracle 仍确认 99 元应付、优惠券可用且零订单；没有再次调用模型。见[复核记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)与[实际模型输入](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。
 
 ## 5. 案例 M1：会员升级与降级的视觉探索
 

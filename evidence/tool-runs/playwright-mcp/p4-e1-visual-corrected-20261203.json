@@ -36,6 +36,12 @@
     "input_mode": "Current viewport screenshot enabled; DOM disabled. The exact 390x844 JPEG below was extracted from this run’s Midscene execution report.",
     "report": "evidence/raw/p4-e1-visual-corrected-20261203/report/playwright-P4-E1-V01--narrow-screen-coupon-and-amount-layout-candidate-2b178c7b86-2026-12-03_16-37-44-ed5f8e80.html"
   },
+  "provider_triage": {
+    "assessment": "Likely stale or expired SIWC authorization. The exact cause is unconfirmed because the provider returned a generic HTTP 400.",
+    "basis": "A secret-safe local metadata check found the saved access credential was expired at run time. In pinned Midscene 1.18.3, automatic SIWC refresh is entered only for HTTP 401 with code token_expired; this response was HTTP 400, so that refresh path did not run.",
+    "credential_values_recorded": false,
+    "follow_up": "Reauthorize SIWC before any further model request; a new visual run requires separate approval."
+  },
   "submitted_model_input_screenshot": {
     "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg",
     "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
