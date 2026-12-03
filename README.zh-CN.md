@@ -18,7 +18,7 @@
 - [MVP/迭代计划](docs/project/ROADMAP.zh-CN.md)
 - [仓库与博客职责边界](docs/architecture/REPOSITORY_BOUNDARIES.zh-CN.md)
 - [24 工具文章目录](content/blog/editorial/02-全工具目录.md)
-- [21 篇工具骨架、Playwright Test / CLI / MCP 三篇实战草稿 + 4 篇长文草稿](content/blog/drafts/README.md)
+- [20 篇工具骨架、Playwright Test / CLI / MCP / Midscene 四篇实战草稿 + 4 篇长文草稿](content/blog/drafts/README.md)
 - [Codex 阶段任务与逐工具 Prompt](prompts/)
 - [三案例业务契约](contracts/cases/)
 - [只读业务 Oracle 接口](contracts/oracles/README.zh-CN.md)

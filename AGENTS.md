@@ -18,7 +18,7 @@ This is a local-first practical research repo for **AI-assisted Web UI automatio
 2. Do not create temporary `codex/*` feature branches or feature worktrees.
 
 ## Writing and content ownership
-1. **Canonical editable drafts:** `content/blog/drafts/` (21 tool outlines, Playwright Test, Playwright CLI, and Playwright MCP drafts, plus four long-form unverified drafts). `archive/` snapshots are historical and read-only.
+1. **Canonical editable drafts:** `content/blog/drafts/` (20 tool outlines, Playwright Test, Playwright CLI, Playwright MCP, and Midscene drafts, plus four long-form unverified drafts). `archive/` snapshots are historical and read-only.
 2. Article workflow: `outline → draft → verified → approved → published`. When a development stage produces evidence a draft can use, advance that canonical draft in the same round using `docs/content/BLOG_WORKFLOW.zh-CN.md`; report its path and status at handoff. No self-promotion to `verified`, `approved` or `published` without evidence and human sign-off.
 3. Exact installation commands/API/versions/licenses require current official verification and successful local reproduction before claiming "tested". No fabricated bugs, screenshots, run results or benchmarks.
 4. Chinese blog Markdown is the single content source for website/WeChat once approved; only then manually sync to `naodeng/inaodeng.com`. Do not edit that remote repo as a side effect of tool experiments.

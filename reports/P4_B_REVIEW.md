@@ -30,13 +30,15 @@ The dry run above remains a mock-only gate check. The live experiment used Midsc
 | Command | `env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1` |
 | Exit code | 0; 3/3 Playwright repetitions passed |
 | Runtime | Node.js `v26.13.1`; npm `11.20.0`; Playwright Test `1.65.1`; `@midscene/web@1.18.3`; model `gpt-6-sol` |
-| Data sent | One synthetic screenshot per run; `domIncluded: false`; screenshots were sent to the configured ChatGPT service |
+| Data sent | One 390×844 synthetic viewport screenshot per run; `domIncluded: false`; screenshots were sent to the configured ChatGPT service |
 | Model output | Three `StatementIsTruthy: true` responses; 3,951 total tokens; monetary cost NOT MEASURED |
 | Oracle | Each Run: subtotal 9,900¢, discount 0¢, payable 9,900¢; coupon remained `available`; orders remained 0 before and after the model call |
 | Page requests | No off-origin page requests observed; provider requests are external. Telemetry and other process network traffic remain UNVERIFIED |
-| Evidence | [Run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json); [Run 1 screenshot](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png); [Run 3 screenshot](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) |
+| Evidence | [Run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json); [actual model-input viewport image](../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg); separate [Run 1](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png) and [Run 3](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) full-page images |
 
 The first generated per-run summaries labelled fulfilled assertions `CANDIDATE` because the harness expected `result.pass`. In Midscene 1.18.3, `aiAssert` resolves `undefined` on a passing assertion when `keepRawResponse` is false; the raw responses above are true. The classifier was corrected in `tests/p4/visual-outcome.ts`, and its three focused unit tests passed. The three model calls were not repeated.
+
+The three Midscene HTML reports preserve the actual 390×844 viewport image used for inference. Its identical JPEG bytes were extracted from all three reports and committed with SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`. The 390×1131 PNGs are separate full-page evidence and were not the model input. The harness now captures and explicitly supplies the viewport image to `aiBoolean` with automatic screenshots and DOM disabled. A false visual judgment remains a candidate; an inference error is recorded as `ERROR`, its summary is written, and the test then fails. No additional model request was made while addressing this review.
 
 ## Findings and limits
 

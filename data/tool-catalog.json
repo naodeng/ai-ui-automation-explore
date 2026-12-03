@@ -102,7 +102,7 @@
     "limits": "视觉模型可能误判，不能独立证明服务端鉴权状态",
     "article": "content/blog/drafts/tools/07-midscene.md",
     "prompt": "prompts/blog/tools/07-midscene.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 8,

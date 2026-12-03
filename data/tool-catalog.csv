@@ -5,7 +5,7 @@
 4,Vercel agent-browser,完整篇,Agent 浏览器执行,P0,E1,articles/04-agent-browser.md,outline
 5,Codex Computer Use / Browser Use,专题篇,宿主视觉与桌面操作,P0,M1,articles/05-codex-computer-use.md,outline
 6,ego-lite / ego-browser Skill,完整篇,Agent 共享浏览器,P0,M1,articles/06-ego-lite.md,outline
-7,Midscene.js,完整篇,视觉驱动自动化,P0,M1,articles/07-midscene.md,outline
+7,Midscene.js,完整篇,视觉驱动自动化,P0,M1,articles/07-midscene.md,draft
 8,Playwright Test Agents,完整篇,AI 生成与维护测试,P1,E1,articles/08-playwright-test-agents.md,outline
 9,Chrome DevTools MCP,专题篇,诊断与证据,P1,S1,articles/09-chrome-devtools-mcp.md,outline
 10,Stagehand,完整篇,AI 辅助浏览器 SDK,P1,M1,articles/10-stagehand.md,outline

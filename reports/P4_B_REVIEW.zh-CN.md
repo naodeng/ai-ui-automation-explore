@@ -30,13 +30,15 @@
 | 命令 | `env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1` |
 | 退出码 | 0；Playwright 三次重复均通过 |
 | 运行环境 | Node.js `v26.13.1`；npm `11.20.0`；Playwright Test `1.65.1`；`@midscene/web@1.18.3`；模型 `gpt-6-sol` |
-| 发送数据 | 每个 Run 发送一张合成页面截图；`domIncluded: false`；截图已发送到配置的 ChatGPT 服务 |
+| 发送数据 | 每个 Run 发送一张 390×844 合成视口截图；`domIncluded: false`；截图已发送到配置的 ChatGPT 服务 |
 | 模型输出 | 三次均返回 `StatementIsTruthy: true`；总计 3,951 tokens；货币费用 NOT MEASURED |
 | Oracle | 每个 Run：小计 9,900 分、优惠 0 分、应付 9,900 分；模型调用前后优惠券均为 `available`，订单均为 0 |
 | 页面请求 | 未观察到跨源页面请求；模型 Provider 请求属于外部流量。遥测和其他进程的网络流量仍 UNVERIFIED |
-| 证据 | [运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[Run 1 截图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)；[Run 3 截图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) |
+| 证据 | [运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[实际模型输入视口图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg)；独立的 [Run 1](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png) 和 [Run 3](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) 全页图 |
 
 最初生成的逐 Run 摘要因检测 `result.pass`，把正常完成的断言记成了 `CANDIDATE`。Midscene 1.18.3 在 `keepRawResponse: false` 时，断言为真会正常返回 `undefined`；原始三条响应均为真。现已在 `tests/p4/visual-outcome.ts` 修正分类器，三个定向单测通过；没有重复调用模型。
+
+三份 Midscene HTML 报告保留了推理实际使用的 390×844 视口图。从三份报告恢复出的 JPEG 字节完全一致，已提交并记录 SHA-256：`d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`。390×1131 PNG 是另外保存的全页证据，并非模型输入。当前测试代码会保存并显式把视口图提供给 `aiBoolean`，同时关闭自动截图与 DOM；模型返回假仍记作候选，推理错误则记为 `ERROR`、先写摘要再令测试失败。处理此 Review 时未追加模型调用。
 
 ## 发现与限制
 

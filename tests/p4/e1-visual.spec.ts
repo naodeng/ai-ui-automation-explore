@@ -3,14 +3,14 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { PlaywrightAiFixture, type PlayWrightAiFixtureType } from "@midscene/web/playwright";
 import { expect, test as base } from "@playwright/test";
-import { classifyAiAssertResult, type VisualOutcome } from "./visual-outcome.ts";
+import { evaluateVisualAssertion } from "./visual-outcome.ts";
 
 const test = base.extend<PlayWrightAiFixtureType>(PlaywrightAiFixture({ cache: false }));
 const baseURL = "http://127.0.0.1:4179";
 const seedId = "e1-threshold";
 const assertion = "At this 390 by 844 mobile viewport, the C20 coupon card and checkout amount summary are readable and their text is not clipped, overlapped, or forced outside the page layout. Judge only visible layout; do not infer whether the coupon is valid from its color or wording.";
 
-test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ page, request, aiAssert }, testInfo) => {
+test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ page, request, aiBoolean }, testInfo) => {
   if (process.env.MIDSCENE_MODEL_AUTH_MODE !== "siwc") {
     throw new Error("P4 visual calls require the approved ChatGPT subscription configuration (MIDSCENE_MODEL_AUTH_MODE=siwc)");
   }
@@ -62,17 +62,17 @@ test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ pag
 
   const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth }));
   expect(viewport).toEqual({ width: 390, height: 844, scrollWidth: 390 });
-  const screenshotPath = testInfo.outputPath("e1-99-mobile-full-page.png");
-  await page.screenshot({ path: screenshotPath, fullPage: true });
-  const screenshotHash = createHash("sha256").update(await readFile(screenshotPath)).digest("hex");
+  const modelInputScreenshotPath = testInfo.outputPath("e1-99-mobile-model-input-viewport.png");
+  await page.screenshot({ path: modelInputScreenshotPath, fullPage: false, type: "png" });
+  const modelInputScreenshotHash = createHash("sha256").update(await readFile(modelInputScreenshotPath)).digest("hex");
+  const fullPageScreenshotPath = testInfo.outputPath("e1-99-mobile-full-page-context.png");
+  await page.screenshot({ path: fullPageScreenshotPath, fullPage: true, type: "png" });
+  const fullPageScreenshotHash = createHash("sha256").update(await readFile(fullPageScreenshotPath)).digest("hex");
 
-  let visualOutcome: VisualOutcome;
-  try {
-    const result = await aiAssert(assertion, undefined, { domIncluded: false, keepRawResponse: false });
-    visualOutcome = classifyAiAssertResult(result);
-  } catch (error) {
-    visualOutcome = { status: "CANDIDATE", message: error instanceof Error ? error.message : String(error) };
-  }
+  const visualEvaluation = await evaluateVisualAssertion(() => aiBoolean({
+    prompt: assertion,
+    images: [{ name: "Checkout viewport screenshot", url: modelInputScreenshotPath }],
+  }, { domIncluded: false, screenshotIncluded: false }));
 
   const postOracleResponse = await request.get(`${baseURL}/__test/oracle/checkout`, {
     params: { run_id: runId, seed_id: seedId, user_id: "user_e1" },
@@ -93,14 +93,29 @@ test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ pag
     viewport: { width: 390, height: 844 },
     model: process.env.MIDSCENE_MODEL_NAME ?? "unknown",
     midscene_web: "1.18.3",
-    screenshot: { path: screenshotPath, sha256: screenshotHash },
+    model_input_screenshot: {
+      path: modelInputScreenshotPath,
+      sha256: modelInputScreenshotHash,
+      pixel_width: viewport.width,
+      pixel_height: viewport.height,
+    },
+    full_page_context_screenshot: {
+      path: fullPageScreenshotPath,
+      sha256: fullPageScreenshotHash,
+      pixel_width: 390,
+      pixel_height: 1131,
+      sent_to_model: false,
+    },
     assertion,
     dom_included: false,
-    visual_outcome: visualOutcome,
+    visual_outcome: visualEvaluation.outcome,
+    inference_status: visualEvaluation.status,
     oracle: { quote_id: quote.quote_id, subtotal_cents: oracleQuote?.subtotal_cents, discount_cents: oracleQuote?.discount_cents, payable_cents: oracleQuote?.payable_cents },
     after_model_oracle: { coupon_status: postOracle.coupon.status, orders: postOracle.orders.length },
     blocked_external_page_requests: blockedExternalPageRequests,
     started_at: startedAt,
     ended_at: new Date().toISOString(),
   }, null, 2)}\n`);
+
+  if (visualEvaluation.status === "ERROR") throw visualEvaluation.error;
 });
