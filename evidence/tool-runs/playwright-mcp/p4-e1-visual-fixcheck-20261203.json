@@ -1,0 +1,67 @@
+{
+  "run_id": "e1-p4-5bef5e99-2c8d-49b4-88ee-aecf1a228a9a",
+  "case_id": "E1",
+  "rule_id": "E1-R01",
+  "seed_id": "e1-threshold",
+  "app_commit": "09108b63f571342ca1de57a43aa15f660b10d7dc",
+  "command": "MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-fixcheck-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1",
+  "exit_code": 1,
+  "result": "FAIL",
+  "environment": {
+    "node": "v26.13.1",
+    "midscene_web": "1.18.3",
+    "model": "gpt-6-sol",
+    "model_auth_mode": "siwc"
+  },
+  "inference": {
+    "status": "ERROR",
+    "visual_result": "NOT RUN",
+    "http_status": 400,
+    "error": "Bad Request; provider response body was generic and did not identify the rejected field.",
+    "request_attempts": 2,
+    "automatic_retries": 1,
+    "reason_for_retry": "Midscene retried the first HTTP 400 automatically.",
+    "input_mode": "The saved 390x844 screenshot was passed as a reference image while screenshotIncluded was false; the pinned adapter therefore provided no current-page frames."
+  },
+  "submitted_model_input_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-model-input-reference.png",
+    "sha256": "72ba175a16251330f190c0b53a4e4001dccb14439b4b7e2ad3ba78a53206139d",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "role": "reference_image"
+  },
+  "full_page_context_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-full-page-context.png",
+    "sha256": "b098e4a4c4de76da18d6bd205529543b18634cd2e91f775fa9e6ab5b9cb1fffa",
+    "pixel_width": 390,
+    "pixel_height": 1131,
+    "sent_to_model": false
+  },
+  "oracle_before_inference": {
+    "status": "PASS",
+    "quote_id": "f29ff741-3573-4ebe-9b5b-23078e3849bf",
+    "subtotal_cents": 9900,
+    "discount_cents": 0,
+    "payable_cents": 9900,
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "oracle_after_inference": {
+    "status": "PASS",
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "blocked_external_page_requests": [],
+  "started_at": "2026-12-03T08:00:17.064Z",
+  "ended_at": "2026-12-03T08:00:20.349Z",
+  "diagnostics": {
+    "model_report": "evidence/raw/p4-e1-visual-fixcheck-20261203/report/*.html (local ignored artifact)",
+    "playwright_trace": "test-results/p4-e1-visual/**/trace.zip (local ignored artifact)",
+    "sanitized_http_headers_and_request_ids": "omitted"
+  },
+  "limitations": [
+    "No usable visual judgment was returned.",
+    "One Playwright test run caused two HTTP request attempts because of automatic retry.",
+    "No further model calls were made after this failure."
+  ]
+}

@@ -8,11 +8,16 @@ export type VisualEvaluation =
   | { status: "CANDIDATE"; outcome: { status: "CANDIDATE"; message: string } }
   | { status: "ERROR"; outcome: { status: "ERROR"; message: string }; error: unknown };
 
+export type VisualAssertionOptions = {
+  domIncluded: false;
+  screenshotIncluded: true;
+};
+
 export async function evaluateVisualAssertion(
-  assertion: () => Promise<boolean>,
+  assertion: (options: VisualAssertionOptions) => Promise<boolean>,
 ): Promise<VisualEvaluation> {
   try {
-    const passed = await assertion();
+    const passed = await assertion({ domIncluded: false, screenshotIncluded: true });
     return passed
       ? { status: "PASS", outcome: { status: "PASS" } }
       : {

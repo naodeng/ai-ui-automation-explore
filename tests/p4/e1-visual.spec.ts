@@ -62,17 +62,14 @@ test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ pag
 
   const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth }));
   expect(viewport).toEqual({ width: 390, height: 844, scrollWidth: 390 });
-  const modelInputScreenshotPath = testInfo.outputPath("e1-99-mobile-model-input-viewport.png");
-  await page.screenshot({ path: modelInputScreenshotPath, fullPage: false, type: "png" });
-  const modelInputScreenshotHash = createHash("sha256").update(await readFile(modelInputScreenshotPath)).digest("hex");
+  const viewportScreenshotPath = testInfo.outputPath("e1-99-mobile-viewport-evidence.png");
+  await page.screenshot({ path: viewportScreenshotPath, fullPage: false, type: "png" });
+  const viewportScreenshotHash = createHash("sha256").update(await readFile(viewportScreenshotPath)).digest("hex");
   const fullPageScreenshotPath = testInfo.outputPath("e1-99-mobile-full-page-context.png");
   await page.screenshot({ path: fullPageScreenshotPath, fullPage: true, type: "png" });
   const fullPageScreenshotHash = createHash("sha256").update(await readFile(fullPageScreenshotPath)).digest("hex");
 
-  const visualEvaluation = await evaluateVisualAssertion(() => aiBoolean({
-    prompt: assertion,
-    images: [{ name: "Checkout viewport screenshot", url: modelInputScreenshotPath }],
-  }, { domIncluded: false, screenshotIncluded: false }));
+  const visualEvaluation = await evaluateVisualAssertion((options) => aiBoolean(assertion, options));
 
   const postOracleResponse = await request.get(`${baseURL}/__test/oracle/checkout`, {
     params: { run_id: runId, seed_id: seedId, user_id: "user_e1" },
@@ -93,12 +90,14 @@ test("P4-E1-V01: narrow-screen coupon and amount layout candidate", async ({ pag
     viewport: { width: 390, height: 844 },
     model: process.env.MIDSCENE_MODEL_NAME ?? "unknown",
     midscene_web: "1.18.3",
-    model_input_screenshot: {
-      path: modelInputScreenshotPath,
-      sha256: modelInputScreenshotHash,
+    viewport_screenshot_evidence: {
+      path: viewportScreenshotPath,
+      sha256: viewportScreenshotHash,
       pixel_width: viewport.width,
       pixel_height: viewport.height,
+      captured_before_inference: true,
     },
+    model_input_screenshot_source: "Midscene current viewport screenshot; exact image is embedded in the execution report.",
     full_page_context_screenshot: {
       path: fullPageScreenshotPath,
       sha256: fullPageScreenshotHash,

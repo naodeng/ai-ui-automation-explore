@@ -38,7 +38,20 @@ The dry run above remains a mock-only gate check. The live experiment used Midsc
 
 The first generated per-run summaries labelled fulfilled assertions `CANDIDATE` because the harness expected `result.pass`. In Midscene 1.18.3, `aiAssert` resolves `undefined` on a passing assertion when `keepRawResponse` is false; the raw responses above are true. The classifier was corrected in `tests/p4/visual-outcome.ts`, and its three focused unit tests passed. The three model calls were not repeated.
 
-The three Midscene HTML reports preserve the actual 390×844 viewport image used for inference. Its identical JPEG bytes were extracted from all three reports and committed with SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`. The 390×1131 PNGs are separate full-page evidence and were not the model input. The harness now captures and explicitly supplies the viewport image to `aiBoolean` with automatic screenshots and DOM disabled. A false visual judgment remains a candidate; an inference error is recorded as `ERROR`, its summary is written, and the test then fails. No additional model request was made while addressing this review.
+The three Midscene HTML reports preserve the actual 390×844 viewport image used for inference. Its identical JPEG bytes were extracted from all three reports and committed with SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`. The 390×1131 PNGs are separate full-page evidence and were not the model input. A false visual judgment remains a candidate; an inference error is recorded as `ERROR`, its summary is written, and the test then fails. The original review fix was not model-rerun until the separately approved follow-up recorded below.
+
+### Post-review verification attempt (2026-12-03)
+
+| Item | Result |
+|---|---|
+| Command | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-fixcheck-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1` |
+| Exit code | 1; one Playwright test failed before receiving a visual judgment |
+| Model request | HTTP 400 `Bad Request`; Midscene automatically retried once, so one test run caused two HTTP attempts. The response body did not identify the rejected field. No further model calls were made. |
+| Input evidence | The 390×844 viewport PNG was submitted as a reference image while `screenshotIncluded: false`; the pinned Midscene adapter therefore constructed no current-page frames. Exact input: [PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-model-input-reference.png), SHA-256 `72ba175a16251330f190c0b53a4e4001dccb14439b4b7e2ad3ba78a53206139d`. Separate [390×1131 full-page image](../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-full-page-context.png) was not sent. |
+| Independent Oracle | Before and after inference: subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, orders 0. |
+| Evidence | [Failure record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json). No real or sandbox order was created. |
+
+The generic provider error does not establish why the request was rejected. Local Midscene 1.18.3 source confirms the previous setup disabled all current-page frames and sent the viewport only as a reference image. The current harness now calls `aiBoolean` with `screenshotIncluded: true` and `domIncluded: false`, without a reference image. Typecheck and the three focused unit tests pass; a real-model verification of this corrected request remains `NOT RUN` pending separate approval. No visual result is claimed for the failed follow-up.
 
 ## Findings and limits
 
@@ -49,6 +62,6 @@ The three Midscene HTML reports preserve the actual 390×844 viewport image used
 
 ## Next gate
 
-The approved sample is complete. The full deterministic `npm test` run after the visual trial also passed: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). At the time this review was written, current-worktree CI had not run. The PR follow-up at `d9e83be` later passed both GitHub Actions `validate` and `playwright`; broader visual sampling and telemetry verification remain NOT RUN or UNVERIFIED.
+The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #3 later passed `validate` and `playwright` before merge. The separate post-review model check failed with HTTP 400 and produced no visual judgment. The corrected screenshot-capture path has only local typecheck and unit-test evidence so far; real-model verification, broader visual sampling, and telemetry verification remain NOT RUN or UNVERIFIED.
 
 Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [data privacy and transmission](https://www.midscenejs.com/data-privacy), [screenshot and DOM data](https://www.midscenejs.com/faq).
