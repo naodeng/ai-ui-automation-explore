@@ -1,0 +1,91 @@
+{
+  "run_id": "e1-p4-0b092c87-8308-4e0f-87bf-e442b30ec789",
+  "case_id": "E1",
+  "rule_id": "E1-R01",
+  "seed_id": "e1-threshold",
+  "app_commit": "775c243538010c359234edf77e708f48fb25f248",
+  "command": "MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-corrected-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1",
+  "exit_code": 1,
+  "playwright_runs": 1,
+  "environment": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "playwright_test": "1.65.1",
+    "midscene_web": "1.18.3",
+    "model": "gpt-6-sol",
+    "model_auth_mode": "siwc"
+  },
+  "execution": {
+    "sandbox_preflight": {
+      "exit_code": 1,
+      "failure": "listen EPERM 127.0.0.1:4179",
+      "model_requests": 0
+    },
+    "approved_escalated_run": {
+      "exit_code": 1,
+      "test_failures": 1
+    }
+  },
+  "inference": {
+    "status": "ERROR",
+    "visual_result": "NOT RUN",
+    "http_status": 400,
+    "response": "Generic Bad Request; error fields type, code, and param were null. The response included an x-openai-authorization-error: 400 header but did not identify the cause.",
+    "request_attempts": 2,
+    "automatic_retries": 1,
+    "input_mode": "Current viewport screenshot enabled; DOM disabled. The exact 390x844 JPEG below was extracted from this run’s Midscene execution report.",
+    "report": "evidence/raw/p4-e1-visual-corrected-20261203/report/playwright-P4-E1-V01--narrow-screen-coupon-and-amount-layout-candidate-2b178c7b86-2026-12-03_16-37-44-ed5f8e80.html"
+  },
+  "provider_triage": {
+    "assessment": "Likely stale or expired SIWC authorization. The exact cause is unconfirmed because the provider returned a generic HTTP 400.",
+    "basis": "A secret-safe local metadata check found the saved access credential was expired at run time. In pinned Midscene 1.18.3, automatic SIWC refresh is entered only for HTTP 401 with code token_expired; this response was HTTP 400, so that refresh path did not run.",
+    "credential_values_recorded": false,
+    "follow_up": "Reauthorize SIWC before any further model request; a new visual run requires separate approval."
+  },
+  "submitted_model_input_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg",
+    "sha256": "d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "role": "current_viewport_frame"
+  },
+  "viewport_screenshot_evidence": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-viewport-20261203.png",
+    "sha256": "72ba175a16251330f190c0b53a4e4001dccb14439b4b7e2ad3ba78a53206139d",
+    "pixel_width": 390,
+    "pixel_height": 844,
+    "captured_before_inference": true
+  },
+  "full_page_context_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-full-page-20261203.png",
+    "sha256": "8d202506106f5b14b41db2d978706006dc002634d0b71e6ae52d0fd606ba4e62",
+    "pixel_width": 390,
+    "pixel_height": 1131,
+    "sent_to_model": false
+  },
+  "dom_included": false,
+  "oracle_before_inference": {
+    "status": "PASS",
+    "quote_id": "b019cf7e-4d9c-46e1-bb8f-b85a3574469b",
+    "subtotal_cents": 9900,
+    "discount_cents": 0,
+    "payable_cents": 9900,
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "oracle_after_inference": {
+    "status": "PASS",
+    "coupon_status": "available",
+    "orders": 0
+  },
+  "blocked_external_page_requests": [],
+  "started_at": "2026-12-03T08:37:41.303Z",
+  "ended_at": "2026-12-03T08:37:44.551Z",
+  "diagnostics": "Raw Midscene report and Playwright trace remain in ignored local artifact directories; request IDs, cookies, and raw headers are omitted from tracked evidence.",
+  "limitations": [
+    "No usable visual judgment was returned.",
+    "One approved Playwright run made two provider HTTP attempts because Midscene retried once.",
+    "The provider response does not establish whether the failure is caused by authorization, model access, or request compatibility.",
+    "No real or sandbox order was created."
+  ]
+}

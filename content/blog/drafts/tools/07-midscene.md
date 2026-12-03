@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Midscene.js 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 已补入一次本地 P4 视觉试验记录；它只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft / unverified`。** 已补入本地 P4 视觉试验及重新授权后的复测记录；它们只覆盖 E1 的一个窄屏场景，不能代替完整 Quick Start、M1 主案例实测或技术/QA/编辑复核。适合读者、预计篇幅由「完整篇」控制。
 
 ## 0. 本篇读完能做什么
 - 认识 `Midscene.js` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -32,20 +32,21 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **能力边界：** 视觉模型可能误判，不能独立证明服务端鉴权状态。
 - 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
 
-## 3. 下载安装与环境准备（待版本核验）
-- [ ] 从官方链接核查当期稳定版本、许可、系统与 Node/Python/JDK 要求。
-- [ ] macOS + Codex Desktop/CLI 的实际安装路径；必要时补 Linux/Windows 差异。
-- [ ] 使用测试浏览器 Profile、独立 Session 和本地可重置 Demo；确认最小权限。
-- [ ] 安装、卸载、升级和故障排查命令必须**运行验证后**再插入正文。
-- [ ] 记录执行日期、工具版本、完整命令、退出码、截图及无敏感信息的配置。
+## 3. 版本、许可与运行环境（部分核验，2026-12-03）
+- 官方 Releases 页面当前标为最新的是 `v1.19.0`；本文这轮实际运行固定在 `@midscene/web@1.18.3` 与 `@midscene/cli@1.18.3`，不能把较新的 Release 写成已实测版本。
+- 官方仓库 LICENSE 与已安装包元数据均声明 MIT。
+- 官方 Playwright + ChatGPT 订阅入门页列出的 Node.js 范围是 `^20.19.0 || ^22.12.0 || >=24.0.0`。本机复现使用 Node.js `26.13.1`、npm `11.20.0`、Playwright Test `1.65.1`，满足此版本要求。
+- 本地 SIWC 登录使用官方 CLI 路径：`pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open`；需人工完成网页登录。命令输出中的访问凭证已过滤丢弃，没有写入仓库。
+- **NOT RUN：** 干净环境安装、卸载、升级、Codex Desktop 集成、独立 Profile/Session 检查、Linux/Windows 差异及完整故障排查流程。Node 兼容声明不等于这些平台的实测结果。
 
-> 原始依据：[Midscene.js 官方项目或文档](https://github.com/web-infra-dev/midscene)。不得把其他工具的命令直接移植过来。
+> 版本依据：[官方 Releases](https://github.com/web-infra-dev/midscene/releases)、[官方 LICENSE](https://github.com/web-infra-dev/midscene/blob/main/LICENSE)、[Playwright Test 入门文档](https://www.midscenejs.com/get-started/web-sdk-chatgpt)。
 
 ## 4. 第一个可复现的 Quick Start
 - **Given**：本地 Demo 已初始化、测试账号/数据已重置。
 - **When**：使用 `Midscene.js` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
 - **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
-- 待补：逐条安装命令、操作步骤、关键配置、预期输出、失败排查图。
+- 下方 P4 是已复现的窄屏截图断言切片，不等于干净环境安装或通用 Quick Start。
+- 待补：干净环境安装步骤、M1 主案例操作流程、完整预期输出和失败排查图。
 
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 
@@ -55,6 +56,8 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1
 ```
 
+模型断言只判断 390×844 视口中的 C20 券卡片和结算金额摘要是否清晰可读、有没有被裁切或遮挡；它不判断优惠券是否有效，也不判断金额是否正确。Playwright 与同一 Run 的独立 Oracle 分别校验页面金额和业务状态。
+
 三个独立 Run 各向模型发送一张本地 E1 页面视口截图，不发送 DOM。测试视口及实际模型输入均为 390×844；[恢复出的模型输入图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg) SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`，三份 Midscene 报告中的图像字节一致。390×1131 全页 PNG 是单独的上下文证据，不是模型输入。三次模型结果均为真。每次独立 Oracle 都核对 subtotal 9,900¢、discount 0¢、payable 9,900¢、优惠券 `available`、订单 0。运行未下单或模拟支付；页面请求拦截没有观察到跨源页面请求，但截图已离开本机供模型推理，因此运行不属 air-gapped。三次共 3,951 tokens，货币费用未核实。
 
 第一版运行摘要误将 Midscene 成功返回的 `undefined` 判成候选，原因是 `aiAssert` 设置 `keepRawResponse: false` 后成功时不会返回 `pass` 对象。原始模型日志保留三次真值；修正分类器的三个单元测试通过。可复核的[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)和[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。P4 后完整 `npm test` 通过 29 项 unit 与 36 项 Playwright；[基线](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
@@ -63,7 +66,15 @@ env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_F
 
 2026-12-03 在本地 E1 合成结算页面执行一次 P4 测试。运行将 390×844 截图作为参考图传入，同时关闭了当前页面截图；Midscene 1.18.3 因而没有生成当前页帧。Provider 返回 HTTP 400，Midscene 自动重试一次，最终测试退出码 1，没有可用视觉结论。[失败运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)记录了实际参考图、全页上下文图和 Oracle 状态。推理前后 Oracle 都确认小计 9,900 分、优惠 0 分、优惠券可用、订单 0。
 
-当前代码已改成让 Midscene 直接捕获当前页面视口（`screenshotIncluded: true`），并继续排除 DOM；TypeScript 检查与三个定向单测通过。通用 HTTP 400 响应没有说明具体拒绝字段，因此修正后的真实模型调用仍为 **NOT RUN**；不会把失败运行算成视觉结果。此次请求发生了两次 HTTP 尝试，之后没有追加模型调用。文章仍为 `draft / unverified`。
+当前代码让 Midscene 直接捕获当前页面视口（`screenshotIncluded: true`），并排除 DOM；TypeScript 检查与三个定向单测通过。重新授权前的一次修正路径 Run 中，Midscene 报告包含当前 390×844 视口 JPEG，SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`；全页图未发送。Provider 返回 HTTP 400，自动重试一次后仍无视觉判断。脱敏离线核对显示本机 SIWC 访问凭证当时已过期；锁定版 Midscene 1.18.3 仅对 HTTP 401 `token_expired` 自动刷新，本次 400 未触发该路径。凭证值未记录。推理前 Oracle 为小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券可用、零订单；推理后状态不变。[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)及[图片证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)可复核。
+
+随后通过官方 Midscene CLI 重新授权，并获批再执行一次相同修正路径：`pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open` 登录成功；CLI 的访问令牌输出被过滤丢弃。实际测试命令如下，退出码为 0，Playwright 单测 1 项通过：
+
+```sh
+MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-reauthorized-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1
+```
+
+新 Run ID 为 `e1-p4-742e6ef1-816a-4f4f-ab87-fa753c598c6d`，Midscene 截图断言返回 `PASS`。推理前独立 Oracle 核对小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0；推理后仍为优惠券可用、订单 0。模型输入仍为 390×844 当前视口 JPEG，哈希与之前完全相同；DOM 未发送，全页图仅为未发送的上下文证据。相同路径在重新授权后通过，支持凭证过期是此前 HTTP 400 的原因，但 Provider 没有直接确认。见[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json)、[实际输入 JPEG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-model-input-20261203.jpg)、[推理前视口 PNG](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-viewport-20261203.png)及[未发送的全页图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-full-page-20261203.png)。这是一个单案例、单视口候选判断，不是准确率结论；完整安装 Quick Start 与 M1 主案例仍 `NOT RUN`，文章仍为 `draft / unverified`。
 
 试验后 npm 审计记录了 16 项 HIGH、0 项 CRITICAL；Midscene 为实验开发依赖，未运行自动修复。单案例三次通过不是准确率结论，视觉输出仍只能作为候选，需业务 Oracle 独立确认。
 
@@ -95,16 +106,16 @@ aiAct/aiQuery/aiAssert 的适用边界；结合 Playwright；截图与模型成�
 
 ## 9. FAQ（逐题写出可验证答案）
 ### Q1. 没有 DOM 能测吗？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+本地已授权的 E1 视觉切片将 390×844 当前视口截图作为输入、排除 DOM；模型只判断券卡片和金额摘要是否清晰可读、有没有被裁切或遮挡，并返回 `PASS`。它没有判断优惠券业务状态或金额正确性，也不能验证隐藏状态、可访问性或服务端行为；这些结论仍须由确定性断言和独立业务 Oracle 支持。见本篇 P4 单次复核记录及其模型输入图。
 
 ### Q2. aiAssert 能代替数据库吗？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+不能。本次修正路径用 Midscene `aiBoolean` 判断截图布局，没有读取业务账本；Playwright 与独立 E1 Oracle 核对结算金额、优惠券状态和订单数。即使改用 `aiAssert`，视觉输出也不能代替服务端业务 Oracle。
 
 ### Q3. 模型费用？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+此前的本地 P4 三次重复运行合计记录了 3,951 tokens，但货币费用未核实；它只对应一个案例、一个视口，不能据此推算一般成本。复测成本应同时记录模型、输入图像、token 与实际账单。
 
 ### Q4. 视觉波动如何处理？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+此前三个重复 Run 对同一视口均为真，重新授权后的单次复核也通过；这不足以形成准确率或稳定性结论。保留固定视口与输入图、逐次 Run 记录，并让确定性回归和业务 Oracle 独立判定；HTTP 400 等调用失败要作为失败证据保留，不能归类为视觉判断。
 
 ## 10. 常见失败与排查
 - 安装/版本不一致、浏览器启动失败、会话丢失、测试数据污染、元素变化/模型误判。
@@ -126,5 +137,7 @@ aiAct/aiQuery/aiAssert 的适用边界；结合 Playwright；截图与模型成�
 - [ ] `status` 从 `outline` 改 `draft`，复核与实测后才改 `published`。
 
 ## 参考
-- https://github.com/web-infra-dev/midscene
+- https://github.com/web-infra-dev/midscene/releases
+- https://github.com/web-infra-dev/midscene/blob/main/LICENSE
+- https://www.midscenejs.com/get-started/web-sdk-chatgpt
 - 业务契约：`content/blog/cases/M1-会员等级升级与降级.md`（以本仓库 `contracts/cases/M1.yaml` 中待审批的模拟业务规则为准）。
