@@ -51,7 +51,21 @@
 | 独立 Oracle | 推理前后均为小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0。 |
 | 证据 | [失败运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)；未创建真实订单或沙盒订单。 |
 
-Provider 返回的错误信息很笼统，无法证明具体拒绝原因。本机 Midscene 1.18.3 源码确认，原设置关闭了全部当前页面帧，只把视口图作为参考图发送。当前测试改为 `screenshotIncluded: true`、`domIncluded: false`，不再传参考图。TypeScript 检查和三个定向单测通过；修正后真实模型验证仍是 `NOT RUN`，需另行授权。本次失败没有视觉结论。
+Provider 返回的错误信息很笼统，无法证明这次请求的具体拒绝原因。本机 Midscene 1.18.3 源码确认，原设置关闭了全部当前页面帧，只把视口图作为参考图发送。测试随后改为 `screenshotIncluded: true`、`domIncluded: false`，不再传参考图。当时修正后的请求尚未执行；后来获批的单次复核见下文。
+
+### 修正截图路径后的复核（2026-12-03）
+
+| 项目 | 结果 |
+|---|---|
+| Run ID / commit | `e1-p4-0b092c87-8308-4e0f-87bf-e442b30ec789` / `775c243538010c359234edf77e708f48fb25f248` |
+| 命令 | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-corrected-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1` |
+| 退出码 | 1；一个 Playwright 测试记录推理错误后失败 |
+| 模型请求 | HTTP 400 `Bad Request`；Midscene 自动重试一次，本测试共两次 HTTP 请求。响应含 `x-openai-authorization-error: 400`，但通用错误正文没有说明原因。 |
+| 截图路径 | `screenshotIncluded: true`、`domIncluded: false`。本次 Midscene 报告包含 390×844 当前视口 JPEG，SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`；图像字节与此前确定性视口输入一致。另存的[视口 PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-viewport-20261203.png)和[390×1131 全页 PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-full-page-20261203.png)用于留证；全页图未发送。 |
+| 独立 Oracle | 推理前：小计 9,900 分、优惠 0 分、应付 9,900 分、优惠券 `available`、订单 0。推理失败后：优惠券 `available`、订单 0。 |
+| 证据 | [脱敏运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)和[当前视口 JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)。原始报告和 Trace 留在 Git 忽略目录；未记录请求 ID 和 Cookie。 |
+
+本次运行确认 Midscene 捕获并提供了当前视口，且排除了 DOM；但仍未得到视觉判断。错误信息没有说明具体原因，Provider/认证或请求兼容性问题尚未查明，之后没有再次请求模型。`visual_result` 仍为 `NOT RUN`，没有创建真实订单或沙盒订单。
 
 ## 发现与限制
 
@@ -62,6 +76,6 @@ Provider 返回的错误信息很笼统，无法证明具体拒绝原因。本�
 
 ## 下一道门禁
 
-原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #3 合并前的 `validate` 和 `playwright` 均通过。之后单独执行的模型复核返回 HTTP 400，没有产生视觉判断；修正后的截图采集路径目前只有本地 typecheck 和单测证据。真实模型复核、更广泛视觉采样和遥测核验仍为 NOT RUN 或 UNVERIFIED。
+原批准样本及其后完整确定性 `npm test` 已完成：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright 均通过；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #4 已合并，PR 和合并后 `project-quality-gates` 均通过。修正后的截图路径已实际执行一次，报告确认捕获 390×844 当前视口且未发送 DOM；Provider 返回 HTTP 400 并自动重试一次，仍未产生视觉判断。根因待查；跨案例视觉采样、遥测核验和成功的模型判断仍为 NOT RUN 或 UNVERIFIED。
 
 官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。

@@ -51,7 +51,21 @@ The three Midscene HTML reports preserve the actual 390×844 viewport image used
 | Independent Oracle | Before and after inference: subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, orders 0. |
 | Evidence | [Failure record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json). No real or sandbox order was created. |
 
-The generic provider error does not establish why the request was rejected. Local Midscene 1.18.3 source confirms the previous setup disabled all current-page frames and sent the viewport only as a reference image. The current harness now calls `aiBoolean` with `screenshotIncluded: true` and `domIncluded: false`, without a reference image. Typecheck and the three focused unit tests pass; a real-model verification of this corrected request remains `NOT RUN` pending separate approval. No visual result is claimed for the failed follow-up.
+The generic provider error does not establish why that request was rejected. Local Midscene 1.18.3 source confirms the previous setup disabled all current-page frames and sent the viewport only as a reference image. The harness was changed to call `aiBoolean` with `screenshotIncluded: true` and `domIncluded: false`, without a reference image. At that point the corrected request had not yet been attempted; the separately approved attempt is recorded below.
+
+### Corrected capture-path attempt (2026-12-03)
+
+| Item | Result |
+|---|---|
+| Run ID / commit | `e1-p4-0b092c87-8308-4e0f-87bf-e442b30ec789` / `775c243538010c359234edf77e708f48fb25f248` |
+| Command | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-corrected-20261203 npm run test:p4:e1-visual -- --grep P4-E1-V01 --max-failures=1` |
+| Exit code | 1; one Playwright test failed after its inference error was recorded |
+| Model request | HTTP 400 `Bad Request`; Midscene retried once (2 HTTP attempts for this one test). The response included `x-openai-authorization-error: 400`, but the generic body did not identify the cause. |
+| Screenshot path | `screenshotIncluded: true`, `domIncluded: false`. The run-specific Midscene report contains a 390×844 current-viewport JPEG with SHA-256 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`; it is byte-identical to the prior deterministic viewport input. The separately captured [viewport PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-viewport-20261203.png) and [390×1131 full-page PNG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-full-page-20261203.png) are evidence; the full-page image was not sent. |
+| Independent Oracle | Before inference: subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, orders 0. After the failed inference: coupon `available`, orders 0. |
+| Evidence | [Sanitized run record](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json) and [exact current-viewport JPEG](../evidence/tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg). Raw report and trace stay in ignored local directories; request IDs and cookies are omitted. |
+
+This run confirms Midscene captured and included the current viewport with DOM disabled, but it still produced no visual judgment. Because the error remained generic, the underlying provider/authentication or request-compatibility cause is unresolved; no further model request was made. `visual_result` remains `NOT RUN`, and no real or sandbox order was created.
 
 ## Findings and limits
 
@@ -62,6 +76,6 @@ The generic provider error does not establish why the request was rejected. Loca
 
 ## Next gate
 
-The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #3 later passed `validate` and `playwright` before merge. The separate post-review model check failed with HTTP 400 and produced no visual judgment. The corrected screenshot-capture path has only local typecheck and unit-test evidence so far; real-model verification, broader visual sampling, and telemetry verification remain NOT RUN or UNVERIFIED.
+The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #4 was merged; its PR and post-merge `project-quality-gates` runs passed. The corrected capture path has now been exercised once, and its report confirms a current 390×844 viewport frame with DOM excluded, but the provider returned HTTP 400 after one automatic retry and yielded no visual judgment. The cause is unresolved; cross-case visual sampling, telemetry, and a usable corrected-path model result remain NOT RUN or UNVERIFIED.
 
 Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [data privacy and transmission](https://www.midscenejs.com/data-privacy), [screenshot and DOM data](https://www.midscenejs.com/faq).
