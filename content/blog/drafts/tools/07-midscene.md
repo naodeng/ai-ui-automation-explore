@@ -56,6 +56,8 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1
 ```
 
+模型断言只判断 390×844 视口中的 C20 券卡片和结算金额摘要是否清晰可读、有没有被裁切或遮挡；它不判断优惠券是否有效，也不判断金额是否正确。Playwright 与同一 Run 的独立 Oracle 分别校验页面金额和业务状态。
+
 三个独立 Run 各向模型发送一张本地 E1 页面视口截图，不发送 DOM。测试视口及实际模型输入均为 390×844；[恢复出的模型输入图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg) SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`，三份 Midscene 报告中的图像字节一致。390×1131 全页 PNG 是单独的上下文证据，不是模型输入。三次模型结果均为真。每次独立 Oracle 都核对 subtotal 9,900¢、discount 0¢、payable 9,900¢、优惠券 `available`、订单 0。运行未下单或模拟支付；页面请求拦截没有观察到跨源页面请求，但截图已离开本机供模型推理，因此运行不属 air-gapped。三次共 3,951 tokens，货币费用未核实。
 
 第一版运行摘要误将 Midscene 成功返回的 `undefined` 判成候选，原因是 `aiAssert` 设置 `keepRawResponse: false` 后成功时不会返回 `pass` 对象。原始模型日志保留三次真值；修正分类器的三个单元测试通过。可复核的[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)和[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。P4 后完整 `npm test` 通过 29 项 unit 与 36 项 Playwright；[基线](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
@@ -104,10 +106,10 @@ aiAct/aiQuery/aiAssert 的适用边界；结合 Playwright；截图与模型成�
 
 ## 9. FAQ（逐题写出可验证答案）
 ### Q1. 没有 DOM 能测吗？
-本地已授权的 E1 视觉切片将 390×844 当前视口截图作为输入、排除 DOM，并成功得到一条可见文案断言 `PASS`。这只证明本例的截图断言路径可运行，不代表可以验证隐藏状态、可访问性或服务端行为；仍须配合独立业务 Oracle。见本篇 P4 单次复核记录及其模型输入图。
+本地已授权的 E1 视觉切片将 390×844 当前视口截图作为输入、排除 DOM；模型只判断券卡片和金额摘要是否清晰可读、有没有被裁切或遮挡，并返回 `PASS`。它没有判断优惠券业务状态或金额正确性，也不能验证隐藏状态、可访问性或服务端行为；这些结论仍须由确定性断言和独立业务 Oracle 支持。见本篇 P4 单次复核记录及其模型输入图。
 
 ### Q2. aiAssert 能代替数据库吗？
-不能。`aiAssert` 的视觉输出只回答当前画面是否符合自然语言条件；本例的结算金额、优惠券状态和订单数由独立 E1 Oracle 核对，不能由截图或模型输出替代。
+不能。本次修正路径用 Midscene `aiBoolean` 判断截图布局，没有读取业务账本；Playwright 与独立 E1 Oracle 核对结算金额、优惠券状态和订单数。即使改用 `aiAssert`，视觉输出也不能代替服务端业务 Oracle。
 
 ### Q3. 模型费用？
 此前的本地 P4 三次重复运行合计记录了 3,951 tokens，但货币费用未核实；它只对应一个案例、一个视口，不能据此推算一般成本。复测成本应同时记录模型、输入图像、token 与实际账单。
