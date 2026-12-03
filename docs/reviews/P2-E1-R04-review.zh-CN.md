@@ -1,8 +1,8 @@
 # P2 E1-R04 生命周期实现评审
 
-**更新日期：** 2026-11-26
+**更新日期：** 2026-12-03
 
-**状态：** 已在 `develop` 实现并推送；本地全量回归与对应 GitHub Actions 均通过。
+**状态：** 已在 `develop` 实现并推送；此前的本地全量回归及对应 GitHub Actions 均通过。2026-12-03 本机跨案例回归也通过；当前工作树 CI 未重跑。
 
 ## 已批准范围
 
@@ -34,9 +34,9 @@
 | `npx playwright test --project=ui tests/e1/checkout.ui.spec.ts` | PASS，4 项，退出码 0 |
 | `.venv/bin/python scripts/validate_project.py` | PASS，退出码 0，包含 YAML 与 JSON Schema 示例 |
 | `node --check demos/ecommerce-checkout/public/app.js && git diff --check` | PASS，退出码 0 |
-| `npm test`（最新跨案例回归） | PASS，退出码 0；24 项 Node 单元测试及 E1/M1/S1 共 34 项 Playwright API/UI 测试 |
+| `npm test`（P4 Mock 后本机跨案例回归，2026-12-03） | PASS，退出码 0；TypeScript、26 项 Node 单元测试及 E1/M1/S1 共 36 项 Playwright API/UI 测试 |
 
-最新 `npm test` 中 E1 的 9 项 API、4 项 UI 测试通过；M1 为 7 项 API、4 项 UI，S1 为 5 项 API、5 项 UI，TypeScript 检查也通过。下列 E1 聚焦测试 Run ID 仍作为独立生命周期证据保留；当前完整回归结果位于 `test-results/p3-evidence/`。
+2026-12-03 本机 P4 Mock 后的 `npm test` 中 E1 的 9 项 API、5 项 UI 测试通过；M1 为 7 项 API、5 项 UI，S1 为 5 项 API、5 项 UI，TypeScript 和 26 项单元测试也通过。当前工作树 CI 未重跑。下列 E1 聚焦测试 Run ID 仍作为独立生命周期证据保留；当前完整回归结果位于 `test-results/p3-evidence/`，汇总见[基线证据 JSON](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-mock-20261203.json)。若后续实际视觉实验获批并运行，需在实验后再次重跑基线。
 
 测试使用 Seed `e1-threshold`、Fake Clock `2026-11-23T10:00:00Z`、Node `26.13.1`、Playwright Test `1.65.1`；UI 使用随附 Chromium `159.0.8154.6`。首次使用系统 Python 时，因缺少 `jsonschema`，Schema 单测未能加载；项目虚拟环境测试通过，且启动指南已改为指定 `.venv/bin/python`。对应的通过状态 Manifest、测试结果、Oracle 响应和 SHA-256 Evidence Index 位于 `test-results/p3-evidence/E1/`：
 

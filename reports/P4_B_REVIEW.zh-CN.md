@@ -1,6 +1,6 @@
 # P4-B｜视觉实验评审
 
-**状态：仅完成干跑；视觉评估 NOT RUN。** 本报告记录本地 Mock 的候选到 Oracle 复核门禁；未调用视觉模型或 Computer Use 工具。
+**状态：已完成获批的三轮截图视觉试验。** 三次模型断言均返回真，独立 E1 Oracle 也确认报价与零订单。本结果只作为单个案例和视口的候选证据，不是视觉准确率评估。
 
 ## 范围与证据
 
@@ -14,20 +14,39 @@
 
 | 项目 | 结果 |
 |---|---|
-| 命令 | `npm run --silent p4:dry-run > evidence/p4/e1-99-mock-dry-run.json` |
-| 退出码 | 0（修正输出重定向后） |
-| 运行环境 | Node.js 26.13.1；npm 11.20.0 |
+| 命令 | `npm run p4:dry-run` |
+| 退出码 | 0 |
+| 运行环境 | Node.js 26.13.1；npm 11.20.0；分支 `develop`；基线提交 `e7b131e5ae606ce29c34b066c1b1f812a75a9111` |
 | 模型 / 浏览器 / 外部请求 | NOT RUN / NOT RUN / 无 |
 | 模型成本 | 0；未调用 Provider |
-| 输出 | [干跑结果 JSON](../evidence/p4/e1-99-mock-dry-run.json) |
+| 输出 | [干跑结果](../evidence/p4/e1-99-mock-dry-run.json)；[运行记录及输入哈希](../evidence/tool-runs/playwright-mcp/p4-visual-dry-run-20261203.json) |
+
+## 实际视觉试验（2026-12-03）
+
+上面的干跑仍只是 Mock 门禁检查。实际试验通过 Midscene + Playwright Test 访问本机合成 E1 Demo。三个独立 Run 各做一次截图断言，视口为 390×844；保存的全页 PNG 尺寸为 390×1131。
+
+| 项目 | 结果 |
+|---|---|
+| 命令 | `env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-e1-visual-20261203 npm run test:p4:e1-visual -- --repeat-each=3 --max-failures=1` |
+| 退出码 | 0；Playwright 三次重复均通过 |
+| 运行环境 | Node.js `v26.13.1`；npm `11.20.0`；Playwright Test `1.65.1`；`@midscene/web@1.18.3`；模型 `gpt-6-sol` |
+| 发送数据 | 每个 Run 发送一张合成页面截图；`domIncluded: false`；截图已发送到配置的 ChatGPT 服务 |
+| 模型输出 | 三次均返回 `StatementIsTruthy: true`；总计 3,951 tokens；货币费用 NOT MEASURED |
+| Oracle | 每个 Run：小计 9,900 分、优惠 0 分、应付 9,900 分；模型调用前后优惠券均为 `available`，订单均为 0 |
+| 页面请求 | 未观察到跨源页面请求；模型 Provider 请求属于外部流量。遥测和其他进程的网络流量仍 UNVERIFIED |
+| 证据 | [运行记录](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)；[Run 1 截图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)；[Run 3 截图](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png) |
+
+最初生成的逐 Run 摘要因检测 `result.pass`，把正常完成的断言记成了 `CANDIDATE`。Midscene 1.18.3 在 `keepRawResponse: false` 时，断言为真会正常返回 `undefined`；原始三条响应均为真。现已在 `tests/p4/visual-outcome.ts` 修正分类器，三个定向单测通过；没有重复调用模型。
 
 ## 发现与限制
 
 - 新视觉发现：无。与 P3 的重叠率：NOT MEASURED；唯一输入复用已有 P3 合成故障证据，不构成视觉工具输出样本。
-- 误报率、重复运行成功率、延迟和实际工具费用：NOT MEASURED。
-- 当前工作区未安装 Midscene。尚未核对版本/API 或安装依赖，因为模型 Provider 和截图数据流还未获批准。
-- 没有上传页面或截图；本次干跑没有创建新的 E1 业务 Run。P5 和 Agent 执行继续延后，直到 MVP v0.1–v0.3 全部功能与验收完成。
+- 本次单个合成布局的三次模型输出均为真。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 Oracle。
+- 添加 Midscene 后，`npm audit --json` 报告 16 项 HIGH、0 项 CRITICAL。`npm audit fix --dry-run --json` 没有给出兼容的原位修复，建议将 Midscene 降至 1.12.5。未运行 audit fix 或添加 overrides；这个实验开发依赖仍有未解决风险。
+- 截图离开本机供模型推理，因此本试验不是 air-gapped。P5/Agent 执行不属于本次范围。
 
 ## 下一道门禁
 
-开始真实 P4 视觉试验前，需要批准具体工具/Provider，以及是否允许向该 Provider 发送本地合成 E1 截图（99 元边界的桌面和窄屏两张）。随后核对 Provider 当前官方 API 和数据处理方式、锁定工具版本，并以同一场景重复运行三次及用 P3 Oracle 复核。不得把本次干跑描述成视觉验证或完整 P4 评估。
+本次批准的样本已完成。视觉试验后完整确定性 `npm test` 也通过：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。当前工作树 CI、更广泛视觉采样和遥测核验仍为 NOT RUN 或 UNVERIFIED。
+
+官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。

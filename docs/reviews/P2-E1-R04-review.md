@@ -1,8 +1,8 @@
 # P2 E1-R04 Lifecycle Implementation Review
 
-**Updated:** 2026-11-26
+**Updated:** 2026-12-03
 
-**Status:** Implemented and pushed on `develop`; the full local regression and corresponding GitHub Actions run passed.
+**Status:** Implemented and pushed on `develop`; the prior full local regression and its GitHub Actions run passed. The 2026-12-03 local cross-case regression also passed; CI was not rerun for the current worktree.
 
 ## Approved scope
 
@@ -34,9 +34,9 @@ These are synthetic in-memory states. No real payment, refund, fulfillment, coup
 | `npx playwright test --project=ui tests/e1/checkout.ui.spec.ts` | PASS, 4 tests, exit 0 |
 | `.venv/bin/python scripts/validate_project.py` | PASS, exit 0, including YAML and JSON Schema examples |
 | `node --check demos/ecommerce-checkout/public/app.js && git diff --check` | PASS, exit 0 |
-| `npm test` (latest cross-case regression) | PASS, exit 0; 24 Node unit tests and 34 E1/M1/S1 Playwright API/UI tests |
+| `npm test` (local cross-case regression after P4 mock, 2026-12-03) | PASS, exit 0; TypeScript, 26 Node unit tests and 36 E1/M1/S1 Playwright API/UI tests |
 
-The latest `npm test` run passed 9 E1 API and 4 E1 UI tests, 7 M1 API and 4 M1 UI tests, and 5 S1 API and 5 S1 UI tests. The full run also passed TypeScript. The E1-focused runs and IDs below remain available as separately reproducible lifecycle evidence; the current complete test results are under `test-results/p3-evidence/`.
+The 2026-12-03 local `npm test` run after the P4 mock passed 9 E1 API and 5 E1 UI tests, 7 M1 API and 5 M1 UI tests, and 5 S1 API and 5 S1 UI tests. The full run also passed TypeScript and 26 unit tests. CI was not rerun for the current worktree. The E1-focused runs and IDs below remain available as separately reproducible lifecycle evidence; the current complete test results are under `test-results/p3-evidence/`, with a checked-in summary at [`p3-baseline-after-mock-20261203.json`](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-mock-20261203.json). A further baseline rerun is required only after the pending real visual experiment is executed.
 
 The tests used Seed `e1-threshold`, Fake Clock `2026-11-23T10:00:00Z`, Node `26.13.1`, Playwright Test `1.65.1`, and bundled Chromium `159.0.8154.6` for UI runs. Running the system Python initially failed because it did not have the required `jsonschema` dependency; the project virtual environment passed, and the startup guide now specifies `.venv/bin/python`. Relevant passing manifests, test results, Oracle responses, and SHA-256 Evidence Index files are under `test-results/p3-evidence/E1/`:
 

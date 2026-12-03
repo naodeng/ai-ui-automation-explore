@@ -2,11 +2,19 @@
 
 **状态：PARTIAL。** E1/M1/S1 确定性回归、E1 本地 Seeded Fault 灵敏度/独立复现，以及 P3 实现提交 `b09453e` 的远端 GitHub Actions 验证均已完成。没有运行受限 Browser Agent，也没有做盲化 Ground Truth 评估。
 
-## 当前本地基线更新（2026-11-26）
+## 当前本地基线更新（2026-12-03）
+
+在 2026-12-03 的 P4 Midscene 三轮截图评估后，当前 `develop` 工作树运行完整 `npm test`，退出码 `0`：TypeScript PASS、29 项 Node unit PASS、36 项 E1/M1/S1 Playwright API/UI PASS（E1 9 API/5 UI、M1 7/5、S1 5/5）。环境为 Node `v26.13.1`、npm `11.20.0`、Playwright Test `1.65.1`。汇总、36 个 Run ID、Seed、提交和结果清单哈希见[实际 P4 后基线证据](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)；原始清单位于本机忽略目录 `test-results/p3-evidence/`。
+
+本次已覆盖新增的 M1-R03 文案回归用例；该用例旧文案 RED、修正文案 GREEN 记录在[定向 TDD 证据](../evidence/tool-runs/playwright-mcp/m1-r03-copy-regression-20261203.json)。P4 Midscene 三个独立 Run 的截图断言均返回真；同一 Run 的 Oracle 分别确认 9,900 分应付、0 分优惠、优惠券可用且未建订单。完整范围和候选限制见[P4 视觉评审](P4_B_REVIEW.zh-CN.md)与[运行证据](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)。
+
+本次没有为当前工作树重跑 GitHub Actions。报告中已有的 GitHub Actions 记录仍对应各自历史提交，不代表本次工作树 CI 结果。M1-R03 文案修复和 +29/+30 秒边界复核另见 [Playwright MCP 研究记录](../tools/playwright-mcp/research-2026-12-01.md)。本地全量回归通过不改变本报告 `PARTIAL` 状态：受限 Browser Agent 和盲化 Ground Truth 评估仍未运行。
+
+## 前一版本地基线（2026-11-26，历史记录）
 
 本节记录 E1 Run 隔离、M1 Platinum→Gold 契约示例、M1 优惠券固定夹具到期边界及 S1 预约取消/超时生命周期补齐后的最新状态；下方原 P3 交付计数保留为历史快照。
 
-- 最新 `npm test`：PASS，退出码 0。TypeScript 检查通过；24 项 Node 单元测试通过；E1 为 9 API/4 UI、M1 为 7 API/4 UI、S1 为 5 API/5 UI，共 34 项 Playwright 测试通过。
+- 当时最新 `npm test`：PASS，退出码 0。TypeScript 检查通过；24 项 Node 单元测试通过；E1 为 9 API/4 UI、M1 为 7 API/4 UI、S1 为 5 API/5 UI，共 34 项 Playwright 测试通过。
 - `.venv/bin/python -m unittest discover -s tests -q`：17 项 PASS；`.venv/bin/python scripts/validate_project.py`、`node --check demos/flash-sale/public/app.js` 与 `git diff --check` 均 PASS。
 - M1-R03 现已覆盖固定合成优惠券的到期前和到期边界；S1-R01–R05 均在批准的本地合成范围内通过，其中 R02 有界 101 请求检查仅验证单个内存 Node 进程。
 - E1 空白页面自动生成唯一 Run ID；M1 另覆盖 YAML 中 Platinum 续期失败降为 Gold 的示例迁移，此示例不作为新增授权规则。

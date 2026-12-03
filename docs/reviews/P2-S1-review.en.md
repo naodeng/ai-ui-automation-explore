@@ -22,11 +22,12 @@
 
 ## Verification record
 
-- `npm test`: PASS, exit code 0. TypeScript and 24 Node unit tests passed; E1 passed 9 API/4 UI, M1 passed 7 API/4 UI, and S1 passed 5 API/5 UI tests, for 34 Playwright tests total.
+- Local `npm test` after the P4 mock on 2026-12-03: PASS, exit code 0. TypeScript and 26 Node unit tests passed; E1 passed 9 API/5 UI, M1 passed 7 API/5 UI, and S1 passed 5 API/5 UI tests, for 36 Playwright tests total. CI was not rerun for the current worktree.
 - S1 API coverage includes the bounded 101-request concurrency check and stock conservation after completing the 100 accepted reservations. All five S1 UI tests passed, including desktop and 390px narrow-screen cancellation/timeout flows.
 - `.venv/bin/python -m unittest discover -s tests -q`: PASS, 17 tests; `.venv/bin/python scripts/validate_project.py`: PASS.
 - `node --check demos/flash-sale/public/app.js && git diff --check`: PASS.
 - Playwright API/UI tests use the project-bundled headless Chromium. Local loopback tests required a one-time sandbox escalation after `EPERM`; they were not retried inside the sandbox.
+- Local summary and all 36 Run IDs: [P3 regression evidence](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-mock-20261203.json).
 
 ## Evidence
 

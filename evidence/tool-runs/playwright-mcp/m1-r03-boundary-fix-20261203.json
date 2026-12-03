@@ -1,0 +1,177 @@
+{
+  "run_id": "pwmcp-m1-r03-boundary-fix-20261203",
+  "observed_at_utc": "2026-12-03",
+  "environment": {
+    "branch": "develop",
+    "fixture": "m1-gold-to-silver",
+    "target": "http://127.0.0.1:4180/",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "codex_cli": "0.171.0",
+    "model": "gpt-6.1-terra",
+    "playwright_mcp": "@playwright/mcp@0.0.86",
+    "browser": "Chromium headless isolated",
+    "authorization": "local synthetic M1 Run and read-only Oracle; screenshots/snapshots processed by ChatGPT model"
+  },
+  "changes": [
+    {
+      "path": "demos/membership-lifecycle/public/index.html",
+      "change": "Replace inaccurate static coupon copy with contract-consistent synthetic expiry wording."
+    },
+    {
+      "path": "demos/membership-lifecycle/public/app.js",
+      "change": "Replace the +30-second feedback text that incorrectly said expiry was undefined."
+    }
+  ],
+  "codex_invocation": {
+    "environment": {
+      "CODEX_ROLLOUT_TRACE_ROOT": "/private/tmp/codex-pwmcp-m1-r03-fix-20261203/trace",
+      "RUST_LOG": "codex_otel.trace_safe=info"
+    },
+    "arguments": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--approve-for-me",
+      "--skip-git-repo-check",
+      "-C",
+      "/private/tmp",
+      "--model",
+      "gpt-6.1-terra",
+      "--enable",
+      "code_mode",
+      "--enable",
+      "code_mode_tool_search",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "-c",
+      "suppress_unstable_features_warning=true",
+      "-c",
+      "mcp_servers.playwright.enabled=true",
+      "-c",
+      "mcp_servers.playwright.command=\"/opt/homebrew/bin/node\"",
+      "-c",
+      "mcp_servers.playwright.args=[\"/Users/inaodeng/.npm/_npx/d6c95a2c1e52845a/node_modules/@playwright/mcp/cli.js\", \"--browser\", \"chromium\", \"--headless\", \"--isolated\"]",
+      "-c",
+      "mcp_servers.playwright.startup_timeout_sec=15",
+      "-c",
+      "mcp_servers.playwright.default_tools_approval_mode=\"prompt\"",
+      "-c",
+      "mcp_servers.playwright.enabled_tools=[\"browser_navigate\",\"browser_snapshot\",\"browser_console_messages\",\"browser_take_screenshot\"]",
+      "-c",
+      "mcp_servers.playwright.disabled_tools=[\"browser_evaluate\",\"browser_run_code_unsafe\",\"browser_file_upload\",\"browser_drop\",\"browser_network_request\",\"browser_network_requests\"]"
+    ],
+    "request": "Use exactly one Code Mode tool_search query for playwright browser_navigate browser_snapshot browser_console_messages browser_take_screenshot. If any is absent, stop. Navigate once to http://127.0.0.1:4180/?run_id=m1-03c3d53e-d9a8-4e74-b46c-7499c62f0f73 and take a snapshot. Then call browser_console_messages once at level error and report all returned errors, especially any favicon request. Take one full-page screenshot. Do not click or mutate state. Use only those four returned browser tools; do not call shell, external URLs, browser evaluation, unsafe code, upload, drop, or network-request tools.",
+    "stdout": "/private/tmp/codex-pwmcp-m1-r03-fix-20261203/codex.jsonl",
+    "stderr": "/private/tmp/codex-pwmcp-m1-r03-fix-20261203/codex.stderr.log",
+    "exit_code": 0
+  },
+  "application_run": {
+    "rule_id": "M1-R03",
+    "run_id": "m1-03c3d53e-d9a8-4e74-b46c-7499c62f0f73",
+    "seed_id": "m1-gold-to-silver",
+    "initial_fake_clock": "2026-11-23T10:00:00.000Z",
+    "at_29_seconds": {
+      "fake_clock": "2026-11-23T10:00:29.000Z",
+      "simulated_seconds_since_start": 29,
+      "state_coupon_status": "valid",
+      "oracle_coupon": {
+        "claimed": true,
+        "current_status": "valid",
+        "expiry_policy": "retain_until_expiry",
+        "exact_expiry": "2026-11-23T10:00:30.000Z"
+      }
+    },
+    "at_30_seconds": {
+      "fake_clock": "2026-11-23T10:00:30.000Z",
+      "simulated_seconds_since_start": 30,
+      "state_coupon_status": "expired",
+      "oracle_coupon": {
+        "claimed": true,
+        "current_status": "expired",
+        "expiry_policy": "retain_until_expiry",
+        "exact_expiry": "2026-11-23T10:00:30.000Z"
+      }
+    },
+    "result": "PASS: coupon is valid at +29 seconds and expires at exact +30-second boundary; UI copy is corrected."
+  },
+  "api_boundary_command": {
+    "exit_code": 0,
+    "command": "set -euo pipefail\noutput_dir=/private/tmp/m1-r03-boundary-20261203\nbase=http://127.0.0.1:4180\ncurl --noproxy '*' --fail-with-body --silent --show-error -X POST -H 'content-type: application/json' --data '{}' \"$base/api/runs\" > \"$output_dir/create.json\"\nrun_id=$(jq -er '.state.run_id' \"$output_dir/create.json\")\n[[ \"$run_id\" =~ ^m1-[a-f0-9-]{36}$ ]]\nprintf '%s\\n' \"$run_id\" > \"$output_dir/run-id.txt\"\nbody29=$(jq -nc --arg run_id \"$run_id\" '{run_id:$run_id,seconds:29}')\ncurl --noproxy '*' --fail-with-body --silent --show-error -X POST -H 'content-type: application/json' --data \"$body29\" \"$base/api/clock/advance\" > \"$output_dir/advance-29.json\"\ncurl --noproxy '*' --fail-with-body --silent --show-error \"$base/api/oracle?run_id=$run_id\" > \"$output_dir/oracle-29.json\"\njq -e '.state.fake_clock.now==\"2026-11-23T10:00:29.000Z\" and .state.historical_coupon.current_status==\"valid\"' \"$output_dir/advance-29.json\" >/dev/null\njq -e '.entitlement_ledger.historical_coupon.current_status==\"valid\" and .entitlement_ledger.historical_coupon.exact_expiry==\"2026-11-23T10:00:30.000Z\"' \"$output_dir/oracle-29.json\" >/dev/null\nbody1=$(jq -nc --arg run_id \"$run_id\" '{run_id:$run_id,seconds:1}')\ncurl --noproxy '*' --fail-with-body --silent --show-error -X POST -H 'content-type: application/json' --data \"$body1\" \"$base/api/clock/advance\" > \"$output_dir/advance-30.json\"\ncurl --noproxy '*' --fail-with-body --silent --show-error \"$base/api/oracle?run_id=$run_id\" > \"$output_dir/oracle-30.json\"\njq -e '.state.fake_clock.now==\"2026-11-23T10:00:30.000Z\" and .state.historical_coupon.current_status==\"expired\"' \"$output_dir/advance-30.json\" >/dev/null\njq -e '.entitlement_ledger.historical_coupon.current_status==\"expired\" and .entitlement_ledger.historical_coupon.exact_expiry==\"2026-11-23T10:00:30.000Z\"' \"$output_dir/oracle-30.json\" >/dev/null\nprintf 'run_id=%s\\n' \"$run_id\"\njq '{state:{fake_clock:.state.fake_clock,historical_coupon:.state.historical_coupon},oracle:{coupon:.oracle.entitlement_ledger.historical_coupon}}' \"$output_dir/advance-29.json\"\njq '{state:{fake_clock:.state.fake_clock,historical_coupon:.state.historical_coupon},oracle:{coupon:.entitlement_ledger.historical_coupon}}' \"$output_dir/oracle-29.json\"\njq '{state:{fake_clock:.state.fake_clock,historical_coupon:.state.historical_coupon},oracle:{coupon:.oracle.entitlement_ledger.historical_coupon}}' \"$output_dir/advance-30.json\"\njq '{state:{fake_clock:.state.fake_clock,historical_coupon:.state.historical_coupon},oracle:{coupon:.entitlement_ledger.historical_coupon}}' \"$output_dir/oracle-30.json\"\ncurl --noproxy '*' --fail-with-body --silent --show-error --location --output /dev/null --write-out 'favicon_status=%{http_code} effective_url=%{url_effective} content_type=%{content_type}\\n' \"$base/favicon.ico\""
+  },
+  "browser_recheck": {
+    "url": "http://127.0.0.1:4180/?run_id=m1-03c3d53e-d9a8-4e74-b46c-7499c62f0f73",
+    "snapshot": "Corrected copy visible; coupon shows expired at 2026-11-23T10:00:30.000Z.",
+    "console_messages": {
+      "level": "error",
+      "count": 0,
+      "favicon_errors": 0
+    },
+    "screenshot": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r03-boundary-fixed-20261203.png",
+      "sha256": "a4db6ee52135e4d1af2aba61dd026929f66625db0082b64b07343b993b141f1f"
+    },
+    "snapshot_artifact": {
+      "path": "evidence/tool-runs/playwright-mcp/m1-r03-boundary-fixed-snapshot-20261203.yml",
+      "sha256": "2935c840ea69a63f73271d21088f5a31cb4e6fba805df9610d3b84a0c7414cda"
+    }
+  },
+  "favicon_http_check": {
+    "command": "curl --noproxy '*' --fail-with-body --silent --show-error --location --output /dev/null --write-out 'favicon_status=%{http_code} effective_url=%{url_effective} content_type=%{content_type}\\n' http://127.0.0.1:4180/favicon.ico",
+    "exit_code": 0,
+    "status": 200,
+    "effective_url": "http://127.0.0.1:4180/favicon.svg",
+    "content_type": "image/svg+xml"
+  },
+  "commands": [
+    {
+      "command": "npm run dev:m1",
+      "sandbox_attempt_exit_code": 1,
+      "sandbox_error": "listen EPERM on 127.0.0.1:4180",
+      "external_start": "listening on 127.0.0.1:4180",
+      "stop": "SIGINT, exit 130; listener after stop=false"
+    },
+    {
+      "command": "POST /api/runs",
+      "exit_code": 0,
+      "result": "Created synthetic Run m1-03c3d53e-d9a8-4e74-b46c-7499c62f0f73."
+    },
+    {
+      "command": "POST /api/clock/advance with seconds=29; GET /api/oracle for the same run",
+      "exit_code": 0
+    },
+    {
+      "command": "POST /api/clock/advance with seconds=1; GET /api/oracle for the same run",
+      "exit_code": 0
+    },
+    {
+      "command": "Codex CLI Playwright MCP browser recheck (navigate, snapshot, browser_console_messages level=error, full-page screenshot)",
+      "exit_code": 0,
+      "tool_calls": {
+        "tool_search": 1,
+        "browser_navigate": 1,
+        "browser_snapshot": 1,
+        "browser_console_messages": 1,
+        "browser_take_screenshot": 1
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No automated test suite was run in this follow-up; boundary evidence is from the local synthetic API and independent Oracle.",
+    "The browser console query returned zero errors; the separate HTTP check followed the /favicon.ico redirect to /favicon.svg.",
+    "This local demonstration does not measure production coupon policy or real network latency."
+  ],
+  "status": "PASS",
+  "repository_revision": {
+    "capture_status": "NOT_RECORDED_AT_EXECUTION",
+    "commit_sha": null,
+    "note": "The historical browser-driven run did not capture a repository commit. The current HEAD is not asserted to be the exact run-time revision."
+  }
+}

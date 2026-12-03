@@ -21,18 +21,19 @@
 
 ## 验证
 
-命令：`npm test`，最终退出码 0。根级测试包含 E1、M1 与 S1。
+2026-12-03 本机执行 `npm test`，最终退出码 0。根级测试包含 E1、M1 与 S1；当前工作树 CI 未重跑。
 
 - TypeScript：PASS。
-- Node 单元测试：24 项 PASS。
-- E1：9 项 API、4 项 UI PASS；M1：7 项 API、4 项 UI PASS；S1：5 项 API、5 项 UI PASS，共 34 项 Playwright 测试 PASS。
+- Node 单元测试：26 项 PASS。
+- E1：9 项 API、5 项 UI PASS；M1：7 项 API、5 项 UI PASS；S1：5 项 API、5 项 UI PASS，共 36 项 Playwright 测试 PASS。
 - M1 覆盖银升金、金降银、铂金降金示例、旧会话拒绝、事件重放、优惠券到期 Fake Clock 边界，以及 1440/1024/768/390px 视口。
-- Python Schema/结构单元测试：17 项 PASS，命令为 `.venv/bin/python -m unittest discover -s tests -q`。
-- 静态包检查：PASS，命令为 .venv/bin/python scripts/validate_project.py；git diff --check：PASS。
+- 历史 Python Schema/结构单元测试（2026-11-26）：17 项 PASS，命令为 `.venv/bin/python -m unittest discover -s tests -q`。
+- 历史静态包检查（2026-11-26）：PASS，命令为 `.venv/bin/python scripts/validate_project.py`；同日 `git diff --check`：PASS。
 - M1 Seed 截图覆盖 1440×900、1024×900、768×900、390×844；Platinum→Gold 新场景的桌面和 390px 窄屏截图，以及 S1 桌面/窄屏生命周期截图已检查。
-- `node --check demos/flash-sale/public/app.js`：PASS。
+- 历史 `node --check demos/flash-sale/public/app.js`（2026-11-26）：PASS。
 - 首次运行在 Codex 沙箱内因本机监听返回 EPERM，未在沙箱中重试；同一命令获一次性沙箱外执行后通过。
 - Node v26.13.1、npm 11.20.0、项目锁定的 Playwright 1.65.1、Playwright 随附无头 Chromium。
+- 本评审记录形成时的 P4 Mock 后基线及 Run ID：[历史 P3 回归证据](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-mock-20261203.json)。后续已完成 3 次本地 Midscene E1 截图断言，并在视觉实验后重跑完整基线；[P4 证据](../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[最新基线](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。既有 GitHub Actions 记录对应历史提交，不代表当前工作树 CI。
 
 合成 Seed 明确记录历史优惠券到期点后，Fake Clock 可以在到期边界更新 UI 与只读 Oracle。此前的视觉检查还修复了提示条遮挡检查行的问题，并调整状态标签对比度和最小字号。
 
