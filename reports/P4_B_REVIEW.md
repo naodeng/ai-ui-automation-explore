@@ -49,6 +49,6 @@ The three Midscene HTML reports preserve the actual 390×844 viewport image used
 
 ## Next gate
 
-The approved sample is complete. The full deterministic `npm test` run after the visual trial also passed: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). Current-worktree CI, broader visual sampling, and telemetry verification remain NOT RUN or UNVERIFIED.
+The approved sample is complete. The full deterministic `npm test` run after the visual trial also passed: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). At the time this review was written, current-worktree CI had not run. The PR follow-up at `d9e83be` later passed both GitHub Actions `validate` and `playwright`; broader visual sampling and telemetry verification remain NOT RUN or UNVERIFIED.
 
 Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [data privacy and transmission](https://www.midscenejs.com/data-privacy), [screenshot and DOM data](https://www.midscenejs.com/faq).

@@ -14,7 +14,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # Playwright MCP 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：`draft / unverified`。** 固定版本的独立 stdio 启动、Apps-disabled catalog 边界、六个禁用工具名的定向搜索，以及本机 M1-R01–R05 浏览器操作和各自独立 Oracle GET 已记录。R03 文案矛盾已修正；新 Run 在 +29 秒显示优惠券有效，到 +30 秒显示过期。R04 事件重放和 R05 零秒模拟同步符合合成规则。修复后浏览器 error 级 console 查询为 0，favicon HTTP 路由返回 200。P4 的 3 次截图试验使用 Midscene SDK，不代表 Playwright MCP 的视觉能力；三次断言返回真，独立 Oracle 核对金额、券状态和零订单，结果仅为候选。P4 后确定性 `npm test` PASS：typecheck、29 项 unit、36 项 Playwright；汇总见[基线证据](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)，视觉记录见[运行证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)。当前工作树 CI 未重跑。25 项 catalog 计数的过滤阶段和完整 runtime inventory 仍未确定，持久 Host、遥测也未验证。文章保持未验证草稿。
+> **写作状态：`draft / unverified`。** 固定版本的独立 stdio 启动、Apps-disabled catalog 边界、六个禁用工具名的定向搜索，以及本机 M1-R01–R05 浏览器操作和各自独立 Oracle GET 已记录。R03 文案矛盾已修正；新 Run 在 +29 秒显示优惠券有效，到 +30 秒显示过期。R04 事件重放和 R05 零秒模拟同步符合合成规则。修复后浏览器 error 级 console 查询为 0，favicon HTTP 路由返回 200。P4 的 3 次截图试验使用 Midscene SDK，不代表 Playwright MCP 的视觉能力；三次断言返回真，独立 Oracle 核对金额、券状态和零订单，结果仅为候选。P4 后确定性 `npm test` PASS：typecheck、29 项 unit、36 项 Playwright；汇总见[基线证据](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)，视觉记录见[运行证据](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)。PR #3 跟进提交 `d9e83be` 的 `validate` 和 `playwright` 均 PASS。25 项 catalog 计数的过滤阶段和完整 runtime inventory 仍未确定，持久 Host、遥测也未验证。文章保持未验证草稿。
 
 ## 0. 本篇读完能做什么
 - 认识 `Playwright MCP` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
@@ -253,7 +253,7 @@ Codex CLI 0.171.0 源码将 `ToolSearch` 转成 Code Mode 嵌套函数；是否�
 - [x] 三次临时 Codex CLI 可见性检查、第四次未调用搜索、第五和第六次未能核验的搜索报告、两次 `tool_search` trace（包括一次模型容量错误）及一次 Apps-disabled 的原始 payload 捕获均已记录。
 - [x] 临时 `CODEX_HOME` 仅含 Playwright MCP 且白名单精确的本机检查已记录；由于该 home 没有登录，未从该环境发起模型请求。
 - [x] `tool_search`、原始 payload 捕获、Apps-disabled 的 Apps catalog 边界，以及六个禁用工具名的定向搜索均有证据；完整 MCP runtime inventory 和持久 Desktop Host 仍未验证。
-- [x] M1-R01–R05 单次浏览器操作和独立 Oracle 已记录；R03 +29/+30 秒边界通过后续 Run 复核，R03/R05 与修正后 R03 截图、R03–R05 状态快照已归档，R04 未单独截图。修复后 favicon console error 查询为 0。P4 Midscene 3 个截图断言和独立 E1 Oracle 已记录；P4 后的 P3 `npm test` 于 2026-12-03 PASS（typecheck、29 unit、36 Playwright）；[证据](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。完整 runtime inventory、持久 Host、CI 和遥测仍为 `NOT RUN` 或未验证。
+- [x] M1-R01–R05 单次浏览器操作和独立 Oracle 已记录；R03 +29/+30 秒边界通过后续 Run 复核，R03/R05 与修正后 R03 截图、R03–R05 状态快照已归档，R04 未单独截图。修复后 favicon console error 查询为 0。P4 Midscene 3 个截图断言和独立 E1 Oracle 已记录；P4 后的 P3 `npm test` 于 2026-12-03 PASS（typecheck、29 unit、36 Playwright）；[证据](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。PR #3 跟进提交 `d9e83be` 的 CI `validate`、`playwright` 均 PASS；完整 runtime inventory、持久 Host 和遥测仍为 `NOT RUN` 或未验证。
 - [ ] 技术、QA、编辑 Review 与人工定稿前保持 `draft / unverified`，不得标记为 `verified`、`approved` 或 `published`。
 
 ## 参考

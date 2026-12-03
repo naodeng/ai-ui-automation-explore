@@ -49,6 +49,6 @@
 
 ## 下一道门禁
 
-本次批准的样本已完成。视觉试验后完整确定性 `npm test` 也通过：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。当前工作树 CI、更广泛视觉采样和遥测核验仍为 NOT RUN 或 UNVERIFIED。
+本次批准的样本已完成。视觉试验后完整确定性 `npm test` 也通过：typecheck、29 项 unit、36 项 E1/M1/S1 Playwright；见[实际 P4 后基线](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。本报告编写时尚未运行当前工作树 CI；之后 PR 跟进提交 `d9e83be` 的 GitHub Actions `validate` 和 `playwright` 均已通过。更广泛视觉采样和遥测核验仍为 NOT RUN 或 UNVERIFIED。
 
 官方资料：[Playwright Test + ChatGPT 订阅接入](https://www.midscenejs.com/get-started/web-sdk-chatgpt)、[数据隐私与发送内容](https://www.midscenejs.com/data-privacy)、[截图与 DOM 数据说明](https://www.midscenejs.com/faq)。
