@@ -2,8 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { evaluateVisualAssertion } from "../p4/visual-outcome.ts";
 
-test("a true visual judgment is a pass", async () => {
-  assert.deepEqual(await evaluateVisualAssertion(async () => true), {
+test("a true visual judgment captures the current screenshot without DOM", async () => {
+  let optionsSeen: unknown;
+  const result = await evaluateVisualAssertion(async (options: unknown) => {
+    optionsSeen = options;
+    return true;
+  });
+
+  assert.deepEqual(optionsSeen, { domIncluded: false, screenshotIncluded: true });
+  assert.deepEqual(result, {
     status: "PASS",
     outcome: { status: "PASS" },
   });

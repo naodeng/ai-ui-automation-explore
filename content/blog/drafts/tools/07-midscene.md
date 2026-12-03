@@ -57,7 +57,13 @@ env MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_F
 
 三个独立 Run 各向模型发送一张本地 E1 页面视口截图，不发送 DOM。测试视口及实际模型输入均为 390×844；[恢复出的模型输入图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-model-input-20261203.jpg) SHA-256 为 `d895a252a7f0267342480532f93c505bcad02fdecaf18bc91659b20c083da225`，三份 Midscene 报告中的图像字节一致。390×1131 全页 PNG 是单独的上下文证据，不是模型输入。三次模型结果均为真。每次独立 Oracle 都核对 subtotal 9,900¢、discount 0¢、payable 9,900¢、优惠券 `available`、订单 0。运行未下单或模拟支付；页面请求拦截没有观察到跨源页面请求，但截图已离开本机供模型推理，因此运行不属 air-gapped。三次共 3,951 tokens，货币费用未核实。
 
-第一版运行摘要误将 Midscene 成功返回的 `undefined` 判成候选，原因是 `aiAssert` 设置 `keepRawResponse: false` 后成功时不会返回 `pass` 对象。原始模型日志保留三次真值；修正分类器的三个单元测试通过，没有追加模型调用。可复核的[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)和[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。P4 后完整 `npm test` 通过 29 项 unit 与 36 项 Playwright；[基线](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
+第一版运行摘要误将 Midscene 成功返回的 `undefined` 判成候选，原因是 `aiAssert` 设置 `keepRawResponse: false` 后成功时不会返回 `pass` 对象。原始模型日志保留三次真值；修正分类器的三个单元测试通过。可复核的[运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)、[Run 1 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-1.png)和[Run 3 截图](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203-run-3.png)。P4 后完整 `npm test` 通过 29 项 unit 与 36 项 Playwright；[基线](../../../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
+
+### 评审修复后的单次复核
+
+2026-12-03 在本地 E1 合成结算页面执行一次 P4 测试。运行将 390×844 截图作为参考图传入，同时关闭了当前页面截图；Midscene 1.18.3 因而没有生成当前页帧。Provider 返回 HTTP 400，Midscene 自动重试一次，最终测试退出码 1，没有可用视觉结论。[失败运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)记录了实际参考图、全页上下文图和 Oracle 状态。推理前后 Oracle 都确认小计 9,900 分、优惠 0 分、优惠券可用、订单 0。
+
+当前代码已改成让 Midscene 直接捕获当前页面视口（`screenshotIncluded: true`），并继续排除 DOM；TypeScript 检查与三个定向单测通过。通用 HTTP 400 响应没有说明具体拒绝字段，因此修正后的真实模型调用仍为 **NOT RUN**；不会把失败运行算成视觉结果。此次请求发生了两次 HTTP 尝试，之后没有追加模型调用。文章仍为 `draft / unverified`。
 
 试验后 npm 审计记录了 16 项 HIGH、0 项 CRITICAL；Midscene 为实验开发依赖，未运行自动修复。单案例三次通过不是准确率结论，视觉输出仍只能作为候选，需业务 Oracle 独立确认。
 
