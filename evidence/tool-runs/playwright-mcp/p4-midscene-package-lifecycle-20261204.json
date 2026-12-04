@@ -165,6 +165,47 @@
       "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
     ]
   },
+  "repository_audit": {
+    "source_ref": "04e46ef3fa15e5fce54f4b16ad69535f0c625257",
+    "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+    "environment": {
+      "node": "v26.14.0",
+      "npm": "11.21.3"
+    },
+    "direct_midscene_dependency": {
+      "name": "@midscene/web",
+      "version": "1.18.3",
+      "dependency_type": "devDependency"
+    },
+    "commands": [
+      { "command": "npm audit --json", "exit_code": 1 },
+      {
+        "command": "npm audit",
+        "exit_code": 1,
+        "result": "16 high vulnerabilities; npm recommends npm audit fix --force, which would install @midscene/web@1.12.5 as a breaking change"
+      }
+    ],
+    "summary": {
+      "package_count_reported_by_npm": 303,
+      "high": 16,
+      "critical": 0,
+      "distinct_advisories": 7,
+      "affected_transitive_packages": 4
+    },
+    "same_affected_package_versions_as_temporary_v1_19_tree": true,
+    "affected_packages": [
+      { "name": "basic-ftp", "version": "5.3.1" },
+      { "name": "extract-zip", "version": "2.0.1" },
+      { "name": "ws", "version": "8.21.3" },
+      { "name": "zod", "version": "3.25.76" }
+    ],
+    "fix_applied": false,
+    "limitations": [
+      "This audit covers the repository's locked dependency tree; @midscene/web is a development dependency, not a production dependency.",
+      "No vulnerable behavior was executed or reproduced, and no claim is made that these paths are reachable through application routes.",
+      "The forced npm suggestion downgrades Midscene and is breaking; no compatibility review or dependency change was attempted."
+    ]
+  },
   "scope": {
     "browser_e2e_after_upgrade": "PASS: one local DOM-only fixture smoke; full demo-route E2E NOT RUN",
     "model_login": "NOT RUN",
