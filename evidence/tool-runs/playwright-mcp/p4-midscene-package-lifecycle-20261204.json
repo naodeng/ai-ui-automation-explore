@@ -26,7 +26,7 @@
     {
       "command": "npm install --save-dev @midscene/web@1.19.0",
       "exit_code": 0,
-      "result": "Changed 4 packages; npm reported 16 HIGH advisories; no audit fix applied",
+      "result": "Changed 4 packages; npm reported 16 HIGH package findings; no audit fix applied",
       "verified_version": "1.19.0"
     },
     {
@@ -48,17 +48,132 @@
       "command": "npm pkg get devDependencies.@midscene/web devDependencies.@playwright/test devDependencies.dotenv",
       "exit_code": 0,
       "result": "Midscene is absent from package.json; Playwright Test and dotenv remain"
+    },
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "execution": "default sandbox; retry after DNS failure",
+      "exit_code": 1,
+      "result": "Failed to resolve registry.npmjs.org (ENOTFOUND); no package change was confirmed from this attempt"
+    },
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "execution": "one-time network-enabled retry",
+      "exit_code": 0,
+      "result": "Added 278 packages, changed 1, audited 283 packages; npm reported 16 HIGH findings"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "@midscene/web@1.19.0, @playwright/test@1.65.1, and dotenv@18.0.10"
+    },
+    {
+      "command": "npx playwright test e2e/fixture-smoke.spec.ts",
+      "exit_code": 0,
+      "result": "One DOM-only Playwright fixture test passed in 560 ms using local Chromium; page.setContent() only; no AI method, model login, or provider request",
+      "screenshot": {
+        "path": "p4-midscene-quickstart-v1.19.0-fixture-smoke-20261204.png",
+        "sha256": "d5ee384017b9d6128405eb4b4ea334e81d7ffe7cdee09b111c3dd1d79e6717ea",
+        "dimensions": "1280x720"
+      }
+    },
+    {
+      "command": "npm audit --json",
+      "exit_code": 1,
+      "result": "Audit reported 16 HIGH and 0 CRITICAL package findings; see npm_audit summary"
+    },
+    {
+      "command": "npm audit",
+      "exit_code": 1,
+      "result": "npm recommends npm audit fix --force, which would install @midscene/web@1.12.5 as a breaking change; no fix was applied"
+    },
+    {
+      "command": "npm uninstall @midscene/web --no-audit",
+      "exit_code": 0,
+      "result": "Removed 278 packages; temporary project cleanup completed"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "After cleanup, only @playwright/test@1.65.1 and dotenv@18.0.10 remain"
+    },
+    {
+      "command": "npm pkg get devDependencies.@midscene/web devDependencies.@playwright/test devDependencies.dotenv",
+      "exit_code": 0,
+      "result": "After cleanup, Midscene is absent; Playwright Test and dotenv remain"
     }
   ],
+  "npm_audit": {
+    "command": "npm audit --json",
+    "exit_code": 1,
+    "summary": {
+      "total_package_findings": 16,
+      "high": 16,
+      "critical": 0,
+      "distinct_advisories": 7,
+      "affected_transitive_packages": 4
+    },
+    "affected_packages": [
+      {
+        "name": "basic-ftp",
+        "installed_version": "5.3.1",
+        "advisories": [
+          { "id": "GHSA-c475-qrg2-pj4r", "severity": "high", "patched_version": "6.2.1" },
+          { "id": "GHSA-5pm8-86m8-9m6r", "severity": "moderate", "patched_version": "6.2.4" },
+          { "id": "GHSA-r4jh-29pc-gfqr", "severity": "moderate", "patched_version": "6.2.3" }
+        ],
+        "dependency_chain": "@midscene/web -> puppeteer-core -> @puppeteer/browsers -> proxy-agent -> pac-proxy-agent -> get-uri -> basic-ftp"
+      },
+      {
+        "name": "extract-zip",
+        "installed_version": "2.0.1",
+        "advisories": [
+          { "id": "GHSA-jmr9-qjv8-65gv", "severity": "high", "patched_version": null },
+          { "id": "GHSA-7pqw-9j4j-h8q3", "severity": "high", "patched_version": null }
+        ],
+        "dependency_chain": "@midscene/web -> puppeteer-core -> @puppeteer/browsers -> extract-zip"
+      },
+      {
+        "name": "ws",
+        "installed_version": "8.21.3",
+        "advisories": [
+          { "id": "GHSA-37g9-w4hg-h9qr", "severity": "high", "patched_version": "8.23.0" }
+        ],
+        "dependency_chain": "@midscene/web -> socket.io-client -> engine.io-client -> ws"
+      },
+      {
+        "name": "zod",
+        "installed_version": "3.25.76",
+        "advisories": [
+          { "id": "GHSA-mrhx-c7xc-m3w5", "severity": "high", "patched_version": "4.6.6" }
+        ],
+        "dependency_chain": "@midscene/web -> @midscene/core/@midscene/shared and puppeteer-core -> chromium-bidi -> zod"
+      }
+    ],
+    "npm_fix_recommendation": "npm audit fix --force would install @midscene/web@1.12.5 and is marked as a breaking change",
+    "fix_applied": false,
+    "limitations": [
+      "The audit describes the isolated temporary development dependency tree; no vulnerable behavior was exercised or confirmed reachable in the repository application.",
+      "No compatibility review or security fix was attempted because npm's suggested forced change downgrades Midscene and the extract-zip advisories list no patched version."
+    ],
+    "official_advisories": [
+      "https://github.com/advisories/GHSA-c475-qrg2-pj4r",
+      "https://github.com/advisories/GHSA-5pm8-86m8-9m6r",
+      "https://github.com/advisories/GHSA-r4jh-29pc-gfqr",
+      "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+      "https://github.com/advisories/GHSA-7pqw-9j4j-h8q3",
+      "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    ]
+  },
   "scope": {
-    "browser_e2e_after_upgrade": "NOT RUN",
+    "browser_e2e_after_upgrade": "PASS: one local DOM-only fixture smoke; full demo-route E2E NOT RUN",
     "model_login": "NOT RUN",
     "model_inference": "NOT RUN",
     "provider_requests": 0,
     "limitations": [
-      "This verifies npm package upgrade/removal, fixture/reporter module resolution, and manifest cleanup only.",
-      "No browser E2E or model operation was run against v1.19.0.",
-      "The npm audit summary with 16 HIGH advisories was not expanded into individual advisory analysis in this run."
+      "The browser smoke covers only a synthetic page.setContent() fixture and module setup; no application business route was exercised.",
+      "No Midscene AI method, model login, model inference, or provider request was made against v1.19.0.",
+      "The npm audit is dependency-tree triage only; vulnerable behavior was not reproduced and no exploitability or repository reachability conclusion is claimed."
     ]
   }
 }

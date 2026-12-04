@@ -6,7 +6,7 @@ tool: "Midscene.js"
 depth: "完整篇"
 priority: "P0"
 status: "draft"
-reference_entry_checked_at: "2026-12-03"
+reference_entry_checked_at: "2026-12-04"
 source: "https://github.com/web-infra-dev/midscene"
 primary_case: "M1"
 tags: ["QA", "UI自动化", "AI测试", "工具实战"]
@@ -33,11 +33,11 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
 
 ## 3. 版本、许可与运行环境（部分核验，2026-12-04）
-- 官方 Releases 页面核验到最新版本为 `v1.19.0`。视觉试验和 DOM-only fixture smoke 使用 `@midscene/web@1.18.3`；另在临时项目从 1.18.3 升级到 1.19.0，核对 fixture/reporter 导入后卸载。该包生命周期检查没有运行 1.19.0 浏览器 E2E 或模型动作，不能表述为 1.19.0 端到端实测。
+- 官方 Releases 页面核验到最新版本为 `v1.19.0`。视觉试验使用 `@midscene/web@1.18.3`；另在临时项目从 1.18.3 升级到 1.19.0，核对 fixture/reporter 导入，并通过一项本地 Chromium DOM-only fixture smoke。该 smoke 没有访问 E1/M1 Demo 路由或调用 Midscene AI 方法，不能表述为 1.19.0 业务 E2E 或 AI Quick Start。
 - 官方仓库 LICENSE 与已安装包元数据均声明 MIT。
 - 官方 Playwright + ChatGPT 订阅入门页列出的 Node.js 范围是 `^20.19.0 || ^22.12.0 || >=24.0.0`。视觉试验环境为 Node.js `26.13.1`、npm `11.20.0`、Playwright Test `1.65.1`；临时包生命周期检查环境为 Node.js `26.14.0`、npm `11.21.3`。
 - 本地 SIWC 登录使用官方 CLI 路径：`pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open`；需人工完成网页登录。命令输出中的访问凭证已过滤丢弃，没有写入仓库。
-- **NOT RUN：** 使用 1.19.0 执行浏览器 E2E 或模型调用、Codex Desktop 集成、独立 Profile/Session 检查、Linux/Windows 差异及完整故障排查流程。Node 兼容声明不等于这些平台的实测结果。
+- **NOT RUN：** 使用 1.19.0 执行 E1/M1 Demo 路由 E2E 或模型调用、Codex Desktop 集成、独立 Profile/Session 检查、Linux/Windows 差异及完整故障排查流程。Node 兼容声明不等于这些平台的实测结果。
 
 > 版本依据：[官方 Releases](https://github.com/web-infra-dev/midscene/releases)、[官方 LICENSE](https://github.com/web-infra-dev/midscene/blob/main/LICENSE)、[Playwright Test 入门文档](https://www.midscenejs.com/get-started/web-sdk-chatgpt)。
 
@@ -46,7 +46,7 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **When**：使用 `Midscene.js` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
 - **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
 - 下方 P4 是已复现的窄屏截图断言切片，不等于干净环境安装或通用 Quick Start。
-- 2026-12-04 已在独立临时目录复现固定版本依赖安装、PlaywrightAiFixture 导入、Midscene reporter 配置及本地 DOM-only smoke；完整 AI Quick Start 仍 `NOT RUN`，因为未登录模型或调用 `aiAct`/`aiAssert`。
+- 2026-12-04 已在独立临时目录复现 `1.18.3` fixture 安装 smoke，并对 `1.19.0` 运行一项本地 DOM-only fixture 测试；完整 AI Quick Start 仍 `NOT RUN`，因为未登录模型或调用 `aiAct`/`aiAssert`。
 - 待补：模型步骤的获批运行、M1 主案例完整操作流程、完整预期输出和失败排查图。
 
 ### 干净目录安装与 fixture smoke（2026-12-04，部分验证）
@@ -65,9 +65,9 @@ npx playwright test e2e/fixture-smoke.spec.ts
 
 ### v1.19.0 包生命周期检查（2026-12-04，部分验证）
 
-官方 [Releases 页面](https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0)将 `v1.19.0` 标为最新版本。随后在独立临时项目 `/private/tmp/midscene-quickstart.9QOrdx` 从 `@midscene/web@1.18.3` 升级到 `1.19.0`，成功导入 `PlaywrightAiFixture` 与 Midscene reporter，再卸载 Midscene；Playwright Test 与 dotenv 仍保留。升级安装命令退出码为 0，导入检查、卸载、`npm ls --depth=0` 和 package manifest 检查均退出码为 0。完整步骤见[脱敏生命周期记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+官方 [Releases 页面](https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0)将 `v1.19.0` 标为最新版本。随后在独立临时项目 `/private/tmp/midscene-quickstart.9QOrdx` 从 `@midscene/web@1.18.3` 升级到 `1.19.0`，成功导入 `PlaywrightAiFixture` 与 Midscene reporter，并通过一项本地 Chromium fixture smoke。测试仅用 `page.setContent()` 加载合成 HTML，未访问 Demo 路由或执行 AI 方法；Playwright 1 项通过，退出码为 0。[截图](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-v1.19.0-fixture-smoke-20261204.png)尺寸 1280×720，SHA-256 为 `d5ee384017b9d6128405eb4b4ea334e81d7ffe7cdee09b111c3dd1d79e6717ea`。完整步骤见[脱敏生命周期记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
 
-这只核对了 npm 包升级/卸载、模块解析与 manifest 清理，没有在 `1.19.0` 运行浏览器 E2E，也没有登录模型、推理或向 Provider 发请求；因此完整 AI Quick Start 仍 `NOT RUN`。升级安装时 npm 报告 16 项 HIGH advisory；卸载后对剩余 5 个包的 audit 报告 0 项漏洞。此轮没有逐项分析 advisory，不能据此归因到 Midscene 或判断其影响。
+`npm audit --json` 与 `npm audit` 均退出码 1：临时 283 包依赖树包含 16 项 HIGH、0 项 CRITICAL package-level findings，追溯到 `basic-ftp@5.3.1`、`extract-zip@2.0.1`、`ws@8.21.3`、`zod@3.25.76` 的 7 条 GHSA advisory。对应修复版本分别为 basic-ftp 6.2.1/6.2.3/6.2.4、ws 8.23.0、zod 4.6.6；两条 extract-zip advisory 当前未列修复版本。[GHSA-c475-qrg2-pj4r](https://github.com/advisories/GHSA-c475-qrg2-pj4r)、[GHSA-5pm8-86m8-9m6r](https://github.com/advisories/GHSA-5pm8-86m8-9m6r)、[GHSA-r4jh-29pc-gfqr](https://github.com/advisories/GHSA-r4jh-29pc-gfqr)、[GHSA-jmr9-qjv8-65gv](https://github.com/advisories/GHSA-jmr9-qjv8-65gv)、[GHSA-7pqw-9j4j-h8q3](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3)、[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)、[GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)。npm 的 `--force` 建议会将 Midscene 降至 `1.12.5` 并标为 breaking change，本轮没有应用。该审计只检查临时依赖树，未复现漏洞或确认这些路径在本仓库应用中可达；没有登录模型、推理或向 Provider 发请求，完整 AI Quick Start 仍 `NOT RUN`。
 
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 

@@ -6,7 +6,7 @@
 
 2026-12-04 在干净临时目录完成 Midscene 1.18.3 / Playwright Test 1.65.1 fixture-only 安装 smoke：Chromium 设置命令退出 0；本地 DOM-only Playwright 测试导入 `PlaywrightAiFixture()` 并通过，生成截图。该记录没有调用模型或 Provider，也没有完成 Quick Start 的 AI 步骤。见[脱敏记录](tool-runs/playwright-mcp/p4-midscene-quickstart-20261204.json)和[截图](tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png)。
 
-2026-12-04 在同一个独立临时项目记录了 `@midscene/web` 从 1.18.3 升级至 1.19.0、fixture/reporter 模块导入、卸载及 manifest 清理；5 条记录命令退出码均为 0。安装时 npm 报告 16 项 HIGH advisory，未逐项分析；卸载后仅剩 5 个依赖，其 audit 报告 0 项漏洞。此项不包含 1.19.0 浏览器 E2E 或模型调用。见[脱敏生命周期记录](tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+2026-12-04 在独立临时项目记录了 `@midscene/web` 从 1.18.3 升级至 1.19.0、fixture/reporter 模块导入、一项 DOM-only 本地 Chromium smoke、卸载及 manifest 清理；fixture smoke 1 项通过，截图为[1280×720 PNG](tool-runs/playwright-mcp/p4-midscene-quickstart-v1.19.0-fixture-smoke-20261204.png)，SHA-256 `d5ee384017b9d6128405eb4b4ea334e81d7ffe7cdee09b111c3dd1d79e6717ea`。`npm audit` 退出码 1：16 项 HIGH、0 项 CRITICAL package-level findings，追溯到 7 条 advisory 和四个传递依赖包；npm 的强制修复建议会把 Midscene 降到 1.12.5 并标为 breaking change，没有应用。两条 extract-zip advisory 未列出修复版本；没有评估漏洞在应用中的可达性或复现漏洞。没有访问 Demo 路由或调用模型。见[脱敏生命周期记录](tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
 
 评审修复后的第一轮 E1 复核没有得到视觉判断：模型端返回 HTTP 400，Midscene 自动重试一次，实际发出两次请求；独立 Oracle 确认 9,900 分报价、优惠券可用、订单为 0。见[失败记录](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)及其[视口参考图](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-model-input-reference.png)和[全页上下文图](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-full-page-context.png)。
 
