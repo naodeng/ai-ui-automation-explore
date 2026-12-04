@@ -69,6 +69,8 @@ npx playwright test e2e/fixture-smoke.spec.ts
 
 `npm audit --json` 与 `npm audit` 均退出码 1：临时 283 包依赖树包含 16 项 HIGH、0 项 CRITICAL package-level findings，追溯到 `basic-ftp@5.3.1`、`extract-zip@2.0.1`、`ws@8.21.3`、`zod@3.25.76` 的 7 条 GHSA advisory。对仓库 commit `04e46ef` 的 303 包锁定依赖树执行同样检查，也得到 16 项 HIGH、0 项 CRITICAL；该版本固定 `@midscene/web@1.18.3` 为 devDependency，`package-lock.json` SHA-256 为 `3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64`。对应修复版本分别为 basic-ftp 6.2.1/6.2.3/6.2.4、ws 8.23.0、zod 4.6.6；两条 extract-zip advisory 当前未列修复版本。[GHSA-c475-qrg2-pj4r](https://github.com/advisories/GHSA-c475-qrg2-pj4r)、[GHSA-5pm8-86m8-9m6r](https://github.com/advisories/GHSA-5pm8-86m8-9m6r)、[GHSA-r4jh-29pc-gfqr](https://github.com/advisories/GHSA-r4jh-29pc-gfqr)、[GHSA-jmr9-qjv8-65gv](https://github.com/advisories/GHSA-jmr9-qjv8-65gv)、[GHSA-7pqw-9j4j-h8q3](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3)、[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)、[GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)。npm 的 `--force` 建议会将 Midscene 降至 `1.12.5` 并标为 breaking change，本轮没有应用。审计只确认依赖清单，不代表漏洞在应用路由中可达或已被复现；没有登录模型、推理或向 Provider 发请求，完整 AI Quick Start 仍 `NOT RUN`。
 
+随后在仓库锁定树上执行 `npm explain basic-ftp --json`、`npm explain extract-zip --json`、`npm explain ws --json` 和 `npm explain zod --json`，四条命令均退出码 0。输出确认被审计命中的副本都从根 `devDependency` `@midscene/web@1.18.3` 引入，分别经 Puppeteer、Socket.IO 与 Midscene core/shared 依赖链；其中 `ws@8.21.3` 是 Socket.IO 客户端下的嵌套副本，另有 `ws@8.23.1`。这只缩小了依赖树范围，未验证代码可达性或漏洞利用路径。[依赖链记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 
 此试验使用 `@midscene/web@1.18.3`、Playwright Test `1.65.1` 和 `gpt-6-sol`，不是 Playwright MCP。命令为：

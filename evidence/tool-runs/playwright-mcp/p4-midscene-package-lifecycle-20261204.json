@@ -199,6 +199,55 @@
       { "name": "ws", "version": "8.21.3" },
       { "name": "zod", "version": "3.25.76" }
     ],
+    "dependency_path_analysis": {
+      "source_ref": "444a49122d06dcd09bdc8cbed9de18d9eead93d1",
+      "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+      "environment": { "node": "v26.14.0", "npm": "11.21.3" },
+      "commands": [
+        { "command": "npm explain basic-ftp --json", "exit_code": 0 },
+        { "command": "npm explain extract-zip --json", "exit_code": 0 },
+        { "command": "npm explain ws --json", "exit_code": 0 },
+        { "command": "npm explain zod --json", "exit_code": 0 }
+      ],
+      "root_scope": "Every audited vulnerable package instance is rooted in the repository devDependency @midscene/web@1.18.3. The npm explain output marks transitive dependencies as prod edges within that dev-only subtree; this does not establish application-route reachability or exploitability.",
+      "vulnerable_paths": [
+        {
+          "package": "basic-ftp@5.3.1",
+          "path": "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> @puppeteer/browsers@2.13.2 -> proxy-agent@6.5.0 -> pac-proxy-agent@7.2.0 -> get-uri@6.0.5 -> basic-ftp@5.3.1"
+        },
+        {
+          "package": "extract-zip@2.0.1",
+          "path": "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> @puppeteer/browsers@2.13.2 -> extract-zip@2.0.1"
+        },
+        {
+          "package": "ws@8.21.3",
+          "location": "node_modules/engine.io-client/node_modules/ws",
+          "path": "@midscene/web@1.18.3 -> socket.io-client@4.8.4 -> engine.io-client@6.6.8 -> ws@8.21.3"
+        },
+        {
+          "package": "zod@3.25.76",
+          "paths": [
+            "@midscene/web@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/core@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/core@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/core@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/core@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> chromium-bidi@14.0.0 -> zod@3.25.76"
+          ]
+        }
+      ],
+      "additional_ws_copy": {
+        "package": "ws@8.23.1",
+        "location": "node_modules/ws",
+        "note": "npm explain also reported this separate installed copy; the audit finding is for the nested ws@8.21.3 copy."
+      },
+      "limitations": [
+        "Dependency-tree paths only; package code paths and runtime reachability were not inspected or exercised.",
+        "The presence of a dev-only root dependency narrows the affected dependency scope but does not by itself prove the vulnerable code cannot run during development."
+      ]
+    },
     "fix_applied": false,
     "limitations": [
       "This audit covers the repository's locked dependency tree; @midscene/web is a development dependency, not a production dependency.",
