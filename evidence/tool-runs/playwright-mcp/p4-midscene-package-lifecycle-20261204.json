@@ -281,6 +281,51 @@
           { "range": "^3.24.1", "candidate": "4.6.6", "satisfies": false }
         ]
       },
+      "latest_upstream_review": {
+        "checked_at": "2026-12-04",
+        "tag": "v1.19.0",
+        "sources": [
+          {
+            "path": "packages/web-integration/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/web-integration/package.json",
+            "blob_sha": "d815e40781f1b78f62b99620467cf69ce3851bdc",
+            "version": "1.19.0",
+            "dependencies": { "ws": "^8.22.1", "zod": "^3.25.1" }
+          },
+          {
+            "path": "packages/core/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/core/package.json",
+            "blob_sha": "ecce4380146bdbc6a57333f55359ca9ee261d9e5",
+            "dependencies": { "zod": "^3.25.1" }
+          },
+          {
+            "path": "packages/shared/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/shared/package.json",
+            "blob_sha": "954a2e55c219e324bf9bc086e949e379e35be060",
+            "dependencies": { "zod": "^3.25.1" }
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/pnpm-lock.yaml",
+            "blob_sha": "2f3fad942b385ef083ca3f79e4ea7bc2b964b315",
+            "resolved_packages": {
+              "basic-ftp": "5.3.1",
+              "extract-zip": "2.0.1",
+              "get-uri": "6.0.5",
+              "engine.io-client": "6.6.7",
+              "engine_io_client_ws": "8.21.3",
+              "midscene_web_ws": "8.22.1",
+              "zod": "3.25.76"
+            }
+          }
+        ],
+        "method": "Read-only inspection of official GitHub tag manifests and lockfile; no package install, audit, build, test, or model request was run for this follow-up.",
+        "finding": "The official v1.19.0 workspace lock still contains basic-ftp@5.3.1, extract-zip@2.0.1, a nested engine.io-client@6.6.7 -> ws@8.21.3, and zod@3.25.76. The @midscene/web manifest declares ws ^8.22.1 and its lock resolves that direct copy to 8.22.1, while the vulnerable nested copy remains; the web, core, and shared manifests still declare zod ^3.25.1. The separate published-package audit already recorded for @midscene/web@1.19.0 reports the same 16 HIGH findings and 0 CRITICAL findings.",
+        "limitations": [
+          "The upstream pnpm workspace lock covers the Midscene monorepo and is not itself the published npm package lock; published-package audit results are recorded separately above.",
+          "This static metadata check does not establish vulnerable-code reachability or exploitability."
+        ]
+      },
       "declared_ranges_and_advisory_fixes": [
         {
           "package": "basic-ftp@5.3.1",
@@ -318,9 +363,10 @@
           "fits_declared_range": false
         }
       ],
-      "conclusion": "The patched versions listed by the advisories do not fit the current declared ranges for basic-ftp, ws, or zod; extract-zip has no patched version listed. A fix would require compatible upstream dependency updates or a separately tested override. No dependency or override change was made.",
+      "conclusion": "The latest official upstream tag checked (v1.19.0) still resolves the affected basic-ftp, extract-zip, nested ws, and zod versions; its web manifest still declares zod ^3.25.1. Although the direct web ws range is ^8.22.1, the upstream lock still resolves engine.io-client's nested copy to ws@8.21.3. Together with the previously recorded published-package audit (16 HIGH, 0 CRITICAL), this confirms v1.19.0 does not clear the findings. No dependency or override change was made.",
       "limitations": [
-        "This compares the current lockfile's declared ranges with the patched versions already recorded in the audit; it does not search for later upstream releases.",
+        "Upstream metadata was checked at tag v1.19.0 on 2026-12-04; later releases were not checked.",
+        "This compares manifests and lockfile metadata with advisory fixes; it does not establish code reachability or exploitability.",
         "No upgrade, override, or runtime compatibility check was performed."
       ]
     },

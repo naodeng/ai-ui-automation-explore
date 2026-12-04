@@ -73,6 +73,8 @@ npx playwright test e2e/fixture-smoke.spec.ts
 
 本轮只读源码检索（`rg`，退出码 0）在两份 P4 视觉测试及其 reporter 配置中找到 Midscene 引用；没有在 `demos/` 下找到匹配导入。锁定范围也显示，当前 advisory 修复版本不满足 basic-ftp、ws 和 zod 的上游声明范围，而 extract-zip 尚无已列修复版本。因此没有对锁文件添加 override；需要上游更新或另行验证兼容性的修复方案。该静态范围与版本核对不证明漏洞在开发测试进程中不可达。[源码范围与兼容性记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
 
+为确认是否已有上游修复，2026-12-04 又只读检查了官方 `v1.19.0` tag 的 [`@midscene/web` manifest](https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/web-integration/package.json)、[core](https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/core/package.json)、[shared](https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/shared/package.json) 和 [pnpm lockfile](https://github.com/web-infra-dev/midscene/blob/v1.19.0/pnpm-lock.yaml)。上游锁文件仍解析出 `basic-ftp@5.3.1`、`extract-zip@2.0.1`、`engine.io-client@6.6.7 → ws@8.21.3` 和 `zod@3.25.76`。`@midscene/web@1.19.0` 的直接 `ws` 范围改为 `^8.22.1`，但锁文件保留嵌套的 8.21.3；Midscene 包的 `zod` 范围仍为 `^3.25.1`。已记录的 1.19.0 发布包审计仍报告 16 项 HIGH、0 项 CRITICAL，因此该版本未清除这些依赖告警。此结论来自 package metadata，不是漏洞利用或可达性验证；没有安装新版本、覆盖依赖或运行模型。[补充记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 
 此试验使用 `@midscene/web@1.18.3`、Playwright Test `1.65.1` 和 `gpt-6-sol`，不是 Playwright MCP。命令为：

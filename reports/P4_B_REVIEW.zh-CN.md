@@ -101,7 +101,7 @@ Provider 返回的错误信息很笼统，无法证明这次请求的具体拒�
 
 - 新视觉发现：无。与 P3 的重叠率：NOT MEASURED；唯一输入复用已有 P3 合成故障证据，不构成视觉工具输出样本。
 - 四个 E1 视觉结果（最初三轮及一次重新授权复测）和一个 M1-R02 结果，均只在各自合成输入上为真。跨案例准确率、误报/漏报率、其他视口和货币费用均 NOT MEASURED；模型输出只是候选证据，不能替代 E1 或 M1 Oracle。
-- 添加 Midscene 后，`npm audit --json` 报告 16 项 HIGH、0 项 CRITICAL。`npm audit fix --dry-run --json` 没有给出兼容的原位修复，建议将 Midscene 降至 1.12.5。后续 `npm explain` 命令确认所有被命中的副本都由仓库 devDependency `@midscene/web@1.18.3` 引入；`ws` 告警对应 `socket.io-client` 下嵌套的 8.21.3，另有一份 8.23.1。只读源码检索在 P4 视觉测试与 reporter 配置中找到 Midscene 引用，未在 `demos/` 下找到匹配导入。当前上游范围不接受 basic-ftp、ws 和 zod 的已列修复版本；extract-zip 未列修复版。这缩小了依赖及源码范围，但没有证明漏洞不可利用或运行时不可达。未运行 audit fix 或添加 overrides。见[依赖、源码范围与版本约束记录](../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+- 添加 Midscene 后，`npm audit --json` 报告 16 项 HIGH、0 项 CRITICAL。`npm audit fix --dry-run --json` 没有给出兼容的原位修复，建议将 Midscene 降至 1.12.5。后续 `npm explain` 命令确认所有被命中的副本都由仓库 devDependency `@midscene/web@1.18.3` 引入；`ws` 告警对应 `socket.io-client` 下嵌套的 8.21.3，另有一份 8.23.1。只读源码检索在 P4 视觉测试与 reporter 配置中找到 Midscene 引用，未在 `demos/` 下找到匹配导入。之后只读核对官方 `v1.19.0` manifests 和 workspace lock，仍发现 `basic-ftp@5.3.1`、`extract-zip@2.0.1`、嵌套 `ws@8.21.3` 和 `zod@3.25.76`；`@midscene/web@1.19.0` 的直接 `ws` 范围已为 `^8.22.1`，但官方锁文件仍解析出 `engine.io-client` 下的 8.21.3，Midscene 包的 `zod` 范围仍为 `^3.25.1`。已记录的 1.19.0 发布包审计仍为 16 项 HIGH、0 项 CRITICAL。该核对缩小了依赖及源码范围，但没有证明漏洞不可利用或运行时不可达。未运行 audit fix 或添加 overrides。见[依赖、源码范围与版本约束记录](../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
 - 截图离开本机供模型推理，因此本试验不是 air-gapped。P5/Agent 执行不属于本次范围。
 
 ## 下一道门禁
