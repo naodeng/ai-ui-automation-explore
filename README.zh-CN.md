@@ -32,11 +32,11 @@
 - [S1 秒杀 Demo](demos/flash-sale/README.zh-CN.md)
 - [P2 S1 实现评审](docs/reviews/P2-S1-review.md)
 - [P3-A Playwright 基线评审](reports/P3_A_REVIEW.md)：案例覆盖、Run ID、证据与未完成项。
-- [P4-B 视觉干跑评审](reports/P4_B_REVIEW.md)：本地 Mock Oracle 复核门禁；未调用模型或上传截图。
+- [P4-B 视觉试验评审](reports/P4_B_REVIEW.md)：包含本地 Mock Oracle 复核门禁，以及有限的 Midscene E1 和 M1-R02 截图样本；尚无跨工具对比或准确率结论。
 - [可选 OrbStack 宿主隔离实验](scripts/orbstack/README.zh-CN.md)：不是 URL 驱动浏览器测试的必需组件；Agent **NOT RUN**。
 - [E1 电商结算 Demo](demos/ecommerce-checkout/README.zh-CN.md)
 - [M1 会员生命周期 Demo](demos/membership-lifecycle/README.zh-CN.md)
 
 **博客编辑稿先保存在本项目 `content/blog/drafts/`。** 只有完成官方资料查证、真实工具运行、QA Review 和人工批准后，才手动同步到 `naodeng/inaodeng.com`；网站与公众号复用一份定稿。
 
-最初的 v1.0 文档包只包含项目文档与计划，不含可运行的业务 Demo；当前 E1、M1 和 S1 均已在此工作区实现本地合成版本。M1 历史优惠券按固定合成夹具时点到期，不代表真实业务政策。S1 的 101 请求回归只覆盖单个本地 Node 进程，不证明跨进程/数据库并发或负载能力。队列语义和一致性 SLA 仍未定义。工具对比仍未运行。三个 Demo 使用内存合成数据和 Playwright 本地测试，不连接生产服务。
+最初的 v1.0 文档包只包含项目文档与计划，不含可运行的业务 Demo；当前 E1、M1 和 S1 均已在此工作区实现本地合成版本。M1 历史优惠券按固定合成夹具时点到期，不代表真实业务政策。S1 的 101 请求回归只覆盖单个本地 Node 进程，不证明跨进程/数据库并发或负载能力。队列语义和一致性 SLA 仍未定义。Midscene 已有有限的 E1 与 M1-R02 截图样本，但不同工具之间的对比仍未运行，也没有准确率结论。三个 Demo 使用内存合成数据和 Playwright 本地测试，不连接生产服务。
