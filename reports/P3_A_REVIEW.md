@@ -8,7 +8,7 @@
 
 本次已覆盖新增的 M1-R03 文案回归用例；该用例旧文案 RED、修正文案 GREEN 记录在[定向 TDD 证据](../evidence/tool-runs/playwright-mcp/m1-r03-copy-regression-20261203.json)。P4 Midscene 三个独立 Run 的截图断言均返回真；同一 Run 的 Oracle 分别确认 9,900 分应付、0 分优惠、优惠券可用且未建订单。完整范围和候选限制见[P4 视觉评审](P4_B_REVIEW.zh-CN.md)与[运行证据](../evidence/tool-runs/playwright-mcp/p4-e1-visual-20261203.json)。
 
-本次没有为当前工作树重跑 GitHub Actions。报告中已有的 GitHub Actions 记录仍对应各自历史提交，不代表本次工作树 CI 结果。M1-R03 文案修复和 +29/+30 秒边界复核另见 [Playwright MCP 研究记录](../tools/playwright-mcp/research-2026-12-01.md)。本地全量回归通过不改变本报告 `PARTIAL` 状态：受限 Browser Agent 和盲化 Ground Truth 评估仍未运行。
+本报告最初记录本地基线时尚未为该工作树重跑 GitHub Actions；之后 PR #6 的提交 `485351c2e3e503ada2a25095d70d5de5513ccc81` 已由 [Actions run #74](https://github.com/naodeng/ai-ui-automation-explore/actions/runs/47109310577) 验证，`validate` 与 `playwright` 两个 Job 均 PASS，后者包含完整 `npm test`。M1-R03 文案修复和 +29/+30 秒边界复核另见 [Playwright MCP 研究记录](../tools/playwright-mcp/research-2026-12-01.md)。本地与 CI 全量回归通过不改变本报告 `PARTIAL` 状态：受限 Browser Agent 和盲化 Ground Truth 评估仍未运行。
 
 ## 前一版本地基线（2026-11-26，历史记录）
 

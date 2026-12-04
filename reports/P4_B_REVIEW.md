@@ -1,6 +1,6 @@
 # P4-B | Visual Experiment Review
 
-**Status: the approved three-run screenshot-only visual trial completed.** Each model assertion returned true and the independent E1 Oracle agreed on the quote and zero orders. This is candidate evidence for one case and viewport, not a visual-accuracy estimate.
+**Status: the approved E1 screenshot-only trial and one separately approved M1-R02 visual sample completed.** The E1 sample contains three initial runs plus one reauthorized retest; the M1 sample contains one run. Each visual assertion returned `PASS`, with the relevant E1/M1 Oracle checked independently. These are candidate observations for two individual rules and viewports, not a visual-accuracy estimate or a complete M1 assessment.
 
 ## Scope and evidence
 
@@ -82,15 +82,30 @@ This run confirms Midscene captured and included the current viewport with DOM d
 
 The same corrected capture path passed after SIWC reauthorization, supporting the hypothesis that the preceding HTTP 400s were related to the expired credential; the provider did not confirm the cause directly. This is candidate evidence for one case and viewport only. Accuracy, monetary cost, telemetry, and other-process network traffic were not measured.
 
+### M1-R02 visual sample (2026-12-03)
+
+| Item | Result |
+|---|---|
+| Scenario / Run IDs | `m1-697f59c9-de3b-4aaa-b36b-6bed21537c0d` (initial seed) / `m1-6ce3209e-1d27-4607-b344-84e7124eeb15` (Gold→Silver scenario) |
+| Rule and commit | M1-R02 / application commit `f98dfd64903b094b51860cb2566262ebe15699de`; test harness files were uncommitted at execution |
+| Command | `MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-m1-r02-visual-20261203 npm run test:p4:m1-r02-visual -- --grep P4-M1-R02-V01 --max-failures=1` |
+| Exit code | 0; one Playwright test passed, runner retries 0 |
+| Environment | Node.js 26.13.1; npm 11.20.0; Playwright Test 1.65.1; `@midscene/web` 1.18.3; model `gpt-6-sol` |
+| Model input and scope | One 390×844 current-viewport JPEG, DOM excluded, SHA-256 `88bc1f2e8455f20db96341c7083a73f0f94abd3e750cc709b3d45389ca99c8d4`. The assertion checks only readability of the visible Silver tier and denied Gold-only outcome, with no clipping or overlap. Model result: `PASS`. The 390×2335 full-page context image was not sent. |
+| Independent M1 Oracle | On the synthetic M1-R02 scenario, the old session remained available but its Gold-only request was denied; effective tier was Silver at event version 6. The historical coupon remained `valid_at_seed` under the fixed scenario clock. Oracle state was unchanged across inference; orders created: 0. |
+| Evidence | [Sanitized run record](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json), [actual model-input JPEG](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg), [viewport PNG](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-viewport-20261203.png), and [unsent full-page context](../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-full-page-context-20261203.png). |
+
+This is one synthetic rule and viewport only. The visual `PASS` means the displayed result appeared readable; the independent Oracle is the evidence for the authorization outcome. It does not establish Midscene's M1 accuracy or complete the full M1 tutorial/tool assessment. Provider HTTP attempts were not independently instrumented; tokens, cost, accuracy, telemetry, and other-process network traffic were not measured or verified.
+
 ## Findings and limits
 
 - New visual findings: none. P3 overlap rate: NOT MEASURED; this single input replays existing P3 seeded-fault evidence and is not a sample of visual-tool output.
-- The original three-run sample and the single reauthorized run were positive for this one synthetic layout. Cross-case accuracy, false-positive/negative rates, other viewports, and monetary cost were NOT MEASURED; the model output remains candidate evidence and does not replace the E1 Oracle.
-- `npm audit --json` reported 16 HIGH and 0 CRITICAL advisories after adding Midscene. `npm audit fix --dry-run --json` offered no in-place compatible fix and suggested downgrading Midscene to 1.12.5. No audit fix or overrides were applied; treat this experimental dev dependency as unresolved risk.
+- Four E1 visual results (three initial plus one reauthorized retest) and one M1-R02 result were positive on their specific synthetic inputs. Cross-case accuracy, false-positive/negative rates, other viewports, and monetary cost were NOT MEASURED; model output remains candidate evidence and does not replace the E1 or M1 Oracle.
+- `npm audit --json` reported 16 HIGH and 0 CRITICAL advisories after adding Midscene. `npm audit fix --dry-run --json` offered no in-place compatible fix and suggested downgrading Midscene to 1.12.5. Follow-up `npm explain` commands showed all flagged copies are rooted in repository dev dependency `@midscene/web@1.18.3`; the `ws` advisory is for the nested 8.21.3 copy under `socket.io-client`, while a separate 8.23.1 copy is installed. A read-only source inventory found imports only in the P4 visual specs/reporter configs, not under `demos/`. A follow-up read-only review of the official `v1.19.0` manifests and workspace lock found the same affected `basic-ftp@5.3.1`, `extract-zip@2.0.1`, nested `ws@8.21.3`, and `zod@3.25.76`; `@midscene/web@1.19.0` now declares direct `ws@^8.22.1`, but its workspace lock still resolves the separate `engine.io-client` copy to 8.21.3, and Midscene packages still declare `zod@^3.25.1`. The already-recorded published-package audit for 1.19.0 still reports 16 HIGH and 0 CRITICAL. This narrows dependency and source scope but does not establish exploitability or runtime reachability. No audit fix or overrides were applied. See the [dependency, source-scope, and range record](../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json).
 - The screenshots left the machine for model inference, so this was not air-gapped. P5/Agent execution remains outside this trial.
 
 ## Next gate
 
-The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #4 was merged; its PR and post-merge `project-quality-gates` runs passed. The corrected capture path first returned HTTP 400 while the SIWC access credential was expired. After reauthorization, one Playwright run passed and the screenshot assertion returned true. This supports the stale-credential hypothesis, though the provider did not state the cause directly. Cross-case visual sampling, accuracy, and telemetry remain NOT RUN or UNVERIFIED.
+The original approved sample and its post-P4 deterministic `npm test` are complete: typecheck, 29 unit tests, and 36 E1/M1/S1 Playwright tests passed; see the [post-P4 baseline](../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json). PR #4 was merged; its PR and post-merge `project-quality-gates` runs passed. The corrected E1 capture path first returned HTTP 400 while the SIWC access credential was expired. After reauthorization, one E1 Playwright run passed; the same command's failure and retest support the stale-credential hypothesis, though the provider did not state the cause directly. One M1-R02 visual sample has since passed, with its authorization result independently confirmed by the M1 Oracle. Full M1 evaluation, cross-case accuracy, and telemetry remain NOT RUN or UNVERIFIED.
 
 Official references: [Playwright Test + ChatGPT subscription setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt), [Midscene ChatGPT subscription setup](https://www.midscenejs.com/chatgpt-subscription.html), [model connectivity troubleshooting](https://www.midscenejs.com/model-config), [data privacy and transmission](https://www.midscenejs.com/data-privacy), and [screenshot and DOM data](https://www.midscenejs.com/faq).
