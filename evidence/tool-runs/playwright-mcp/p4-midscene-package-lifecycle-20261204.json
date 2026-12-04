@@ -248,6 +248,82 @@
         "The presence of a dev-only root dependency narrows the affected dependency scope but does not by itself prove the vulnerable code cannot run during development."
       ]
     },
+    "source_usage_scope": {
+      "source_ref": "5b1b4a95499a25f73b3ed6cb9a8bfe581ffc16ae",
+      "command": "rg -n --glob '!*.md' --glob '!package-lock.json' --glob '!**/archive/**' --glob '!node_modules/**' --glob '!evidence/**' '@midscene/web|@midscene/' .",
+      "exit_code": 0,
+      "references": [
+        "package.json:31 (devDependency)",
+        "playwright.p4.config.ts:14 (reporter)",
+        "playwright.p4.m1.config.ts:14 (reporter)",
+        "tests/p4/e1-visual.spec.ts:4 (fixture import)",
+        "tests/p4/m1-r02-visual.spec.ts:4 (fixture import)"
+      ],
+      "finding": "The source/config search found Midscene references only in the package manifest and P4 visual tests/configuration; no matching import was found under demos/.",
+      "limitations": [
+        "Static reference search only; it does not establish whether vulnerable package code is reachable when P4 tests or reporter setup execute.",
+        "This is a repository-use-scope note, not a full security audit or a vulnerability finding."
+      ]
+    },
+    "range_compatibility_review": {
+      "source_ref": "5b1b4a95499a25f73b3ed6cb9a8bfe581ffc16ae",
+      "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+      "environment": { "node": "v26.14.0", "npm": "11.21.3" },
+      "command": "python3 - <<'PY'\nimport json\np=json.load(open('package-lock.json'))['packages']\nchecks=[('node_modules/get-uri','basic-ftp'),('node_modules/@puppeteer/browsers','extract-zip'),('node_modules/engine.io-client','ws'),('node_modules/@midscene/web','zod'),('node_modules/@midscene/core','zod'),('node_modules/@midscene/shared','zod'),('node_modules/chromium-bidi','zod')]\nfor parent,dep in checks:\n    m=p[parent]\n    print(f'{parent}@{m.get(\"version\")} {dep}={m.get(\"dependencies\",{}).get(dep)}')\nPY",
+      "exit_code": 0,
+      "semver_check": {
+        "command": "node -e 'const semver=require(\"semver\"); for (const [range,version] of [[\"^5.0.2\",\"6.2.4\"],[\"~8.21.0\",\"8.23.0\"],[\"^3.25.1\",\"4.6.6\"],[\"^3.24.1\",\"4.6.6\"]]) console.log(`${range} -> ${version}: ${semver.satisfies(version,range)}`)'",
+        "exit_code": 0,
+        "results": [
+          { "range": "^5.0.2", "candidate": "6.2.4", "satisfies": false },
+          { "range": "~8.21.0", "candidate": "8.23.0", "satisfies": false },
+          { "range": "^3.25.1", "candidate": "4.6.6", "satisfies": false },
+          { "range": "^3.24.1", "candidate": "4.6.6", "satisfies": false }
+        ]
+      },
+      "declared_ranges_and_advisory_fixes": [
+        {
+          "package": "basic-ftp@5.3.1",
+          "parent": "get-uri@6.0.5",
+          "declared_range": "^5.0.2",
+          "patched_version_for_all_listed_advisories": "6.2.4",
+          "fits_declared_range": false
+        },
+        {
+          "package": "extract-zip@2.0.1",
+          "parent": "@puppeteer/browsers@2.13.2",
+          "declared_range": "^2.0.1",
+          "patched_version": null,
+          "fits_declared_range": null
+        },
+        {
+          "package": "ws@8.21.3",
+          "parent": "engine.io-client@6.6.8",
+          "declared_range": "~8.21.0",
+          "patched_version": "8.23.0",
+          "fits_declared_range": false
+        },
+        {
+          "package": "zod@3.25.76",
+          "parents": ["@midscene/web@1.18.3", "@midscene/core@1.18.3", "@midscene/shared@1.18.3"],
+          "declared_range": "^3.25.1",
+          "patched_version": "4.6.6",
+          "fits_declared_range": false
+        },
+        {
+          "package": "zod@3.25.76",
+          "parent": "chromium-bidi@14.0.0",
+          "declared_range": "^3.24.1",
+          "patched_version": "4.6.6",
+          "fits_declared_range": false
+        }
+      ],
+      "conclusion": "The patched versions listed by the advisories do not fit the current declared ranges for basic-ftp, ws, or zod; extract-zip has no patched version listed. A fix would require compatible upstream dependency updates or a separately tested override. No dependency or override change was made.",
+      "limitations": [
+        "This compares the current lockfile's declared ranges with the patched versions already recorded in the audit; it does not search for later upstream releases.",
+        "No upgrade, override, or runtime compatibility check was performed."
+      ]
+    },
     "fix_applied": false,
     "limitations": [
       "This audit covers the repository's locked dependency tree; @midscene/web is a development dependency, not a production dependency.",
