@@ -1,5 +1,15 @@
 # ai-ui-automation-explore 项目 Roadmap 与 MVP
 
+## 当前进度快照（2026-12-04）
+
+- **P2 Demo：** E1、M1、S1 已批准的规则均有本机合成实现与通过记录；详细结果见 [E1 生命周期评审](../reviews/P2-E1-R04-review.md)、[M1 实现评审](../reviews/P2-M1-review.md) 和 [S1 实现评审](../reviews/P2-S1-review.md)。M1 与 S1 各覆盖五条规则；S1 的 101 请求检查仅代表单进程内存服务，不是生产级并发或负载证明。
+- **P3 基线：** P4 Midscene 实验后完整 `npm test` 通过：typecheck、29 项 unit、36 项 Playwright；Run ID、Seed 和结果哈希见[基线证据](../../evidence/tool-runs/playwright-mcp/p3-baseline-after-p4-20261203.json)。
+- **P4 Midscene：** 已完成 E1 窄屏截图 4 次（最初 3 次与重新授权后的 1 次复测）及一次 M1-R02 视觉切片，业务状态分别由独立 Oracle 核对。此项走 Midscene SDK 路线，不是 Playwright MCP 的视觉评估；[P4 评审](../../reports/P4_B_REVIEW.zh-CN.md)与[运行记录索引](../../evidence/README.md)列出范围和限制。文章仍为 `draft / unverified`。
+- **依赖风险：** 仓库审计记录 16 项 HIGH、0 项 CRITICAL。官方 v1.19.0 源码锁仍解析出多项受公告影响的依赖；该记录没有确认漏洞代码可达或可利用，也没有应用 override。[依赖核查](../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+- **当前交付：** PR #6 目标为 `main`，截至本快照仍开放、尚未合并；head `3ebac41` 的两个 Actions workflow 共 4 个 `validate` / `playwright` checks 均通过。
+
+**尚未完成：** P4 跨工具对照、其他案例/视口准确率与成本评估、Midscene 1.19.0 Demo 路由 E2E、AI Quick Start 的模型动作/断言，以及遥测和其他进程外发流量核验均为 `NOT RUN` 或 `UNVERIFIED`。后续任何模型或 Provider 调用都需单独授权；未授权前只推进可用现有证据完成的本地文档与静态核对。
+
 | 阶段 | 实施内容 | 验收条件 |
 |---|---|---|
 | P0 | 仓库体检、工具/许可证/遥测核验、Demo 业务假设审查 | 人工批准 readiness、风险登记和版本锁定计划 |
