@@ -6,6 +6,8 @@
 
 2026-12-04 在干净临时目录完成 Midscene 1.18.3 / Playwright Test 1.65.1 fixture-only 安装 smoke：Chromium 设置命令退出 0；本地 DOM-only Playwright 测试导入 `PlaywrightAiFixture()` 并通过，生成截图。该记录没有调用模型或 Provider，也没有完成 Quick Start 的 AI 步骤。见[脱敏记录](tool-runs/playwright-mcp/p4-midscene-quickstart-20261204.json)和[截图](tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png)。
 
+2026-12-04 在同一个独立临时项目记录了 `@midscene/web` 从 1.18.3 升级至 1.19.0、fixture/reporter 模块导入、卸载及 manifest 清理；5 条记录命令退出码均为 0。安装时 npm 报告 16 项 HIGH advisory，未逐项分析；卸载后仅剩 5 个依赖，其 audit 报告 0 项漏洞。此项不包含 1.19.0 浏览器 E2E 或模型调用。见[脱敏生命周期记录](tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+
 评审修复后的第一轮 E1 复核没有得到视觉判断：模型端返回 HTTP 400，Midscene 自动重试一次，实际发出两次请求；独立 Oracle 确认 9,900 分报价、优惠券可用、订单为 0。见[失败记录](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203.json)及其[视口参考图](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-model-input-reference.png)和[全页上下文图](tool-runs/playwright-mcp/p4-e1-visual-fixcheck-20261203-full-page-context.png)。
 
 获批的第二轮复核实际执行了修正后的截图路径：Midscene 报告包含当前 390×844 视口帧，DOM 未发送；Provider 返回 HTTP 400 并自动重试一次，共两次请求，没有视觉判断。推理前报价为 9,900 分、优惠 0 分、应付 9,900 分，优惠券可用、订单 0；推理后仍为优惠券可用、订单 0。响应带 `x-openai-authorization-error: 400`，但没有指出原因。脱敏离线核对发现运行时 SIWC 访问凭证已过期；锁定版 Midscene 1.18.3 只对 HTTP 401 `token_expired` 触发刷新，因此授权过期是最可能原因，但未被 Provider 正文独立确认。凭证值未入库。见[运行记录](tool-runs/playwright-mcp/p4-e1-visual-corrected-20261203.json)、[模型输入 JPEG](tool-runs/playwright-mcp/p4-e1-visual-corrected-model-input-20261203.jpg)、[推理前视口 PNG](tool-runs/playwright-mcp/p4-e1-visual-corrected-viewport-20261203.png)和未发送的[全页上下文图](tool-runs/playwright-mcp/p4-e1-visual-corrected-full-page-20261203.png)。

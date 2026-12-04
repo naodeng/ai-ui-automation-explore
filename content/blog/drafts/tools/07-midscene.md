@@ -32,12 +32,12 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **能力边界：** 视觉模型可能误判，不能独立证明服务端鉴权状态。
 - 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
 
-## 3. 版本、许可与运行环境（部分核验，2026-12-03）
-- 官方 Releases 页面当前标为最新的是 `v1.19.0`；本文这轮实际运行固定在 `@midscene/web@1.18.3` 与 `@midscene/cli@1.18.3`，不能把较新的 Release 写成已实测版本。
+## 3. 版本、许可与运行环境（部分核验，2026-12-04）
+- 官方 Releases 页面核验到最新版本为 `v1.19.0`。视觉试验和 DOM-only fixture smoke 使用 `@midscene/web@1.18.3`；另在临时项目从 1.18.3 升级到 1.19.0，核对 fixture/reporter 导入后卸载。该包生命周期检查没有运行 1.19.0 浏览器 E2E 或模型动作，不能表述为 1.19.0 端到端实测。
 - 官方仓库 LICENSE 与已安装包元数据均声明 MIT。
-- 官方 Playwright + ChatGPT 订阅入门页列出的 Node.js 范围是 `^20.19.0 || ^22.12.0 || >=24.0.0`。本机复现使用 Node.js `26.13.1`、npm `11.20.0`、Playwright Test `1.65.1`，满足此版本要求。
+- 官方 Playwright + ChatGPT 订阅入门页列出的 Node.js 范围是 `^20.19.0 || ^22.12.0 || >=24.0.0`。视觉试验环境为 Node.js `26.13.1`、npm `11.20.0`、Playwright Test `1.65.1`；临时包生命周期检查环境为 Node.js `26.14.0`、npm `11.21.3`。
 - 本地 SIWC 登录使用官方 CLI 路径：`pnpm dlx -y @midscene/cli@1.18.3 model siwc login --no-open`；需人工完成网页登录。命令输出中的访问凭证已过滤丢弃，没有写入仓库。
-- **NOT RUN：** 干净环境安装、卸载、升级、Codex Desktop 集成、独立 Profile/Session 检查、Linux/Windows 差异及完整故障排查流程。Node 兼容声明不等于这些平台的实测结果。
+- **NOT RUN：** 使用 1.19.0 执行浏览器 E2E 或模型调用、Codex Desktop 集成、独立 Profile/Session 检查、Linux/Windows 差异及完整故障排查流程。Node 兼容声明不等于这些平台的实测结果。
 
 > 版本依据：[官方 Releases](https://github.com/web-infra-dev/midscene/releases)、[官方 LICENSE](https://github.com/web-infra-dev/midscene/blob/main/LICENSE)、[Playwright Test 入门文档](https://www.midscenejs.com/get-started/web-sdk-chatgpt)。
 
@@ -62,6 +62,12 @@ npx playwright test e2e/fixture-smoke.spec.ts
 安装命令退出码均为 0；本地 fixture smoke 1 项通过。测试用 `PlaywrightAiFixture()` 和官方 reporter 配置打开 `page.setContent()` 中的合成 HTML，检查标题与说明文字，并保存一张本机截图。最初在沙箱中的 Chromium 启动因 macOS Mach port 权限错误失败；按仓库 `AGENTS.md` 的 E2E 规则，对准确的 Playwright 命令执行了一次沙箱外重试，随后通过。没有调用 Midscene AI 方法、模型登录或 Provider 请求；也没有生成 Midscene AI 步骤报告。npm 安装报告 16 项 HIGH advisory，未运行自动修复。
 
 可复核[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-20261204.json)和[本地 smoke 截图](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png)。该结果证明干净安装、fixture 导入和本地 Playwright 执行路径可用，不代表官方 Quick Start 的模型动作与断言已复现；完整 Quick Start 仍 `NOT RUN`。
+
+### v1.19.0 包生命周期检查（2026-12-04，部分验证）
+
+官方 [Releases 页面](https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0)将 `v1.19.0` 标为最新版本。随后在独立临时项目 `/private/tmp/midscene-quickstart.9QOrdx` 从 `@midscene/web@1.18.3` 升级到 `1.19.0`，成功导入 `PlaywrightAiFixture` 与 Midscene reporter，再卸载 Midscene；Playwright Test 与 dotenv 仍保留。升级安装命令退出码为 0，导入检查、卸载、`npm ls --depth=0` 和 package manifest 检查均退出码为 0。完整步骤见[脱敏生命周期记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-package-lifecycle-20261204.json)。
+
+这只核对了 npm 包升级/卸载、模块解析与 manifest 清理，没有在 `1.19.0` 运行浏览器 E2E，也没有登录模型、推理或向 Provider 发请求；因此完整 AI Quick Start 仍 `NOT RUN`。升级安装时 npm 报告 16 项 HIGH advisory；卸载后对剩余 5 个包的 audit 报告 0 项漏洞。此轮没有逐项分析 advisory，不能据此归因到 Midscene 或判断其影响。
 
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 

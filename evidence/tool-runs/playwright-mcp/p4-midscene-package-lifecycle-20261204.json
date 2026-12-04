@@ -1,0 +1,64 @@
+{
+  "schema_version": "p4-midscene-package-lifecycle/v1",
+  "experiment_run_id": "p4-midscene-lifecycle-20261204-01",
+  "case_id": "N/A",
+  "business_run_id": "N/A",
+  "official_release": {
+    "tag": "v1.19.0",
+    "url": "https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0",
+    "checked_at": "2026-12-04",
+    "status": "Latest on official Releases page"
+  },
+  "temporary_project": "/private/tmp/midscene-quickstart.9QOrdx",
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "playwright_test": "1.65.1",
+    "dotenv": "18.0.10"
+  },
+  "initial_state": {
+    "@midscene/web": "1.18.3",
+    "install_evidence": "p4-midscene-quickstart-20261204.json"
+  },
+  "steps": [
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "exit_code": 0,
+      "result": "Changed 4 packages; npm reported 16 HIGH advisories; no audit fix applied",
+      "verified_version": "1.19.0"
+    },
+    {
+      "command": "node --input-type=module -e 'import { test as base } from \"@playwright/test\"; import { PlaywrightAiFixture } from \"@midscene/web/playwright\"; await import(\"@midscene/web/playwright-reporter\"); const test=base.extend(PlaywrightAiFixture()); if(typeof test!==\"function\") process.exit(1); console.log(\"PASS fixture and reporter imports\", typeof PlaywrightAiFixture);'",
+      "exit_code": 0,
+      "result": "PlaywrightAiFixture and Midscene reporter resolved; fixture registration created"
+    },
+    {
+      "command": "npm uninstall @midscene/web",
+      "exit_code": 0,
+      "result": "Removed 278 packages; audit of the 5 remaining packages reported 0 vulnerabilities"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "Only @playwright/test@1.65.1 and dotenv@18.0.10 remain"
+    },
+    {
+      "command": "npm pkg get devDependencies.@midscene/web devDependencies.@playwright/test devDependencies.dotenv",
+      "exit_code": 0,
+      "result": "Midscene is absent from package.json; Playwright Test and dotenv remain"
+    }
+  ],
+  "scope": {
+    "browser_e2e_after_upgrade": "NOT RUN",
+    "model_login": "NOT RUN",
+    "model_inference": "NOT RUN",
+    "provider_requests": 0,
+    "limitations": [
+      "This verifies npm package upgrade/removal, fixture/reporter module resolution, and manifest cleanup only.",
+      "No browser E2E or model operation was run against v1.19.0.",
+      "The npm audit summary with 16 HIGH advisories was not expanded into individual advisory analysis in this run."
+    ]
+  }
+}
