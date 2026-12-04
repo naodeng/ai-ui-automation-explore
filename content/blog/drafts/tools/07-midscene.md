@@ -46,7 +46,22 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 - **When**：使用 `Midscene.js` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
 - **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
 - 下方 P4 是已复现的窄屏截图断言切片，不等于干净环境安装或通用 Quick Start。
-- 待补：干净环境安装步骤、M1 主案例操作流程、完整预期输出和失败排查图。
+- 2026-12-04 已在独立临时目录复现固定版本依赖安装、PlaywrightAiFixture 导入、Midscene reporter 配置及本地 DOM-only smoke；完整 AI Quick Start 仍 `NOT RUN`，因为未登录模型或调用 `aiAct`/`aiAssert`。
+- 待补：模型步骤的获批运行、M1 主案例完整操作流程、完整预期输出和失败排查图。
+
+### 干净目录安装与 fixture smoke（2026-12-04，部分验证）
+
+核对了[官方 Playwright Test + ChatGPT subscription 入门页](https://www.midscenejs.com/get-started/web-sdk-chatgpt)，并在 `/private/tmp` 新建临时 npm 项目。环境为 Node.js `26.14.0`、npm `11.21.3`、`@midscene/web@1.18.3`、`@playwright/test@1.65.1`、`dotenv@18.0.10`。依赖安装命令为：
+
+```sh
+npm install --save-dev @playwright/test@1.65.1 @midscene/web@1.18.3 dotenv
+npx playwright install chromium
+npx playwright test e2e/fixture-smoke.spec.ts
+```
+
+安装命令退出码均为 0；本地 fixture smoke 1 项通过。测试用 `PlaywrightAiFixture()` 和官方 reporter 配置打开 `page.setContent()` 中的合成 HTML，检查标题与说明文字，并保存一张本机截图。最初在沙箱中的 Chromium 启动因 macOS Mach port 权限错误失败；按仓库 `AGENTS.md` 的 E2E 规则，对准确的 Playwright 命令执行了一次沙箱外重试，随后通过。没有调用 Midscene AI 方法、模型登录或 Provider 请求；也没有生成 Midscene AI 步骤报告。npm 安装报告 16 项 HIGH advisory，未运行自动修复。
+
+可复核[脱敏运行记录](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-20261204.json)和[本地 smoke 截图](../../../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png)。该结果证明干净安装、fixture 导入和本地 Playwright 执行路径可用，不代表官方 Quick Start 的模型动作与断言已复现；完整 Quick Start 仍 `NOT RUN`。
 
 ### 本机 P4 视觉试验：E1 窄屏券门槛（2026-12-03）
 

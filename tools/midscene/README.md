@@ -16,6 +16,7 @@
 
 ## Executed slice
 
+- A clean temporary project installed pinned `@midscene/web@1.18.3`, `@playwright/test@1.65.1`, and `dotenv@18.0.10`; Chromium setup returned 0. A local DOM-only Playwright smoke imported `PlaywrightAiFixture()` and the Midscene reporter, passed one test, and saved a screenshot. No AI method, sign-in, provider request, or Midscene AI report was used. See the [sanitized record](../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-20261204.json) and [screenshot](../../evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png).
 - Synthetic E1, rule E1-R01, 99-unit C20 threshold, at a 390×844 viewport. The initial three screenshot-only assertions returned true; a separately authorized, reauthorized single retest also passed.
 - The corrected path excluded DOM and sent the current viewport image to the configured ChatGPT service. Before reauthorization, two corrected-path attempts returned HTTP 400. The later pass is consistent with an expired SIWC credential being involved, but the provider did not confirm the cause.
 - The independent E1 Oracle checked subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, and zero orders. No real or sandbox order was created.
@@ -24,7 +25,7 @@
 
 ## Remaining work
 
-- **Partially run:** one M1-R02 visual slice. The full M1 primary-case assessment, clean-install Quick Start, complete install/upgrade/uninstall path, and cross-case and cross-viewport evaluation remain **NOT RUN**.
+- **Partially run:** one M1-R02 visual slice and a clean-install fixture-only smoke. The full M1 primary-case assessment and AI Quick Start (sign-in plus model action/assertion), complete install/upgrade/uninstall path, and cross-case and cross-viewport evaluation remain **NOT RUN**.
 - Accuracy, false-positive/negative rates, monetary cost, telemetry, and other process network traffic remain unmeasured or unverified. The model output is candidate evidence and does not replace the business Oracle.
 - No further model run is authorized by this record. Keep the article `draft / unverified` until the missing evidence and technical, QA, and editorial reviews are complete.
 
