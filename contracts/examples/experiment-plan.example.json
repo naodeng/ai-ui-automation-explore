@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-01",
+  "research_question": "Can generated tests cover the E1 threshold?",
+  "hypothesis": "A generated candidate may cover both boundary values.",
+  "task_endpoint": "A reviewed test that verifies both quotes against the Oracle.",
+  "success_criteria": [
+    "99 and 100 assertions match the independent quote"
+  ],
+  "case_id": "E1",
+  "rule_ids": [
+    "E1-R01"
+  ],
+  "sample_ids": [
+    "E1-F01"
+  ],
+  "layers": [
+    "business"
+  ],
+  "seed_id": "e1-threshold",
+  "contract_version": "1.0-demo",
+  "app_commit": null,
+  "workspace_state": "unrecorded",
+  "source_sha256": null,
+  "clock": "2026-11-23T10:00:00Z",
+  "browser_version": null,
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "zoom": 1
+  },
+  "groups": [
+    {
+      "group_id": "human",
+      "track": "human",
+      "tool": "manual",
+      "tool_version": null,
+      "model_version": null,
+      "prompt_ref": null,
+      "allowed_paths": [
+        "/cart",
+        "/checkout",
+        "/orders"
+      ],
+      "allowed_actions": [
+        "navigate",
+        "read",
+        "interact"
+      ]
+    }
+  ],
+  "preflight_runs": 1,
+  "formal_repetitions": 3,
+  "retry_policy": {
+    "max_retries": 1,
+    "allowed_error_kinds": [
+      "environment"
+    ]
+  },
+  "exclusion_conditions": [
+    "invalid_fixture",
+    "oracle_unavailable"
+  ],
+  "data_flow": "Local synthetic data only.",
+  "budget": {
+    "max_model_calls": 0,
+    "max_actions": 30,
+    "max_writes": 0,
+    "max_seconds": 300,
+    "max_cost_usd": null
+  },
+  "approval": {
+    "status": "pending",
+    "reference": null,
+    "reviewer": null,
+    "approved_at": null,
+    "content_sha256": null
+  }
+}

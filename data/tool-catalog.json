@@ -57,7 +57,7 @@
     "limits": "工具负责浏览器动作，不能替代业务断言或负载压测",
     "article": "content/blog/drafts/tools/04-agent-browser.md",
     "prompt": "prompts/blog/tools/04-agent-browser.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 5,
@@ -87,7 +87,7 @@
     "limits": "依赖 ego lite 应用和本机 Host；共享真实登录态可能扩大权限风险",
     "article": "content/blog/drafts/tools/06-ego-lite.md",
     "prompt": "prompts/blog/tools/06-ego-lite.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 7,
@@ -117,7 +117,7 @@
     "limits": "Healer 可能把真缺陷误判为测试失效，须有人审查",
     "article": "content/blog/drafts/tools/08-playwright-test-agents.md",
     "prompt": "prompts/blog/tools/08-playwright-test-agents.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 9,
@@ -132,7 +132,7 @@
     "limits": "主要用于 Chrome 诊断，不是多引擎 UI 回归框架",
     "article": "content/blog/drafts/tools/09-chrome-devtools-mcp.md",
     "prompt": "prompts/blog/tools/09-chrome-devtools-mcp.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 10,
@@ -147,7 +147,7 @@
     "limits": "API 在不同大版本之间变化明显，代码必须绑定已核验版本",
     "article": "content/blog/drafts/tools/10-stagehand.md",
     "prompt": "prompts/blog/tools/10-stagehand.md",
-    "status": "outline"
+    "status": "draft"
   },
   {
     "id": 11,

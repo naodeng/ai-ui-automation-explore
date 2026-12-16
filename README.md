@@ -4,10 +4,10 @@
 
 **Project:** `ai-ui-automation-explore` · **Proposed owner:** `AI-Native-QA-Lab`
 
-**Status:** E1 verified; M1 R01–R05 covered locally (R03 expiry is fixture-only); S1 R01–R05 covered, including a bounded 101-request single-process concurrency regression; comparative tool experiments **NOT RUN**
+**Status:** E1 verified; M1 R01–R05 covered locally (R03 expiry is fixture-only); S1 R01–R05 covered, including a bounded 101-request single-process concurrency regression; limited Midscene screenshot samples ran (four E1 results and one M1-R02 result); cross-tool comparative experiments **NOT RUN**
 **Approach:** Local-first · TDD · Evidence-driven QA · Bilingual engineering documents
 
-This repository explores and evaluates AI-powered browser tools for **maintainable Web UI automation testing**. Exploratory testing is important, but not the sole goal. The project includes reproducible synthetic business scenarios, tool experiments, automation baselines, evidence contracts, Codex prompts, and **co-located blog drafts**.
+This repository studies how AI can help QA teams analyze, create, execute, verify, maintain, and diagnose Web UI automation. It uses reproducible synthetic business scenarios, a deterministic Playwright baseline, tool-specific experiments, independent business oracles, traceable evidence, and **co-located blog drafts**. The research measures quality, stability, human effort, cost, and safety so tool use is grounded in repeatable results.
 
 ## Main scenarios
 
@@ -23,7 +23,7 @@ All case rules in [`contracts/cases/`](contracts/cases/) are synthetic. The expl
 
 - [Repository onboarding](00_START_HERE.md), [roadmap](docs/project/ROADMAP.zh-CN.md), [repository boundaries](docs/architecture/REPOSITORY_BOUNDARIES.zh-CN.md)
 - [24 tools](data/tool-catalog.json) with individual research entries in [`tools/`](tools/)
-- **20 tool-article outlines, four unverified drafts (Playwright Test, Playwright CLI, Playwright MCP, and Midscene), and four longer unverified drafts** in [`content/blog/drafts/`](content/blog/drafts/README.md)
+- **15 tool-article outlines, nine unverified drafts, and four longer unverified drafts** in [`content/blog/drafts/`](content/blog/drafts/README.md). The current tool-article states are read from each article's frontmatter and synchronized with the catalog.
 - [Article index and editorial gates](content/blog/editorial/02-全工具目录.md)
 - [Lab TDD / exploration plans](docs/lab/) and [Codex prompts](prompts/)
 - [P0 readiness report](docs/reviews/P0-readiness-report.md)
@@ -36,10 +36,14 @@ All case rules in [`contracts/cases/`](contracts/cases/) are synthetic. The expl
 - [P2 M1 implementation review](docs/reviews/P2-M1-review.md)
 - [S1 flash-sale demo](demos/flash-sale/README.md)
 - [P2 S1 implementation review](docs/reviews/P2-S1-review.md)
-- [GitHub Actions quality gates](.github/workflows/static-checks.yml): Python checks and the complete E1/M1/S1 Playwright suite; per-case reports, failure traces, and synthetic Run evidence are uploaded for 14 days.
+- [GitHub Actions quality gates](.github/workflows/static-checks.yml): Python checks and the complete E1/M1/S1 Playwright suite. Only validated run metadata is uploaded for 14 days; raw traces and screenshots stay in the runner.
 - Every E1/M1/S1 Playwright test emits its own schema-shaped Run Manifest and SHA-256 Evidence Index under `test-results/p3-evidence/`, with captured local request IDs, business Run IDs, Oracle responses, test output, and available failure attachments.
 - [P3-A deterministic Playwright review](reports/P3_A_REVIEW.md): current case coverage, Run IDs, evidence, and remaining gaps.
-- [P4-B visual dry-run review](reports/P4_B_REVIEW.md): local mock of the Oracle review gate; no model or screenshot upload was used.
+- [P3-B engineering review](reports/P3_B_REVIEW.zh-CN.md) and [rule traceability](docs/quality/CASE_TRACEABILITY.zh-CN.md).
+- [Experiment protocol](docs/evaluation/EXPERIMENT_PROTOCOL.zh-CN.md), [metrics](docs/evaluation/METRICS.zh-CN.md), [offline reporting](reports/experiments/README.zh-CN.md), and [P4 study designs](docs/evaluation/P4_STUDY_DESIGNS.zh-CN.md). The report tool checks local inputs and produces metrics, a budget summary, Markdown and CSV.
+- [EXP-01 task packets and deterministic controls](experiments/exp-01-test-generation/README.md) prepare the test-generation study. Human and model groups await approval and execution.
+- [EXP-02 isolated maintenance controls](experiments/exp-02-test-maintenance/README.md) cover local business faults and E1 UI variants. Repair studies remain unexecuted.
+- [P4-B visual experiment review](reports/P4_B_REVIEW.md): local Oracle-gate mock plus limited Midscene E1 and M1-R02 screenshot samples; no cross-tool comparison or accuracy estimate.
 - [Optional OrbStack host-isolation experiment](scripts/orbstack/README.md): not required for URL-driven browser testing; Agent **NOT RUN**.
 - [Static package check](scripts/validate_project.py) and [baseline tests](tests/)
 - [Two preserved earlier source packages](archive/) — historical, read-only
@@ -56,4 +60,4 @@ All case rules in [`contracts/cases/`](contracts/cases/) are synthetic. The expl
 
 ## Current limitations
 
-This workspace has a configured `origin` and a local `develop` branch; the imported v1.0 package itself did not create or verify that remote. The original v1.0 package contained project documentation and plans, not runnable business demos; the E1, M1, and S1 implementations described here are subsequent workspace work. They use synthetic in-memory data and local Playwright tests. M1's coupon expiry is a fixed synthetic fixture value, not a real membership policy. S1's 101-request regression covers one local Node process only; it does not prove cross-process/database concurrency or load behavior. Queue semantics and consistency SLA remain undefined. No production service or AI browser-tool comparison has been run. Do not report benchmark results or real defect discovery based on these demos. Licensing must be decided before adding a public license or copying third-party code.
+This workspace has a configured `origin` and a local `develop` branch; the imported v1.0 package itself did not create or verify that remote. The original v1.0 package contained project documentation and plans, not runnable business demos; the E1, M1, and S1 implementations described here are subsequent workspace work. They use synthetic in-memory data and local Playwright tests. M1's coupon expiry is a fixed synthetic fixture value, not a real membership policy. S1's 101-request regression covers one local Node process only; it does not prove cross-process/database concurrency or load behavior. Queue semantics and consistency SLA remain undefined. No production service has been used. The limited Midscene screenshot samples do not constitute a cross-tool comparison or an accuracy estimate. Do not report benchmark results or real defect discovery based on these demos. Licensing must be decided before adding a public license or copying third-party code.

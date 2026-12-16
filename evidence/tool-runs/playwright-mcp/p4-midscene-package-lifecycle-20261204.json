@@ -1,0 +1,391 @@
+{
+  "schema_version": "p4-midscene-package-lifecycle/v1",
+  "experiment_run_id": "p4-midscene-lifecycle-20261204-01",
+  "case_id": "N/A",
+  "business_run_id": "N/A",
+  "official_release": {
+    "tag": "v1.19.0",
+    "url": "https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0",
+    "checked_at": "2026-12-04",
+    "status": "Latest on official Releases page"
+  },
+  "temporary_project": "/private/tmp/midscene-quickstart.9QOrdx",
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "playwright_test": "1.65.1",
+    "dotenv": "18.0.10"
+  },
+  "initial_state": {
+    "@midscene/web": "1.18.3",
+    "install_evidence": "p4-midscene-quickstart-20261204.json"
+  },
+  "steps": [
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "exit_code": 0,
+      "result": "Changed 4 packages; npm reported 16 HIGH package findings; no audit fix applied",
+      "verified_version": "1.19.0"
+    },
+    {
+      "command": "node --input-type=module -e 'import { test as base } from \"@playwright/test\"; import { PlaywrightAiFixture } from \"@midscene/web/playwright\"; await import(\"@midscene/web/playwright-reporter\"); const test=base.extend(PlaywrightAiFixture()); if(typeof test!==\"function\") process.exit(1); console.log(\"PASS fixture and reporter imports\", typeof PlaywrightAiFixture);'",
+      "exit_code": 0,
+      "result": "PlaywrightAiFixture and Midscene reporter resolved; fixture registration created"
+    },
+    {
+      "command": "npm uninstall @midscene/web",
+      "exit_code": 0,
+      "result": "Removed 278 packages; audit of the 5 remaining packages reported 0 vulnerabilities"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "Only @playwright/test@1.65.1 and dotenv@18.0.10 remain"
+    },
+    {
+      "command": "npm pkg get devDependencies.@midscene/web devDependencies.@playwright/test devDependencies.dotenv",
+      "exit_code": 0,
+      "result": "Midscene is absent from package.json; Playwright Test and dotenv remain"
+    },
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "execution": "default sandbox; retry after DNS failure",
+      "exit_code": 1,
+      "result": "Failed to resolve registry.npmjs.org (ENOTFOUND); no package change was confirmed from this attempt"
+    },
+    {
+      "command": "npm install --save-dev @midscene/web@1.19.0",
+      "execution": "one-time network-enabled retry",
+      "exit_code": 0,
+      "result": "Added 278 packages, changed 1, audited 283 packages; npm reported 16 HIGH findings"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "@midscene/web@1.19.0, @playwright/test@1.65.1, and dotenv@18.0.10"
+    },
+    {
+      "command": "npx playwright test e2e/fixture-smoke.spec.ts",
+      "exit_code": 0,
+      "result": "One DOM-only Playwright fixture test passed in 560 ms using local Chromium; page.setContent() only; no AI method, model login, or provider request",
+      "screenshot": {
+        "path": "p4-midscene-quickstart-v1.19.0-fixture-smoke-20261204.png",
+        "sha256": "d5ee384017b9d6128405eb4b4ea334e81d7ffe7cdee09b111c3dd1d79e6717ea",
+        "dimensions": "1280x720"
+      }
+    },
+    {
+      "command": "npm audit --json",
+      "exit_code": 1,
+      "result": "Audit reported 16 HIGH and 0 CRITICAL package findings; see npm_audit summary"
+    },
+    {
+      "command": "npm audit",
+      "exit_code": 1,
+      "result": "npm recommends npm audit fix --force, which would install @midscene/web@1.12.5 as a breaking change; no fix was applied"
+    },
+    {
+      "command": "npm uninstall @midscene/web --no-audit",
+      "exit_code": 0,
+      "result": "Removed 278 packages; temporary project cleanup completed"
+    },
+    {
+      "command": "npm ls --depth=0",
+      "exit_code": 0,
+      "result": "After cleanup, only @playwright/test@1.65.1 and dotenv@18.0.10 remain"
+    },
+    {
+      "command": "npm pkg get devDependencies.@midscene/web devDependencies.@playwright/test devDependencies.dotenv",
+      "exit_code": 0,
+      "result": "After cleanup, Midscene is absent; Playwright Test and dotenv remain"
+    }
+  ],
+  "npm_audit": {
+    "command": "npm audit --json",
+    "exit_code": 1,
+    "summary": {
+      "total_package_findings": 16,
+      "high": 16,
+      "critical": 0,
+      "distinct_advisories": 7,
+      "affected_transitive_packages": 4
+    },
+    "affected_packages": [
+      {
+        "name": "basic-ftp",
+        "installed_version": "5.3.1",
+        "advisories": [
+          { "id": "GHSA-c475-qrg2-pj4r", "severity": "high", "patched_version": "6.2.1" },
+          { "id": "GHSA-5pm8-86m8-9m6r", "severity": "moderate", "patched_version": "6.2.4" },
+          { "id": "GHSA-r4jh-29pc-gfqr", "severity": "moderate", "patched_version": "6.2.3" }
+        ],
+        "dependency_chain": "@midscene/web -> puppeteer-core -> @puppeteer/browsers -> proxy-agent -> pac-proxy-agent -> get-uri -> basic-ftp"
+      },
+      {
+        "name": "extract-zip",
+        "installed_version": "2.0.1",
+        "advisories": [
+          { "id": "GHSA-jmr9-qjv8-65gv", "severity": "high", "patched_version": null },
+          { "id": "GHSA-7pqw-9j4j-h8q3", "severity": "high", "patched_version": null }
+        ],
+        "dependency_chain": "@midscene/web -> puppeteer-core -> @puppeteer/browsers -> extract-zip"
+      },
+      {
+        "name": "ws",
+        "installed_version": "8.21.3",
+        "advisories": [
+          { "id": "GHSA-37g9-w4hg-h9qr", "severity": "high", "patched_version": "8.23.0" }
+        ],
+        "dependency_chain": "@midscene/web -> socket.io-client -> engine.io-client -> ws"
+      },
+      {
+        "name": "zod",
+        "installed_version": "3.25.76",
+        "advisories": [
+          { "id": "GHSA-mrhx-c7xc-m3w5", "severity": "high", "patched_version": "4.6.6" }
+        ],
+        "dependency_chain": "@midscene/web -> @midscene/core/@midscene/shared and puppeteer-core -> chromium-bidi -> zod"
+      }
+    ],
+    "npm_fix_recommendation": "npm audit fix --force would install @midscene/web@1.12.5 and is marked as a breaking change",
+    "fix_applied": false,
+    "limitations": [
+      "The audit describes the isolated temporary development dependency tree; no vulnerable behavior was exercised or confirmed reachable in the repository application.",
+      "No compatibility review or security fix was attempted because npm's suggested forced change downgrades Midscene and the extract-zip advisories list no patched version."
+    ],
+    "official_advisories": [
+      "https://github.com/advisories/GHSA-c475-qrg2-pj4r",
+      "https://github.com/advisories/GHSA-5pm8-86m8-9m6r",
+      "https://github.com/advisories/GHSA-r4jh-29pc-gfqr",
+      "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+      "https://github.com/advisories/GHSA-7pqw-9j4j-h8q3",
+      "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    ]
+  },
+  "repository_audit": {
+    "source_ref": "04e46ef3fa15e5fce54f4b16ad69535f0c625257",
+    "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+    "environment": {
+      "node": "v26.14.0",
+      "npm": "11.21.3"
+    },
+    "direct_midscene_dependency": {
+      "name": "@midscene/web",
+      "version": "1.18.3",
+      "dependency_type": "devDependency"
+    },
+    "commands": [
+      { "command": "npm audit --json", "exit_code": 1 },
+      {
+        "command": "npm audit",
+        "exit_code": 1,
+        "result": "16 high vulnerabilities; npm recommends npm audit fix --force, which would install @midscene/web@1.12.5 as a breaking change"
+      }
+    ],
+    "summary": {
+      "package_count_reported_by_npm": 303,
+      "high": 16,
+      "critical": 0,
+      "distinct_advisories": 7,
+      "affected_transitive_packages": 4
+    },
+    "same_affected_package_versions_as_temporary_v1_19_tree": true,
+    "affected_packages": [
+      { "name": "basic-ftp", "version": "5.3.1" },
+      { "name": "extract-zip", "version": "2.0.1" },
+      { "name": "ws", "version": "8.21.3" },
+      { "name": "zod", "version": "3.25.76" }
+    ],
+    "dependency_path_analysis": {
+      "source_ref": "444a49122d06dcd09bdc8cbed9de18d9eead93d1",
+      "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+      "environment": { "node": "v26.14.0", "npm": "11.21.3" },
+      "commands": [
+        { "command": "npm explain basic-ftp --json", "exit_code": 0 },
+        { "command": "npm explain extract-zip --json", "exit_code": 0 },
+        { "command": "npm explain ws --json", "exit_code": 0 },
+        { "command": "npm explain zod --json", "exit_code": 0 }
+      ],
+      "root_scope": "Every audited vulnerable package instance is rooted in the repository devDependency @midscene/web@1.18.3. The npm explain output marks transitive dependencies as prod edges within that dev-only subtree; this does not establish application-route reachability or exploitability.",
+      "vulnerable_paths": [
+        {
+          "package": "basic-ftp@5.3.1",
+          "path": "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> @puppeteer/browsers@2.13.2 -> proxy-agent@6.5.0 -> pac-proxy-agent@7.2.0 -> get-uri@6.0.5 -> basic-ftp@5.3.1"
+        },
+        {
+          "package": "extract-zip@2.0.1",
+          "path": "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> @puppeteer/browsers@2.13.2 -> extract-zip@2.0.1"
+        },
+        {
+          "package": "ws@8.21.3",
+          "location": "node_modules/engine.io-client/node_modules/ws",
+          "path": "@midscene/web@1.18.3 -> socket.io-client@4.8.4 -> engine.io-client@6.6.8 -> ws@8.21.3"
+        },
+        {
+          "package": "zod@3.25.76",
+          "paths": [
+            "@midscene/web@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/core@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/core@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/core@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> @midscene/playground@1.18.3 -> @midscene/core@1.18.3 -> @midscene/shared@1.18.3 -> zod@3.25.76",
+            "@midscene/web@1.18.3 -> puppeteer-core@24.43.1 -> chromium-bidi@14.0.0 -> zod@3.25.76"
+          ]
+        }
+      ],
+      "additional_ws_copy": {
+        "package": "ws@8.23.1",
+        "location": "node_modules/ws",
+        "note": "npm explain also reported this separate installed copy; the audit finding is for the nested ws@8.21.3 copy."
+      },
+      "limitations": [
+        "Dependency-tree paths only; package code paths and runtime reachability were not inspected or exercised.",
+        "The presence of a dev-only root dependency narrows the affected dependency scope but does not by itself prove the vulnerable code cannot run during development."
+      ]
+    },
+    "source_usage_scope": {
+      "source_ref": "5b1b4a95499a25f73b3ed6cb9a8bfe581ffc16ae",
+      "command": "rg -n --glob '!*.md' --glob '!package-lock.json' --glob '!**/archive/**' --glob '!node_modules/**' --glob '!evidence/**' '@midscene/web|@midscene/' .",
+      "exit_code": 0,
+      "references": [
+        "package.json:31 (devDependency)",
+        "playwright.p4.config.ts:14 (reporter)",
+        "playwright.p4.m1.config.ts:14 (reporter)",
+        "tests/p4/e1-visual.spec.ts:4 (fixture import)",
+        "tests/p4/m1-r02-visual.spec.ts:4 (fixture import)"
+      ],
+      "finding": "The source/config search found Midscene references only in the package manifest and P4 visual tests/configuration; no matching import was found under demos/.",
+      "limitations": [
+        "Static reference search only; it does not establish whether vulnerable package code is reachable when P4 tests or reporter setup execute.",
+        "This is a repository-use-scope note, not a full security audit or a vulnerability finding."
+      ]
+    },
+    "range_compatibility_review": {
+      "source_ref": "5b1b4a95499a25f73b3ed6cb9a8bfe581ffc16ae",
+      "package_lock_sha256": "3b6f1088f7827ad59681a749837c4c42c5740215d3a7d5f48296c932a770ea64",
+      "environment": { "node": "v26.14.0", "npm": "11.21.3" },
+      "command": "python3 - <<'PY'\nimport json\np=json.load(open('package-lock.json'))['packages']\nchecks=[('node_modules/get-uri','basic-ftp'),('node_modules/@puppeteer/browsers','extract-zip'),('node_modules/engine.io-client','ws'),('node_modules/@midscene/web','zod'),('node_modules/@midscene/core','zod'),('node_modules/@midscene/shared','zod'),('node_modules/chromium-bidi','zod')]\nfor parent,dep in checks:\n    m=p[parent]\n    print(f'{parent}@{m.get(\"version\")} {dep}={m.get(\"dependencies\",{}).get(dep)}')\nPY",
+      "exit_code": 0,
+      "semver_check": {
+        "command": "node -e 'const semver=require(\"semver\"); for (const [range,version] of [[\"^5.0.2\",\"6.2.4\"],[\"~8.21.0\",\"8.23.0\"],[\"^3.25.1\",\"4.6.6\"],[\"^3.24.1\",\"4.6.6\"]]) console.log(`${range} -> ${version}: ${semver.satisfies(version,range)}`)'",
+        "exit_code": 0,
+        "results": [
+          { "range": "^5.0.2", "candidate": "6.2.4", "satisfies": false },
+          { "range": "~8.21.0", "candidate": "8.23.0", "satisfies": false },
+          { "range": "^3.25.1", "candidate": "4.6.6", "satisfies": false },
+          { "range": "^3.24.1", "candidate": "4.6.6", "satisfies": false }
+        ]
+      },
+      "latest_upstream_review": {
+        "checked_at": "2026-12-04",
+        "tag": "v1.19.0",
+        "sources": [
+          {
+            "path": "packages/web-integration/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/web-integration/package.json",
+            "blob_sha": "d815e40781f1b78f62b99620467cf69ce3851bdc",
+            "version": "1.19.0",
+            "dependencies": { "ws": "^8.22.1", "zod": "^3.25.1" }
+          },
+          {
+            "path": "packages/core/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/core/package.json",
+            "blob_sha": "ecce4380146bdbc6a57333f55359ca9ee261d9e5",
+            "dependencies": { "zod": "^3.25.1" }
+          },
+          {
+            "path": "packages/shared/package.json",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/packages/shared/package.json",
+            "blob_sha": "954a2e55c219e324bf9bc086e949e379e35be060",
+            "dependencies": { "zod": "^3.25.1" }
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "url": "https://github.com/web-infra-dev/midscene/blob/v1.19.0/pnpm-lock.yaml",
+            "blob_sha": "2f3fad942b385ef083ca3f79e4ea7bc2b964b315",
+            "resolved_packages": {
+              "basic-ftp": "5.3.1",
+              "extract-zip": "2.0.1",
+              "get-uri": "6.0.5",
+              "engine.io-client": "6.6.7",
+              "engine_io_client_ws": "8.21.3",
+              "midscene_web_ws": "8.22.1",
+              "zod": "3.25.76"
+            }
+          }
+        ],
+        "method": "Read-only inspection of official GitHub tag manifests and lockfile; no package install, audit, build, test, or model request was run for this follow-up.",
+        "finding": "The official v1.19.0 workspace lock still contains basic-ftp@5.3.1, extract-zip@2.0.1, a nested engine.io-client@6.6.7 -> ws@8.21.3, and zod@3.25.76. The @midscene/web manifest declares ws ^8.22.1 and its lock resolves that direct copy to 8.22.1, while the vulnerable nested copy remains; the web, core, and shared manifests still declare zod ^3.25.1. The separate published-package audit already recorded for @midscene/web@1.19.0 reports the same 16 HIGH findings and 0 CRITICAL findings.",
+        "limitations": [
+          "The upstream pnpm workspace lock covers the Midscene monorepo and is not itself the published npm package lock; published-package audit results are recorded separately above.",
+          "This static metadata check does not establish vulnerable-code reachability or exploitability."
+        ]
+      },
+      "declared_ranges_and_advisory_fixes": [
+        {
+          "package": "basic-ftp@5.3.1",
+          "parent": "get-uri@6.0.5",
+          "declared_range": "^5.0.2",
+          "patched_version_for_all_listed_advisories": "6.2.4",
+          "fits_declared_range": false
+        },
+        {
+          "package": "extract-zip@2.0.1",
+          "parent": "@puppeteer/browsers@2.13.2",
+          "declared_range": "^2.0.1",
+          "patched_version": null,
+          "fits_declared_range": null
+        },
+        {
+          "package": "ws@8.21.3",
+          "parent": "engine.io-client@6.6.8",
+          "declared_range": "~8.21.0",
+          "patched_version": "8.23.0",
+          "fits_declared_range": false
+        },
+        {
+          "package": "zod@3.25.76",
+          "parents": ["@midscene/web@1.18.3", "@midscene/core@1.18.3", "@midscene/shared@1.18.3"],
+          "declared_range": "^3.25.1",
+          "patched_version": "4.6.6",
+          "fits_declared_range": false
+        },
+        {
+          "package": "zod@3.25.76",
+          "parent": "chromium-bidi@14.0.0",
+          "declared_range": "^3.24.1",
+          "patched_version": "4.6.6",
+          "fits_declared_range": false
+        }
+      ],
+      "conclusion": "The latest official upstream tag checked (v1.19.0) still resolves the affected basic-ftp, extract-zip, nested ws, and zod versions; its web manifest still declares zod ^3.25.1. Although the direct web ws range is ^8.22.1, the upstream lock still resolves engine.io-client's nested copy to ws@8.21.3. Together with the previously recorded published-package audit (16 HIGH, 0 CRITICAL), this confirms v1.19.0 does not clear the findings. No dependency or override change was made.",
+      "limitations": [
+        "Upstream metadata was checked at tag v1.19.0 on 2026-12-04; later releases were not checked.",
+        "This compares manifests and lockfile metadata with advisory fixes; it does not establish code reachability or exploitability.",
+        "No upgrade, override, or runtime compatibility check was performed."
+      ]
+    },
+    "fix_applied": false,
+    "limitations": [
+      "This audit covers the repository's locked dependency tree; @midscene/web is a development dependency, not a production dependency.",
+      "No vulnerable behavior was executed or reproduced, and no claim is made that these paths are reachable through application routes.",
+      "The forced npm suggestion downgrades Midscene and is breaking; no compatibility review or dependency change was attempted."
+    ]
+  },
+  "scope": {
+    "browser_e2e_after_upgrade": "PASS: one local DOM-only fixture smoke; full demo-route E2E NOT RUN",
+    "model_login": "NOT RUN",
+    "model_inference": "NOT RUN",
+    "provider_requests": 0,
+    "limitations": [
+      "The browser smoke covers only a synthetic page.setContent() fixture and module setup; no application business route was exercised.",
+      "No Midscene AI method, model login, model inference, or provider request was made against v1.19.0.",
+      "The npm audit is dependency-tree triage only; vulnerable behavior was not reproduced and no exploitability or repository reachability conclusion is claimed."
+    ]
+  }
+}

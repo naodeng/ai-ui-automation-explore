@@ -1,0 +1,44 @@
+--- e1-r01-c20-boundary.generated.ts
++++ e1-r01-c20-boundary.final.spec.ts
+@@ -20,7 +20,7 @@
+     });
+     const summary = page.getByRole('complementary', { name: '金额明细' });
+     await expect(summary.locator('strong').nth(0)).toHaveText('¥99.00');
+-    await expect(summary.locator('strong').nth(1)).toHaveText('¥0.00');
++    await expect(summary.locator('strong').nth(1)).toHaveText('− ¥0.00');
+     await expect(summary.locator('strong').nth(4)).toHaveText('¥99.00');
+ 
+     const oracleUrl =
+@@ -28,7 +28,15 @@
+     const oracle99Response = await page.request.get(oracleUrl);
+     expect(oracle99Response.ok()).toBeTruthy();
+     const oracle99 = await oracle99Response.json();
+-    expect(oracle99).toMatchObject({ subtotal: 99, discount: 0, payable: 99 });
++    const quote99 = oracle99.quotes.find(
++      (quote: { subtotal_cents: number }) => quote.subtotal_cents === 9900,
++    );
++    expect(quote99).toBeDefined();
++    expect(quote99).toMatchObject({
++      subtotal_cents: 9900,
++      discount_cents: 0,
++      payable_cents: 9900,
++    });
+ 
+     // 2. Inspect the subtotal 100 boundary and compare it with the read-only Oracle.
+     await page.getByRole('combobox', { name: '选择购物车金额' }).selectOption({
+@@ -42,6 +50,14 @@
+     const oracle100Response = await page.request.get(oracleUrl);
+     expect(oracle100Response.ok()).toBeTruthy();
+     const oracle100 = await oracle100Response.json();
+-    expect(oracle100).toMatchObject({ subtotal: 100, discount: 20, payable: 80 });
++    const quote100 = oracle100.quotes.find(
++      (quote: { subtotal_cents: number }) => quote.subtotal_cents === 10000,
++    );
++    expect(quote100).toBeDefined();
++    expect(quote100).toMatchObject({
++      subtotal_cents: 10000,
++      discount_cents: 2000,
++      payable_cents: 8000,
++    });
+   });
+ });

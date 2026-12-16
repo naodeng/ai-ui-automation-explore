@@ -2,7 +2,7 @@
 
 ## 当前位置
 
-- `content/blog/drafts/tools/`：20 篇详细提纲（`outline`），以及 Playwright Test、Playwright CLI、Playwright MCP、Midscene 四篇实战草稿（`draft / unverified`）。
+- `content/blog/drafts/tools/`：共 24 篇；当前 15 篇为 `outline`，9 篇为 `draft / unverified`。具体状态以文章 Frontmatter 为准，不从实跑次数推断完整验证。
 - `content/blog/drafts/series/`：三案例完整科普**长文草稿**，状态 `draft` / unverified。
 - `content/blog/drafts/practices/`：A 确定性、B 视觉、C 自主 Agent **三篇长文草稿**，状态 `draft` / unverified。
 - `content/blog/editorial/`：文章目录、发布批次、质量门禁、资料复核。
@@ -45,3 +45,13 @@ flowchart LR
 ## 为什么不是把所有工具写成相同深度
 
 适合建设 UI 自动化的工具写完整篇，诊断/辅助工具写专题篇，评估工具写短篇。自动操作浏览器不意味着能独立承担 Test Runner、稳定断言和 CI。
+
+## 生命周期校验字段
+
+`outline` 和 `draft` 可保留待验证项。推进状态时，在 Frontmatter 中填写以下本地引用并同步工具 Catalog。
+
+- `verified` 使用 `verification_evidence` 指向 JSON。记录正文 SHA-256、工具版本、官方链接及核查时间、验证时间、案例、环境、命令与退出码、带哈希的本地证据及限制。证据须包含截图、Trace 或业务 Oracle，注明各项 `kind`，并记录人工复核决定、审核人和时间。
+- `approved` 增加 `approval_ref`。对应 JSON 记录人工审核人、批准时间、正文及验证记录哈希和批准决定。
+- `published` 增加 HTTPS 的 `publication_url` 与 `publication_evidence`。发布记录包含发布时间、正文和批准记录哈希。远端页面与实际发布状态仍需人工核查。
+
+`scripts/validate_project.py` 对工具文章和长文应用生命周期校验。它核查本地记录的一致性，不能替代实际复现、人工签核或远端发布核查。

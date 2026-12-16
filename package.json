@@ -15,7 +15,7 @@
     "test:unit": "node --test tests/unit/*.test.ts",
     "test:api": "playwright test --project=api",
     "test:e2e": "playwright test --project=ui",
-    "test": "npm run typecheck && npm run test:unit && npm run test:api && npm run test:e2e && npm run test:m1:api && npm run test:m1:e2e && npm run test:s1:api && npm run test:s1:e2e",
+    "test": "node scripts/run-baseline.mjs",
     "demo:reset": "node scripts/reset-e1-run.mjs",
     "test:m1:api": "playwright test --config=playwright.m1.config.ts --project=api",
     "test:m1:e2e": "playwright test --config=playwright.m1.config.ts --project=ui",
@@ -24,6 +24,10 @@
     "test:s1:e2e": "playwright test --config=playwright.s1.config.ts --project=ui",
     "test:s1": "npm run typecheck && npm run test:s1:api && npm run test:s1:e2e",
     "test:p4:e1-visual": "playwright test --config=playwright.p4.config.ts --project=p4-e1-visual",
+    "test:p4:m1-r02-visual": "playwright test --config=playwright.p4.m1.config.ts --project=p4-m1-r02-visual",
+    "test:exp02:faults": "node --test tests/integration/exp02-faults.test.mjs",
+    "test:exp02:ui": "playwright test --config=experiments/exp-02-test-maintenance/playwright.config.ts",
+    "test:exp01:control": "playwright test --config=experiments/exp-01-test-generation/playwright.config.ts",
     "p4:dry-run": "node experiments/p4-visual-dry-run/run.mjs"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 # ai-ui-automation-explore｜启动指南
 
-**本目录是 v1.0 初始化内容包导入后的工作仓库。当前工作区在 `develop` 开发；E1/M1/S1 本地合成 Demo 已实现，AI 工具对比仍未运行。**
+**本目录是 v1.0 初始化内容包导入后的工作仓库。当前工作区在 `develop` 开发；E1/M1/S1 本地合成 Demo 已实现，Midscene 已有有限的 E1 与 M1-R02 视觉样本，不同工具之间的对比仍未运行。**
 
 ## 首次与 Codex 协作
 
@@ -25,8 +25,8 @@
 - `contracts/`：已批准的明确合成规则；未决事项保留并标记在范围外
 - `docs/lab/`：前一版 21 篇实施细化方案，仍可作为参考
 - `demos/`：E1、M1、S1 合成 Demo 可运行；S1 队列语义、生产级并发和负载行为不在范围内
-- `tools/`：24 个工具独立研究目录，目前为研究计划
-- `content/blog/drafts/tools/`：24 篇工具文章，其中 20 篇为详细骨架，Playwright Test、Playwright CLI、Playwright MCP 与 Midscene 四篇为 **draft / unverified**
+- `tools/`：24 个工具独立研究目录，部分已有实测或官方资料核查；当前状态以各目录 README 为准。Stagehand 4.5.0 已完成一次本机 M1-R02 确定性 SDK 运行，AI 原语和其他案例未验证
+- `content/blog/drafts/tools/`：24 篇工具文章，当前 15 篇为 `outline`、9 篇为 `draft / unverified`；具体状态见各文章 Frontmatter 和 [工具目录](data/tool-catalog.json)
 - `content/blog/drafts/series/`：原有三案例长文草稿（unverified）
 - `content/blog/drafts/practices/`：方案 A/B/C 三篇长文草稿（unverified）
 - `content/blog/editorial/`：选题、深度、顺序与文章门禁

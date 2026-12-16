@@ -1,8 +1,8 @@
+import { captureScreenshot } from "../support/capture-screenshot.ts";
 import { expect, test } from "../support/playwright-ui-test.ts";
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { writeFile } from "node:fs/promises";
 
-test("state overview matches the pre-open design and fits the supported viewports", async ({ page }) => {
+test("state overview matches the pre-open design and fits the supported viewports", { annotation: [{ type: "rule", description: "S1-R01" }] }, async ({ page }, testInfo) => {
   await page.goto("/flash-sale");
   await expect(page.getByRole("heading", { name: "商品秒杀验证台" })).toBeVisible();
   await expect(page.locator("#campaign-status")).toHaveText("活动未开始");
@@ -14,7 +14,6 @@ test("state overview matches the pre-open design and fits the supported viewport
   await expect(page.locator("#stock-released")).toHaveText("0");
   await expect(page.locator("#oracle-observed-at")).toBeVisible();
 
-  await mkdir("evidence/s1", { recursive: true });
   for (const viewport of [
     { width: 1487, height: 1058, name: "design-baseline" },
     { width: 1440, height: 900, name: "desktop" },
@@ -28,11 +27,11 @@ test("state overview matches the pre-open design and fits the supported viewport
       content: document.documentElement.scrollWidth,
     }));
     expect(widths.content).toBeLessThanOrEqual(widths.viewport);
-    await page.screenshot({ path: `evidence/s1/s1-${viewport.name}-pre-open.png`, fullPage: true });
+    await captureScreenshot(page, testInfo, { path: testInfo.outputPath(`s1-${viewport.name}-pre-open.png`), fullPage: true });
   }
 });
 
-test("one local purchase follows the fake clock to the server start boundary", async ({ page }) => {
+test("one local purchase follows the fake clock to the server start boundary", { annotation: [{ type: "rule", description: "S1-R01" }, { type: "rule", description: "S1-R05" }] }, async ({ page }, testInfo) => {
   await page.goto("/flash-sale");
   const runId = await page.locator("#run-id").textContent();
   expect(runId).toMatch(/^s1-/);
@@ -58,10 +57,10 @@ test("one local purchase follows the fake clock to the server start boundary", a
   await page.getByRole("button", { name: "模拟完成购买" }).click();
   await expect(page.getByRole("heading", { name: "测试购买成功" })).toBeVisible();
   await expect(page.locator("#result-stock-sold")).toHaveText("1");
-  await page.screenshot({ path: "evidence/s1/s1-desktop-purchase-result.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-desktop-purchase-result.png"), fullPage: true });
 });
 
-test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", async ({ page }) => {
+test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", { annotation: [{ type: "rule", description: "S1-R05" }] }, async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/flash-sale");
   const desktopRunId = await page.locator("#run-id").textContent();
@@ -72,7 +71,7 @@ test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", asy
   await page.reload();
   await page.getByRole("button", { name: "预约一次测试库存" }).click();
   await expect(page.getByRole("heading", { name: "预约待确认" })).toBeVisible();
-  await page.screenshot({ path: "evidence/s1/s1-r05-reserved-desktop.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-reserved-desktop.png"), fullPage: true });
   const desktopWidths = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     content: document.documentElement.scrollWidth,
@@ -81,13 +80,13 @@ test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", asy
 
   await page.getByRole("button", { name: "取消预约" }).click();
   await expect(page.getByRole("heading", { name: "预约已释放" })).toBeVisible();
-  await page.screenshot({ path: "evidence/s1/s1-r05-cancelled-desktop.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-cancelled-desktop.png"), fullPage: true });
   await page.getByRole("link", { name: "返回秒杀验证台" }).click();
   await page.getByRole("button", { name: "预约一次测试库存" }).click();
   await expect(page.getByRole("heading", { name: "预约待确认" })).toBeVisible();
   await page.getByRole("button", { name: "推进 30 秒触发超时" }).click();
   await expect(page.getByRole("heading", { name: "预约超时已释放" })).toBeVisible();
-  await page.screenshot({ path: "evidence/s1/s1-r05-expired-desktop.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-expired-desktop.png"), fullPage: true });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/flash-sale");
@@ -101,13 +100,13 @@ test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", asy
   await expect(page.getByRole("heading", { name: "预约待确认" })).toBeVisible();
   await expect(page.locator("#result-stock-available")).toHaveText("99");
   await expect(page.locator("#result-stock-reserved")).toHaveText("1");
-  await page.screenshot({ path: "evidence/s1/s1-r05-reserved-mobile.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-reserved-mobile.png"), fullPage: true });
 
   await page.getByRole("button", { name: "取消预约" }).click();
   await expect(page.getByRole("heading", { name: "预约已释放" })).toBeVisible();
   await expect(page.locator("#result-stock-available")).toHaveText("100");
   await expect(page.locator("#result-stock-reserved")).toHaveText("0");
-  await page.screenshot({ path: "evidence/s1/s1-r05-cancelled-mobile.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-cancelled-mobile.png"), fullPage: true });
 
   await page.getByRole("link", { name: "返回秒杀验证台" }).click();
   await page.getByRole("button", { name: "预约一次测试库存" }).click();
@@ -116,10 +115,10 @@ test("S1-R05: cancel and Fake Clock timeout release reservations in the UI", asy
   await expect(page.getByRole("heading", { name: "预约超时已释放" })).toBeVisible();
   await expect(page.locator("#result-stock-available")).toHaveText("100");
   await expect(page.locator("#result-stock-reserved")).toHaveText("0");
-  await page.screenshot({ path: "evidence/s1/s1-r05-expired-mobile.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-r05-expired-mobile.png"), fullPage: true });
 });
 
-test("S1-R02: serial purchases exhaust stock, reject the next request, and show sold out", async ({ page }) => {
+test("S1-R02: serial purchases exhaust stock, reject the next request, and show sold out", { annotation: [{ type: "rule", description: "S1-R02" }] }, async ({ page }, testInfo) => {
   await page.goto("/flash-sale");
   const runId = await page.locator("#run-id").textContent();
   expect(runId).toMatch(/^s1-/);
@@ -181,12 +180,10 @@ test("S1-R02: serial purchases exhaust stock, reject the next request, and show 
   await expect(page.locator("#oracle-order-count")).toHaveText("100");
   await expect(page.locator("#oracle-movement-count")).toHaveText("200");
   await expect(page.getByRole("button", { name: "测试库存已售罄" })).toBeDisabled();
-  await page.screenshot({ path: "evidence/s1/s1-desktop-sold-out.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("s1-desktop-sold-out.png"), fullPage: true });
 
-  const evidenceDirectory = resolve("evidence/s1/run-contexts");
-  await mkdir(evidenceDirectory, { recursive: true });
   await writeFile(
-    resolve(evidenceDirectory, "s1-r02-serial-stockout.json"),
+    testInfo.outputPath("s1-r02-serial-stockout.json"),
     JSON.stringify(
       {
         case_id: "S1",
@@ -204,6 +201,9 @@ test("S1-R02: serial purchases exhaust stock, reject the next request, and show 
       2,
     ) + "\n",
   );
+  await testInfo.attach("s1-r02-serial-stockout", {
+    path: testInfo.outputPath("s1-r02-serial-stockout.json"), contentType: "application/json",
+  });
 });
 
 test("queue route states its undefined behavior without simulating a queue", async ({ page }) => {

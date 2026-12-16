@@ -1,0 +1,452 @@
+{
+  "E1-F01": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false
+  },
+  "E1-F02": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": true
+  },
+  "E1-F03": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥79.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false
+  },
+  "E1-F04": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#amount-due",
+    "nested": false,
+    "occluded": false
+  },
+  "E1-F05": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": true,
+    "occluded": false
+  },
+  "E1-F06": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 2000,
+      "payable_cents": 7900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false
+  },
+  "M1-F01": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false
+  },
+  "M1-F02": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": true
+  },
+  "M1-F03": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Gold · Gold-only 允许",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false
+  },
+  "M1-F04": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#effective-tier",
+    "nested": false,
+    "occluded": false
+  },
+  "M1-F05": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": true,
+    "occluded": false
+  },
+  "M1-F06": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "allowed",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false
+  },
+  "S1-F01": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false
+  },
+  "S1-F02": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": true
+  },
+  "S1-F03": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动已开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false
+  },
+  "S1-F04": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#sale-status",
+    "nested": false,
+    "occluded": false
+  },
+  "S1-F05": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": true,
+    "occluded": false
+  },
+  "S1-F06": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 1,
+      "available": 99
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false
+  },
+  "E1-F11": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F12": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F13": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F14": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F11": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F12": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F13": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F14": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F15": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F11": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F12": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F13": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F14": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F15": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F31": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F31": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F32": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F33": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "S1-F31": {
+    "state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "display": "活动未开始 · 可用 100",
+    "selector": "#campaign-status",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "E1-F34": {
+    "state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "display": "应付 ¥99.00",
+    "selector": "#payable-value",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  },
+  "M1-F32": {
+    "state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "display": "Silver · Gold-only 拒绝",
+    "selector": "#member-tier",
+    "nested": false,
+    "occluded": false,
+    "reference_only": true
+  }
+}

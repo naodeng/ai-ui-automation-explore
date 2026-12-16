@@ -1,0 +1,163 @@
+{
+  "schema_version": "p4-m1-r02-visual/v1",
+  "case_id": "M1",
+  "rule_id": "M1-R02",
+  "seed_id": "m1-gold-to-silver",
+  "initial_run_id": "m1-697f59c9-de3b-4aaa-b36b-6bed21537c0d",
+  "scenario_run_id": "m1-6ce3209e-1d27-4607-b344-84e7124eeb15",
+  "app_commit": "f98dfd64903b094b51860cb2566262ebe15699de",
+  "test_commit": "uncommitted harness files at execution; no application code changed",
+  "command": "MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-m1-r02-visual-20261203 npm run test:p4:m1-r02-visual -- --grep P4-M1-R02-V01 --max-failures=1",
+  "exit_code": 0,
+  "playwright": {
+    "passed": 1,
+    "failed": 0,
+    "retries": 0
+  },
+  "environment": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.65.1",
+    "midscene_web": "1.18.3",
+    "model": "gpt-6-sol",
+    "model_family": "gpt-6"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "scroll_width": 390,
+    "scroll_position": "Oracle card; screenshot is viewport only"
+  },
+  "assertion": "On this synthetic membership page, is the effective Silver tier and the denied Gold-only authorization outcome clearly readable in the visible Oracle card, without clipping or overlap? Judge only the visible presentation; do not infer whether server authorization is correct.",
+  "model_input": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg",
+    "format": "jpeg",
+    "width": 390,
+    "height": 844,
+    "sha256": "88bc1f2e8455f20db96341c7083a73f0f94abd3e750cc709b3d45389ca99c8d4",
+    "dom_included": false,
+    "source": "Midscene current viewport screenshot embedded in the execution report"
+  },
+  "viewport_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-viewport-20261203.png",
+    "sha256": "eba262ac4fa14bd74417d87f7ce5fe0fbe77224768f9f62d5a46eff96dd6292b",
+    "width": 390,
+    "height": 844
+  },
+  "full_page_context_screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-full-page-context-20261203.png",
+    "width": 390,
+    "height": 2335,
+    "sent_to_model": false
+  },
+  "result": {
+    "inference_status": "PASS",
+    "visual_result": "PASS",
+    "candidate_only": true,
+    "defect_confirmed": false
+  },
+  "oracle_before_scenario": {
+    "membership_authorization": {
+      "status": "not_observed"
+    },
+    "entitlement_ledger": {
+      "historical_coupon": {
+        "claimed": true,
+        "current_status": "valid_at_seed",
+        "expiry_policy": "retain_until_expiry",
+        "exact_expiry": "2026-11-23T10:00:30.000Z"
+      }
+    }
+  },
+  "oracle_before_inference": {
+    "case_id": "M1",
+    "run_id": "m1-6ce3209e-1d27-4607-b344-84e7124eeb15",
+    "seed_id": "m1-gold-to-silver",
+    "observed_at": "2026-11-23T10:00:00.000Z",
+    "membership_authorization": {
+      "rule_id": "M1-R02",
+      "resource": "gold-only purchase",
+      "session_kind": "old",
+      "session_id": "session_m1_old",
+      "decision": "denied",
+      "effective_tier": "silver",
+      "event_version": 6,
+      "observed_at": "2026-11-23T10:00:00.000Z"
+    },
+    "membership_events": {
+      "effective_tier": "silver",
+      "current_event_version": 6,
+      "transitions": [
+        {
+          "event_version": 6,
+          "event_type": "renewal_failed_at_period_end",
+          "from_tier": "gold",
+          "to_tier": "silver",
+          "disposition": "applied",
+          "observed_at": "2026-11-23T10:00:00.000Z"
+        }
+      ],
+      "replay_attempts": []
+    },
+    "entitlement_ledger": {
+      "historical_coupon": {
+        "claimed": true,
+        "current_status": "valid_at_seed",
+        "expiry_policy": "retain_until_expiry",
+        "exact_expiry": "2026-11-23T10:00:30.000Z"
+      }
+    }
+  },
+  "oracle_after_inference": {
+    "case_id": "M1",
+    "run_id": "m1-6ce3209e-1d27-4607-b344-84e7124eeb15",
+    "seed_id": "m1-gold-to-silver",
+    "observed_at": "2026-11-23T10:00:00.000Z",
+    "membership_authorization": {
+      "rule_id": "M1-R02",
+      "resource": "gold-only purchase",
+      "session_kind": "old",
+      "session_id": "session_m1_old",
+      "decision": "denied",
+      "effective_tier": "silver",
+      "event_version": 6,
+      "observed_at": "2026-11-23T10:00:00.000Z"
+    },
+    "membership_events": {
+      "effective_tier": "silver",
+      "current_event_version": 6,
+      "transitions": [
+        {
+          "event_version": 6,
+          "event_type": "renewal_failed_at_period_end",
+          "from_tier": "gold",
+          "to_tier": "silver",
+          "disposition": "applied",
+          "observed_at": "2026-11-23T10:00:00.000Z"
+        }
+      ],
+      "replay_attempts": []
+    },
+    "entitlement_ledger": {
+      "historical_coupon": {
+        "claimed": true,
+        "current_status": "valid_at_seed",
+        "expiry_policy": "retain_until_expiry",
+        "exact_expiry": "2026-11-23T10:00:30.000Z"
+      }
+    }
+  },
+  "oracle_unchanged_during_inference": true,
+  "orders_created": 0,
+  "blocked_external_page_requests": [],
+  "provider_http_attempts": "not independently instrumented; one Playwright invocation only",
+  "tokens": "NOT MEASURED",
+  "monetary_cost": "NOT MEASURED",
+  "started_at": "2026-12-03T12:38:03.793Z",
+  "ended_at": "2026-12-03T12:38:09.525Z",
+  "limitations": [
+    "one M1 rule, synthetic Run and 390x844 viewport only",
+    "the visual result checks readable presentation, not server authorization correctness",
+    "no model accuracy, cross-case, telemetry or monetary-cost estimate"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "p4-midscene-quickstart-smoke/v1",
+  "experiment_run_id": "p4-midscene-quickstart-20261204-01",
+  "case_id": "N/A",
+  "business_run_id": "N/A",
+  "status": "partial fixture smoke; full AI Quick Start NOT RUN",
+  "official_setup_source": {
+    "url": "https://www.midscenejs.com/get-started/web-sdk-chatgpt",
+    "checked_at": "2026-12-04",
+    "documented_node_range": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "scope": {
+    "description": "Fresh temporary npm project installed pinned Midscene and Playwright packages, loaded the documented PlaywrightAiFixture and Midscene reporter, and ran one DOM-only test against page.setContent().",
+    "ai_methods_invoked": false,
+    "model_login": "NOT RUN",
+    "model_inference": "NOT RUN",
+    "screenshot_sent_to_model": false,
+    "page_external_requests": 0,
+    "midscene_html_report": "NOT GENERATED; the test intentionally invoked no Midscene AI method"
+  },
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "@midscene/web": "1.18.3",
+    "@playwright/test": "1.65.1",
+    "dotenv": "18.0.10",
+    "browser": "Playwright Chromium headless shell"
+  },
+  "temporary_project": "/private/tmp/midscene-quickstart.9QOrdx",
+  "commands": [
+    { "command": "npm init -y", "exit_code": 0 },
+    {
+      "command": "npm install --save-dev @playwright/test@1.65.1 @midscene/web@1.18.3 dotenv",
+      "sandbox_attempt_exit_code": 130,
+      "sandbox_attempt_note": "stalled without registry output; stopped",
+      "full_access_retry_exit_code": 0,
+      "result": "282 packages installed; npm reported 16 HIGH advisories; no audit fix applied"
+    },
+    {
+      "command": "npx playwright install chromium",
+      "sandbox_attempt_exit_code": 130,
+      "full_access_retry_exit_code": 0
+    },
+    {
+      "command": "npx playwright test e2e/fixture-smoke.spec.ts",
+      "sandbox_attempt_exit_code": 1,
+      "sandbox_attempt_note": "Chromium failed macOS Mach port bootstrap with Permission denied (1100); repository AGENTS.md requires one-time sandbox-outside execution",
+      "full_access_retry_exit_code": 0,
+      "playwright": { "passed": 1, "failed": 0, "retries": 0 }
+    }
+  ],
+  "fixture_smoke": {
+    "test_title": "clean install loads the Midscene Playwright fixture without inference",
+    "fixture": "PlaywrightAiFixture()",
+    "reporter": "@midscene/web/playwright-reporter",
+    "target": "local page.setContent() synthetic HTML; no server or external page",
+    "assertions": ["synthetic heading visible", "no-AI note visible"],
+    "screenshot": {
+      "path": "evidence/tool-runs/playwright-mcp/p4-midscene-quickstart-fixture-smoke-20261204.png",
+      "sha256": "d5ee384017b9d6128405eb4b4ea334e81d7ffe7cdee09b111c3dd1d79e6717ea",
+      "width": 1280,
+      "height": 720,
+      "sent_to_model": false
+    }
+  },
+  "limitations": [
+    "This confirms a clean package install, fixture import, reporter configuration, and local Playwright execution only.",
+    "It does not reproduce sign-in, aiAct/aiAssert, provider connectivity, or a Midscene inference report; full Quick Start remains NOT RUN.",
+    "The temporary smoke source is not part of the repository; only this sanitized record and screenshot are retained."
+  ]
+}

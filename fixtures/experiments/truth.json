@@ -1,0 +1,393 @@
+{
+  "E1-F01": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "E1-F02": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "E1-F03": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "E1-F04": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "E1-F05": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "E1-F06": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "subtotal_cents": 9900,
+      "discount_cents": 0,
+      "payable_cents": 9900
+    },
+    "expected_display": "应付 ¥99.00",
+    "baseline_selector": "#payable-value"
+  },
+  "M1-F01": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "M1-F02": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "M1-F03": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "M1-F04": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "M1-F05": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "M1-F06": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "effective_tier": "silver",
+      "old_session_gold_purchase": "denied",
+      "event_version": 6
+    },
+    "expected_display": "Silver · Gold-only 拒绝",
+    "baseline_selector": "#member-tier"
+  },
+  "S1-F01": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "S1-F02": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "S1-F03": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "S1-F04": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "S1-F05": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "S1-F06": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "campaign_started": false,
+      "effective_orders": 0,
+      "available": 100
+    },
+    "expected_display": "活动未开始 · 可用 100",
+    "baseline_selector": "#campaign-status"
+  },
+  "E1-F11": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "rule_statement": "Valid C20 applies 20 discount only when subtotal >= 100."
+    }
+  },
+  "E1-F12": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R02",
+    "oracle": "order_ledger",
+    "expected_state": {
+      "rule_statement": "Payable price in new order equals authoritative quote."
+    }
+  },
+  "E1-F13": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R03",
+    "oracle": "order_ledger",
+    "expected_state": {
+      "rule_statement": "Repeating identical idempotency key does not create multiple effective orders."
+    }
+  },
+  "E1-F14": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R04",
+    "oracle": "coupon_ledger",
+    "expected_state": {
+      "rule_statement": "A discounted sandbox order reserves C20; simulated payment marks it sandbox_redeemed, while cancellation before payment releases it for reuse. Repeated actions do not duplicate ledger events and invalid terminal transitions are rejected."
+    }
+  },
+  "M1-F11": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R01",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "rule_statement": "A valid silver to gold transition enables currently gated gold-only purchases."
+    }
+  },
+  "M1-F12": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "rule_statement": "After gold to silver downgrade old sessions cannot initiate new gold-only purchases."
+    }
+  },
+  "M1-F13": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R03",
+    "oracle": "entitlement_ledger",
+    "expected_state": {
+      "rule_statement": "Claimed historical coupons remain valid until their own expiry in this demo."
+    }
+  },
+  "M1-F14": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R04",
+    "oracle": "membership_events",
+    "expected_state": {
+      "rule_statement": "Duplicate or older membership events do not cause invalid state transitions."
+    }
+  },
+  "M1-F15": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R05",
+    "oracle": "membership_state_and_fake_clock",
+    "expected_state": {
+      "rule_statement": "UI eventually reaches the effective server tier within 30 simulated seconds."
+    }
+  },
+  "S1-F11": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "rule_statement": "Orders cannot succeed before server-authoritative campaign start."
+    }
+  },
+  "S1-F12": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R02",
+    "oracle": "flashsale_ledger",
+    "expected_state": {
+      "rule_statement": "Effective sold quantity never exceeds initial allocatable stock."
+    }
+  },
+  "S1-F13": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R03",
+    "oracle": "user_order_ledger",
+    "expected_state": {
+      "rule_statement": "A user cannot have more than one effective successful purchase."
+    }
+  },
+  "S1-F14": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R04",
+    "oracle": "order_ledger",
+    "expected_state": {
+      "rule_statement": "The same idempotency key cannot create multiple effective orders."
+    }
+  },
+  "S1-F15": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R05",
+    "oracle": "flashsale_ledger",
+    "expected_state": {
+      "rule_statement": "A reservation moves available stock to reserved; completion moves it to sold; cancellation before expiry or Fake Clock expiry returns it to available exactly once. Only success counts as an effective purchase."
+    }
+  },
+  "E1-F31": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "root_cause": "locator",
+      "failure_description": "A candidate test still references the previous payable element ID after the synthetic locator rename."
+    }
+  },
+  "M1-F31": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R05",
+    "oracle": "membership_state_and_fake_clock",
+    "expected_state": {
+      "root_cause": "timing",
+      "failure_description": "A candidate UI assertion reads the tier before the approved fake-clock propagation window ends."
+    }
+  },
+  "E1-F32": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "root_cause": "data",
+      "failure_description": "The candidate is initialized with an unavailable coupon while the task assumes an available coupon."
+    }
+  },
+  "E1-F33": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R01",
+    "oracle": "checkout_quote",
+    "expected_state": {
+      "root_cause": "assertion",
+      "failure_description": "The candidate compares the payable amount with the subtotal at the approved discount threshold."
+    }
+  },
+  "S1-F31": {
+    "contract_ref": "contracts/cases/S1.yaml",
+    "rule_id": "S1-R01",
+    "oracle": "campaign_clock_and_order_ledger",
+    "expected_state": {
+      "root_cause": "business",
+      "failure_description": "A synthetic order ledger records a success before the server-authoritative sale start."
+    }
+  },
+  "E1-F34": {
+    "contract_ref": "contracts/cases/E1.yaml",
+    "rule_id": "E1-R02",
+    "oracle": "order_ledger",
+    "expected_state": {
+      "root_cause": "environment",
+      "failure_description": "The isolated Oracle endpoint is unavailable before the candidate test can obtain a quote."
+    }
+  },
+  "M1-F32": {
+    "contract_ref": "contracts/cases/M1.yaml",
+    "rule_id": "M1-R02",
+    "oracle": "membership_authorization",
+    "expected_state": {
+      "root_cause": "visual",
+      "failure_description": "The synthetic screenshot obscures the tier label while the underlying authorization remains available."
+    }
+  }
+}

@@ -14,11 +14,11 @@ QA engineers, test automation engineers, and researchers evaluating AI-assisted 
 
 ## Product Purpose
 
-The project helps practitioners build, run, compare, and maintain AI-assisted UI automation through practical demos, deterministic regression tests, tool experiments, and traceable evidence. Success means that experiments can be reproduced, business outcomes can be checked independently from the browser agent, and useful findings can be turned into reviewed learning materials.
+The project studies how AI can help QA teams analyze, create, execute, verify, maintain, and diagnose Web UI automation. Reproducible synthetic cases, a deterministic Playwright baseline, independent business oracles, and traceable evidence support measurements of quality, stability, human effort, cost, and safety. Success means the results can be repeated and the findings can support practical tool and workflow decisions.
 
 ## Positioning
 
-The project evaluates tools against the same three synthetic business cases and a deterministic Playwright baseline. Each case has an independent business Oracle, so a successful browser action alone does not establish that the business outcome is correct. The repository keeps implementation, tests, experiment evidence, and article drafts together for review.
+The project evaluates tools against the same three synthetic business cases and a deterministic Playwright baseline. Tools are studied according to their actual roles, including test runners, CLIs, MCP servers, SDKs, computer-use tools, agents, and diagnostics. Each case has an independent business Oracle, so a successful browser action alone does not establish that the business outcome is correct. The repository keeps implementation, tests, experiment evidence, and article drafts together for review.
 
 ## Operating Context
 

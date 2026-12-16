@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "E1-F01",
+  "case_id": "E1",
+  "rule_ids": [
+    "E1-R01"
+  ],
+  "seed_id": "e1-threshold",
+  "category": "normal",
+  "truth_source": "checkout_quote",
+  "truth_ref": "fixtures/experiments/truth.json#/E1-F01",
+  "clock": "2026-11-23T10:00:00Z",
+  "reset_method": "Create an isolated e1-threshold Run and verify the quote through the read-only Oracle.",
+  "expected_by_layer": {
+    "business": "negative",
+    "visual": "negative"
+  },
+  "status": "candidate",
+  "approval_ref": null
+}

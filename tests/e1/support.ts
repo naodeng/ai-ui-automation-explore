@@ -1,14 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { APIRequestContext } from "@playwright/test";
 
 export function newRunId(): string {
   return `e1-${randomUUID()}`;
-}
-
-export async function ensureEvidenceDirectory(): Promise<void> {
-  await mkdir(resolve("evidence/e1"), { recursive: true });
 }
 
 export async function resetRun(request: APIRequestContext, runId: string) {

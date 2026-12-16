@@ -1,0 +1,811 @@
+[
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F01",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "normal",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F01",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F02",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "visual",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F02",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F03",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "display_mismatch",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F03",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "positive",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F04",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "locator_change",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F04",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F05",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "dom_change",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F05",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F06",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "business_fault",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F06",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 e1-threshold 合成报价并将金额设为 99。",
+    "expected_by_layer": {
+      "business": "positive",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F01",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "normal",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F01",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F02",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "visual",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F02",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F03",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "display_mismatch",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F03",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "positive",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F04",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "locator_change",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F04",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F05",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "dom_change",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F05",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F06",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "business_fault",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F06",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "重新载入 m1-gold-to-silver，应用已批准降级事件并观察旧会话。",
+    "expected_by_layer": {
+      "business": "positive",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F01",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "normal",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F01",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F02",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "visual",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F02",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F03",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "display_mismatch",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F03",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "positive",
+      "dom": "positive",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F04",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "locator_change",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F04",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F05",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "dom_change",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F05",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "negative",
+      "visual": "negative",
+      "dom": "not_observable",
+      "maintenance": "positive"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F06",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "business_fault",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F06",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "重新载入 s1-100-stock，保持 Fake Clock 在开售前。",
+    "expected_by_layer": {
+      "business": "positive",
+      "visual": "negative",
+      "dom": "negative",
+      "maintenance": "negative"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F11",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "design_reference",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F11",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F12",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R02"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "design_reference",
+    "truth_source": "order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F12",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F13",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R03"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "design_reference",
+    "truth_source": "order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F13",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F14",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R04"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "design_reference",
+    "truth_source": "coupon_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F14",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F11",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R01"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "design_reference",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F11",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F12",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "design_reference",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F12",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F13",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R03"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "design_reference",
+    "truth_source": "entitlement_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F13",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F14",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R04"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "design_reference",
+    "truth_source": "membership_events",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F14",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F15",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R05"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "design_reference",
+    "truth_source": "membership_state_and_fake_clock",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F15",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F11",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "design_reference",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F11",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F12",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R02"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "design_reference",
+    "truth_source": "flashsale_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F12",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F13",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R03"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "design_reference",
+    "truth_source": "user_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F13",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F14",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R04"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "design_reference",
+    "truth_source": "order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F14",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F15",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R05"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "design_reference",
+    "truth_source": "flashsale_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F15",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "design": "not_observable",
+      "generation": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F31",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "diagnosis_reference",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F31",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F31",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R05"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "diagnosis_reference",
+    "truth_source": "membership_state_and_fake_clock",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F31",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F32",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "diagnosis_reference",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F32",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F33",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "diagnosis_reference",
+    "truth_source": "checkout_quote",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F33",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "S1-F31",
+    "case_id": "S1",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "seed_id": "s1-100-stock",
+    "category": "diagnosis_reference",
+    "truth_source": "campaign_clock_and_order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/S1-F31",
+    "clock": "2026-11-23T09:59:50Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "E1-F34",
+    "case_id": "E1",
+    "rule_ids": [
+      "E1-R02"
+    ],
+    "seed_id": "e1-threshold",
+    "category": "diagnosis_reference",
+    "truth_source": "order_ledger",
+    "truth_ref": "fixtures/experiments/truth.json#/E1-F34",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  },
+  {
+    "schema_version": "1.0",
+    "sample_id": "M1-F32",
+    "case_id": "M1",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "seed_id": "m1-gold-to-silver",
+    "category": "diagnosis_reference",
+    "truth_source": "membership_authorization",
+    "truth_ref": "fixtures/experiments/truth.json#/M1-F32",
+    "clock": "2026-11-23T10:00:00Z",
+    "reset_method": "Reference specification only. Prepare and review isolated task evidence before execution.",
+    "expected_by_layer": {
+      "diagnosis": "not_observable"
+    },
+    "status": "candidate",
+    "approval_ref": null
+  }
+]

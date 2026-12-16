@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/experiment-test-result.schema.json",
+  "title": "Reviewed experiment task output",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "seed_id",
+    "status",
+    "rule_ids",
+    "business_run_ids",
+    "prediction",
+    "supporting_evidence",
+    "score"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 5
+    },
+    "case_id": {
+      "enum": [
+        "E1",
+        "M1",
+        "S1"
+      ]
+    },
+    "seed_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "blocked",
+        "incomplete"
+      ]
+    },
+    "rule_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "business_run_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "prediction": {
+      "enum": [
+        "positive",
+        "negative",
+        null
+      ]
+    },
+    "oracle_subject": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "quote_id",
+        "coupon_code"
+      ],
+      "properties": {
+        "quote_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coupon_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "score": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "assertions_before",
+            "assertions_preserved",
+            "repair_correct",
+            "masked_business_failures"
+          ],
+          "properties": {
+            "kind": {
+              "const": "maintenance"
+            },
+            "assertions_before": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "assertions_preserved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "repair_correct": {
+              "type": "boolean"
+            },
+            "masked_business_failures": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "tasks_total",
+            "tasks_passed",
+            "interventions"
+          ],
+          "properties": {
+            "kind": {
+              "const": "execution"
+            },
+            "tasks_total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "tasks_passed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "interventions": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "expected_cause",
+            "reported_cause",
+            "evidence_supported"
+          ],
+          "properties": {
+            "kind": {
+              "const": "diagnosis"
+            },
+            "expected_cause": {
+              "enum": [
+                "locator",
+                "timing",
+                "data",
+                "assertion",
+                "business",
+                "environment",
+                "visual"
+              ]
+            },
+            "reported_cause": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence_supported": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "covered_rule_ids",
+            "valid_additions",
+            "duplicates",
+            "unsupported",
+            "automatable",
+            "total_candidates"
+          ],
+          "properties": {
+            "kind": {
+              "const": "design"
+            },
+            "covered_rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "valid_additions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsupported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "automatable": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_candidates": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "first_pass",
+            "ci_passed",
+            "covered_rule_ids",
+            "faults_detected",
+            "faults_total",
+            "stable_locators",
+            "locators_total",
+            "manual_edits"
+          ],
+          "properties": {
+            "kind": {
+              "const": "generation"
+            },
+            "first_pass": {
+              "type": "boolean"
+            },
+            "ci_passed": {
+              "type": "boolean"
+            },
+            "covered_rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "faults_detected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "faults_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stable_locators": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "locators_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "manual_edits": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

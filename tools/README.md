@@ -1,3 +1,3 @@
 # 工具研究目录
 
-24 个子目录每个对应一项候选工具或技术方案。这里保存研究计划、安装证据与代码实践，不保存第二份博客文章。正式可编辑的文章在 `content/blog/drafts/tools/`，文章深度与案例见 `data/tool-catalog.json`。**Playwright Test 已有本地 E1/M1/S1 确定性回归与 CI 证据；其他 23 项工具尚未在本仓库完成浏览器实测。**
+24 个子目录每个对应一项候选工具或技术方案。研究按测试分析、代码生成、执行、断言、维护、诊断与探索等 QA 工作组织，记录时按工具的实际角色选择 Runner、CLI、MCP、SDK、Computer Use、Agent 或诊断方式。这里保存研究计划、安装证据与代码实践，不保存第二份博客文章。正式可编辑的文章在 `content/blog/drafts/tools/`，文章深度与案例见 `data/tool-catalog.json`。研究状态以各子目录 README 为准：Playwright Test、Playwright CLI、Playwright MCP、agent-browser 和 Midscene 已有不同范围的实测证据；Playwright Test Agents 完成一次隔离 E1-R01 Agent 流程 smoke，但全仓测试、重复 Run、M1/S1 和 CI 集成未验证；ego-lite 已完成官方资料、Skill/Host 启动核验及 M1-R02 单次实测，尚未完成其他 M1 规则或稳定性评估；Chrome DevTools MCP 完成一次隔离的本机 S1 开售前诊断；Stagehand 4.5.0 完成一次本机 M1-R02 确定性 SDK 运行，但 AI 原语、其他案例和 CI 未验证；其余工具仍在计划或文档核查阶段。不要把某条路径的实测扩写为完整工具/案例验证。

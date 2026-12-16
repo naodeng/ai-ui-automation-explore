@@ -10,6 +10,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
       - run: python -m pip install -r requirements-dev.txt
       - run: python scripts/validate_project.py
       - run: python -m unittest discover -s tests -v
@@ -17,6 +20,8 @@ jobs:
   playwright:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      P3_EVIDENCE_SESSION_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,18 +29,28 @@ jobs:
           node-version: '26'
           cache: npm
       - run: npm ci
+      - run: node scripts/evaluation/update-baseline-inventory.mjs --check
       - run: npx playwright install --with-deps chromium
-      - run: npm test
-      - name: Upload Playwright reports, traces, and synthetic evidence
+      - id: tests
+        run: npm test
+      - name: Verify EXP-01 deterministic controls
+        run: npm run test:exp01:control
+      - name: Verify EXP-02 isolated fault controls
+        run: npm run test:exp02:faults && npm run test:exp02:ui
+      - name: Export validated CI evidence metadata
+        id: evidence
         if: always()
+        run: |
+          if [ "${{ steps.tests.outcome }}" = "success" ]; then
+            node scripts/evaluation/export-ci-evidence.mjs --require-runs
+          else
+            node scripts/evaluation/export-ci-evidence.mjs
+          fi
+      - name: Upload sanitized run summaries
+        if: always() && steps.evidence.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: playwright-evidence-${{ github.run_id }}
-          path: |
-            playwright-report/
-            test-results/
-            evidence/e1/run-contexts/
-            evidence/m1/
-            evidence/s1/
+          path: test-results/ci-evidence/summary.json
           if-no-files-found: ignore
           retention-days: 14

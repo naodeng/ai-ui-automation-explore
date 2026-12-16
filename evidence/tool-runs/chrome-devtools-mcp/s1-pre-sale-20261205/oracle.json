@@ -1,0 +1,20 @@
+{
+  "run_id": "s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7",
+  "seed_id": "s1-100-stock",
+  "campaign_id": "campaign_s1",
+  "sku_id": "s1-synthetic-item",
+  "user_id": "user_s1_001",
+  "observed_at": "2026-11-23T09:59:50.000Z",
+  "campaign_status": "not_started",
+  "stock_buckets": {
+    "available": 100,
+    "reserved": 0,
+    "sold": 0,
+    "pending_release": 0,
+    "released": 0
+  },
+  "orders_count": 0,
+  "stock_movements_count": 0,
+  "stock_ledger_checksum": "20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7",
+  "source": "Read-only local S1 Oracle response; see run-record.md"
+}

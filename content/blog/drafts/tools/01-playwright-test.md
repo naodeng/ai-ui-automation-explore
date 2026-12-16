@@ -22,6 +22,10 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 本文用本仓库的 E1 优惠券案例说明一条实际回归路径：固定 99 元购物车、选择 C20、记录页面报价，再用同一 Run 和 quote ID 查询独立 Oracle。所有界面截图来自本地合成 Demo；受控故障只改过 UI 展示逻辑，不改服务端 Oracle，也没有真实支付或发货。
 
+### 2026-12-16 本地回归补记
+
+本仓库在本地合成 E1/M1/S1 上重新运行 Playwright Test 1.65.1，36 项 API/UI 测试通过。逐用例记录绑定规则、Seed、源码指纹和证据索引。此次导出还核对固定用例清单、附件哈希与规则对应的 Oracle。原始附件仍需脱敏审核。14 条规则的映射及运行摘要见[本次摘要](../../../../reports/local-validation/2026-12-16-baseline-a064481b.json)。这次运行没有调用模型，也不代表跨浏览器或视觉对照已完成。文章保持 `draft / unverified`。
+
 ## Playwright Test 是什么
 
 Playwright Test 是浏览器端到端测试框架，包含 Test Runner、断言、fixtures、隔离、并行执行和报告等能力。它能运行你写下的测试步骤与检查项；它本身不是会自行决定业务规则、探索页面并报告缺陷的 Browser Agent。
@@ -188,3 +192,7 @@ Playwright 附件可能只有 `path`，例如固定位置的截图或 Playwright
 - 真实运行证据：[两次故障复现记录](../../../../evidence/e1/run-contexts/p3-a/reproduction-log.json)、[第二次 Run 目录](../../../../evidence/e1/run-contexts/p3-a/e1-6af9cb0d-4777-42ae-b538-acba74461fed/)。
 
 **发布前待办：**完成 QA 和编辑 Review；在全新 macOS 环境复核安装步骤；确认官方遥测说明；为站外发布复制并审批截图素材；人工定稿。当前仍是 `draft / unverified`，不得标记 `verified`、`approved` 或 `published`。
+
+2026-12-16 补记：EXP-01 的三项确定性对照已分别核对 E1 报价、M1 旧会话授权和 S1 开售前库存与订单。见[对照记录](../../../../reports/experiments/EXP-01-test-generation.zh-CN.md)。人工与模型组尚未运行，本文保持 `draft / unverified`。
+
+本轮还用隔离副本验证了五种 E1 UI 变体，业务报价由 Oracle 核对。见[维护对照](../../../../reports/experiments/EXP-02-test-maintenance.zh-CN.md)。这些对照尚未测量 AI 修复能力。

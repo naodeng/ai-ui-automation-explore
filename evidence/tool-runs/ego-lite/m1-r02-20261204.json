@@ -1,0 +1,106 @@
+{
+  "record_id": "ego-lite-m1-r02-20261204",
+  "date": "2026-12-04",
+  "status": "PASS",
+  "scope": "One manual ego-browser run of the approved local synthetic M1-R02 scenario. No model, external site, real account, purchase, or test suite.",
+  "environment": {
+    "os": "macOS (full OS build not collected)",
+    "node": "v26.14.0",
+    "ego_browser_guide": "v2.2.1 (macos)",
+    "app_bundle_build": "NOT COLLECTED",
+    "repo_head": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10",
+    "worktree": "dirty; pre-existing unrelated changes preserved"
+  },
+  "demo": {
+    "url": "http://127.0.0.1:4180/",
+    "server_command": "npm run dev:m1",
+    "sandbox_start_attempt": {
+      "exit_code": 1,
+      "result": "FAIL: listen EPERM on 127.0.0.1:4180"
+    },
+    "full_access_start": {
+      "result": "PASS: M1 synthetic demo listening on http://127.0.0.1:4180"
+    },
+    "shutdown": "SIGINT after run; exec session exited 130 as expected",
+    "listener_after_shutdown": "No process listening on TCP 4180"
+  },
+  "browser": {
+    "task_space_id": 25,
+    "page": "p1",
+    "tool": "ego-browser via ego-browser nodejs",
+    "initial_url": "http://127.0.0.1:4180/?run_id=m1-f39e48f9-d4c2-4a3e-b6d7-5abd3b347380",
+    "entry_run_id": "m1-f39e48f9-d4c2-4a3e-b6d7-5abd3b347380",
+    "entry_state": {
+      "tier": "gold",
+      "event_version": 5,
+      "old_session_available": true
+    },
+    "action": "Click the unique Gold→Silver scenario button; no purchase is submitted.",
+    "selector": ".scenario-list > article.scenario-row:nth-of-type(2) button.scenario-action",
+    "selector_count_before_click": 1,
+    "result_run_id": "m1-6e346b0d-7435-46ab-a49b-e204fc0be33a",
+    "final_url": "http://127.0.0.1:4180/?run_id=m1-6e346b0d-7435-46ab-a49b-e204fc0be33a",
+    "visible_result": "Gold → Silver · 事件版本 v6；Gold-only 授权 Oracle：拒绝。",
+    "screenshot": {
+      "path": "evidence/tool-runs/ego-lite/m1-r02-20261204.png",
+      "dimensions": "1931x1313",
+      "sha256": "7291cb879be8fd231b99fbeaf0343495d2d6894a920d397c02830c69a79f1cab"
+    },
+    "task_space_closed": true
+  },
+  "independent_oracle": {
+    "method": "Node fetch from outside the browser to local read-only GET endpoints",
+    "baseline_entry_run": {
+      "state_http_status": 200,
+      "oracle_http_status": 200,
+      "authorization_http_status": 200,
+      "tier": "gold",
+      "event_version": 5,
+      "old_session_available": true,
+      "old_session_authorization": "not_observed"
+    },
+    "result_run": {
+      "run_id": "m1-6e346b0d-7435-46ab-a49b-e204fc0be33a",
+      "state_http_status": 200,
+      "oracle_http_status": 200,
+      "authorization_http_status": 200,
+      "effective_tier": "silver",
+      "event_version": 6,
+      "old_session_available": true,
+      "authorization": {
+        "rule_id": "M1-R02",
+        "resource": "gold-only purchase",
+        "session_kind": "old",
+        "decision": "denied"
+      },
+      "membership_event": {
+        "event_type": "renewal_failed_at_period_end",
+        "from_tier": "gold",
+        "to_tier": "silver",
+        "disposition": "applied"
+      },
+      "historical_coupon": {
+        "claimed": true,
+        "current_status": "valid_at_seed",
+        "expiry_policy": "retain_until_expiry"
+      },
+      "fake_clock_seconds_since_start": 0,
+      "replay_attempts": []
+    }
+  },
+  "commands": [
+    { "command": "ego-browser skill", "exit_code": 0, "result": "guide v2.2.1 (macos)" },
+    { "command": "ego-browser nodejs: create TaskSpace, navigate to local demo, read Snapshot", "exit_code": 0 },
+    { "command": "Node fetch GET baseline state, oracle, old-session authorization", "exit_code": 0 },
+    { "command": "ego-browser nodejs: click Gold→Silver scenario and capture Snapshot", "exit_code": 0 },
+    { "command": "Node fetch GET result state, oracle, old-session authorization", "exit_code": 0 },
+    { "command": "ego-browser nodejs: save full-page screenshot", "exit_code": 0 },
+    { "command": "ego-browser nodejs: finish TaskSpace 25", "exit_code": 0 },
+    { "command": "git diff --check", "exit_code": 0 }
+  ],
+  "limitations": [
+    "One run only; repeatability and flake rate not assessed.",
+    "M1-R01, M1-R03 expiry boundary, M1-R04 replay, and M1-R05 propagation checks were not run.",
+    "No project test suite, Playwright conversion, CI run, telemetry capture, real-profile isolation audit, speed, or cost measurement."
+  ]
+}

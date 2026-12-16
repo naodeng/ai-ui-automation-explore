@@ -1,0 +1,67 @@
+{
+  "schema_version": "p4-midscene-m1-r02-followup/v1",
+  "case_id": "M1",
+  "rule_id": "M1-R02",
+  "seed_id": "m1-gold-to-silver",
+  "initial_run_id": "m1-cf8f744b-3459-4fe9-97ac-c785aad6465b",
+  "scenario_run_id": "m1-fc91abff-d2da-422d-a59e-ff3ae420700f",
+  "repository_head": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10",
+  "working_tree_note": "Documentation changes were uncommitted; demos, tests, and contracts had no working-tree changes.",
+  "command": "MIDSCENE_MODEL_AUTH_MODE=siwc MIDSCENE_MODEL_NAME=gpt-6-sol MIDSCENE_MODEL_FAMILY=gpt-6 MIDSCENE_RUN_DIR=evidence/raw/p4-m1-r02-visual-midscene-20261204 npm run test:p4:m1-r02-visual -- --grep P4-M1-R02-V01 --max-failures=1 --output test-results/p4-m1-r02-visual-followup-20261204",
+  "exit_code": 1,
+  "playwright": {
+    "passed": 0,
+    "failed": 1,
+    "retries": 0,
+    "failure_stage": "Midscene inference"
+  },
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "playwright": "1.65.1",
+    "browser": "Playwright Chromium headless shell",
+    "midscene_web": "1.18.3",
+    "model": "gpt-6-sol",
+    "model_family": "gpt-6"
+  },
+  "scope": {
+    "description": "One synthetic local M1-R02 visual readability assertion at 390x844; no DOM was sent and no purchase action was attempted.",
+    "page_target": "127.0.0.1:4180",
+    "external_page_requests_blocked": [],
+    "model_input": "Current viewport screenshot only; sent to the configured ChatGPT SIWC provider.",
+    "dom_included": false
+  },
+  "inference": {
+    "status": "ERROR",
+    "provider_http_attempts": 2,
+    "retry": "Midscene retried once after the first HTTP 400.",
+    "observed_response": "HTTP 400 with x-openai-authorization-error: 400; generic response did not identify the cause.",
+    "provider_cause": "UNCONFIRMED",
+    "visual_judgment": "NOT PRODUCED"
+  },
+  "oracle_before_and_after": {
+    "unchanged": true,
+    "old_session_gold_only_authorization": "denied",
+    "effective_tier": "silver",
+    "membership_event_version": 6,
+    "membership_transition": "gold to silver; renewal_failed_at_period_end applied",
+    "historical_coupon": "valid_at_seed"
+  },
+  "screenshot": {
+    "path": "evidence/tool-runs/playwright-mcp/p4-m1-r02-midscene-followup-20261204.png",
+    "sha256": "eba262ac4fa14bd74417d87f7ce5fe0fbe77224768f9f62d5a46eff96dd6292b",
+    "width": 390,
+    "height": 844,
+    "source": "Sanitized synthetic local page screenshot captured before inference."
+  },
+  "started_at": "2026-12-04T13:31:23.163Z",
+  "ended_at": "2026-12-04T13:31:26.567Z",
+  "limitations": [
+    "This is one failed visual-inference attempt; it provides no model judgment.",
+    "Oracle results independently confirm the synthetic business state, not Midscene visual accuracy.",
+    "The provider reason for HTTP 400 is unknown; no further model retry was made.",
+    "No accuracy, cost, telemetry, cross-case, or cross-viewport evaluation was performed."
+  ]
+}
