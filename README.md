@@ -42,6 +42,7 @@ All case rules in [`contracts/cases/`](contracts/cases/) are synthetic. The expl
 - [P3-B engineering review](reports/P3_B_REVIEW.zh-CN.md) and [rule traceability](docs/quality/CASE_TRACEABILITY.zh-CN.md).
 - [Experiment protocol](docs/evaluation/EXPERIMENT_PROTOCOL.zh-CN.md), [metrics](docs/evaluation/METRICS.zh-CN.md), [offline reporting](reports/experiments/README.zh-CN.md), and [P4 study designs](docs/evaluation/P4_STUDY_DESIGNS.zh-CN.md). The report tool checks local inputs and produces metrics, a budget summary, Markdown and CSV.
 - [EXP-01 task packets and deterministic controls](experiments/exp-01-test-generation/README.md) prepare the test-generation study. Human and model groups await approval and execution.
+- [EXP-02 isolated maintenance controls](experiments/exp-02-test-maintenance/README.md) cover local business faults and E1 UI variants. Repair studies remain unexecuted.
 - [P4-B visual experiment review](reports/P4_B_REVIEW.md): local Oracle-gate mock plus limited Midscene E1 and M1-R02 screenshot samples; no cross-tool comparison or accuracy estimate.
 - [Optional OrbStack host-isolation experiment](scripts/orbstack/README.md): not required for URL-driven browser testing; Agent **NOT RUN**.
 - [Static package check](scripts/validate_project.py) and [baseline tests](tests/)

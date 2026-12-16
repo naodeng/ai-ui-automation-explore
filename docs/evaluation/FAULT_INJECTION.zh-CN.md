@@ -29,3 +29,7 @@
 - 各案例 F11 起的设计参照逐条绑定 14 条契约规则及原始规则陈述。覆盖按唯一规则 ID 计数，重复样本不增加覆盖。
 - 诊断参照覆盖 locator、timing、data、assertion、business、environment、visual 七类，真值记录假设故障描述。参照观察标记 `reference_only`，不提供可直接运行的故障日志。
 - 两类参照均待人工批准。诊断实验前需准备隔离失败证据、盲化根因并确认可重现。设计实验须先复核评分依据。参照数据不构成已执行结果。
+
+## 独立服务副本
+
+[EXP-02 隔离对照](../../experiments/exp-02-test-maintenance/README.zh-CN.md)另在临时 Demo 副本验证五个固定业务故障。原有 39 个候选快照与其审批状态保持不变，正式实验仍须审批。

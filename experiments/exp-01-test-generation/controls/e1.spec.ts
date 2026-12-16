@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 import { newRunId, resetRun } from "../../../tests/e1/support.ts";
 
 test("E1-R01 deterministic control checks both quotes against the ledger", async ({ request }, testInfo) => {
+  const entry = await request.get("/");
+  expect(entry.status()).toBe(200);
+  expect(entry.headers()["content-type"]).toContain("text/html");
   const runId = newRunId();
   await resetRun(request, runId);
   const quotes = [];

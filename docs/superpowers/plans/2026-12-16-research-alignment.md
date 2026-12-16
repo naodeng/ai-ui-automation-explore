@@ -249,13 +249,15 @@ P5 Agent（MVP 后且单独批准） → P6 综合比较 → P7 评审发布   T
 
 **目录：** `experiments/exp-02-test-maintenance/`、对应报告与 `content/blog/drafts/tools/08-playwright-test-agents.md`。
 
-- [ ] 在隔离副本准备定位器、DOM、文案、等待时序和交互流程变化。
-- [ ] 另准备订单、授权、库存真值错误样本，验证 AI 会保留真实业务失败。
+- [x] 在 E1 隔离副本准备定位器、DOM、文案、等待时序和交互流程变化，并核对 Oracle。
+- [x] 准备订单、授权和库存等业务故障的隔离副本，验证基线与故障 Oracle 差异；AI 保留失败的能力待测。
 - [ ] 对比人工、AI 建议和 Healer 的修复耗时、正确率、断言保留率、复核时间。
 - [ ] 检查删除/弱化断言、skip/fixme、业务实现改动和固定等待掩盖问题。
 - [ ] 所有修复先保存 diff，再由独立测试与 Oracle 验证。
 
 **验收：** 没有业务缺陷被修复流程隐藏；错误修复单独统计；文章更新仅到有证据支持的 `draft` 内容。
+
+本轮控制与剩余审批见 [EXP-02 报告](../../../reports/experiments/EXP-02-test-maintenance.zh-CN.md)。
 
 ### Task 13：P4-B / EXP-03 视觉 AI 断言增量价值
 

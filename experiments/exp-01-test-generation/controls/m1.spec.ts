@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test("M1-R02 deterministic control checks the old session against membership facts", async ({ request }, testInfo) => {
+  const entry = await request.get("/");
+  expect(entry.status()).toBe(200);
+  expect(entry.headers()["content-type"]).toContain("text/html");
   const response = await request.post("/api/scenarios/run", { data: { scenario_id: "gold_to_silver" } });
   expect(response.status()).toBe(201);
   const { state } = await response.json();

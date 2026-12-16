@@ -18,6 +18,7 @@
     "demos/flash-sale/src/server.ts",
     "tests/**/*.ts",
     "experiments/exp-01-test-generation/**/*.ts",
+    "experiments/exp-02-test-maintenance/**/*.ts",
     "playwright.config.ts",
     "playwright.m1.config.ts",
     "playwright.s1.config.ts"

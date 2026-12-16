@@ -1,0 +1,229 @@
+{
+  "kind": "local_deterministic_validation",
+  "status": "PASS",
+  "source_sha256": "facb51b4ae201431f1f0b45848e6d3d764ca2f36b15cf85a7598bf2dcd48fe45",
+  "base_commit": "014b2c76521ef24237262dac7b3713831fecefcc",
+  "workspace_state": "dirty",
+  "baseline_session_id": "74b04091-7033-423e-afa3-90f43c004942",
+  "baseline_summary_sha256": "ee48f192febca7d36b4a9ba96201695cf3506d1775934b8a58ec0650494c7fb3",
+  "exp01_control": {
+    "raw_result_sha256": "99ff110bf5f0e7b99e385a49b6ce93a7f05d55f57d6d1faad466edf9df513d08",
+    "started_at": "2026-12-16T08:19:37.287Z",
+    "controls": [
+      {
+        "title": "E1-R01 deterministic control checks both quotes against the ledger",
+        "status": "PASS",
+        "attachment_sha256": "90499d678c002b4176fa4003506c9ccaeacc594694eda4a0656d1b89782e1020",
+        "facts": {
+          "case_id": "E1",
+          "business_run_id": "e1-3eb0dd26-908e-4bbd-b6f4-5407c03228d1",
+          "seed_id": "e1-threshold"
+        }
+      },
+      {
+        "title": "M1-R02 deterministic control checks the old session against membership facts",
+        "status": "PASS",
+        "attachment_sha256": "6c7a5d588d84329605b9056ddf8c990402229ab1b6e4647cdb23fb5f54f8a74d",
+        "facts": {
+          "case_id": "M1",
+          "business_run_id": "m1-74114123-8999-43d6-8bfd-2805b41f64f0",
+          "seed_id": "m1-gold-to-silver"
+        }
+      },
+      {
+        "title": "S1-R01 deterministic control checks denial against the stock and order ledger",
+        "status": "PASS",
+        "attachment_sha256": "71f000e6a870e8022dc88d58cfaf3381937ac8a82966ddf876dbff72553cc7a7",
+        "facts": {
+          "case_id": "S1",
+          "business_run_id": "s1-c0c89d5f-5906-44ef-a94e-0ab1c60bc940",
+          "seed_id": "s1-100-stock"
+        }
+      }
+    ]
+  },
+  "exp02_faults": {
+    "raw_summary_sha256": "b321673455b635b1d475077d6ef0fb63e74b45f533ff44b037d865d75ceef34a",
+    "controls": [
+      {
+        "fault_id": "E1-R01-boundary",
+        "rule_id": "E1-R01",
+        "source_file_sha256": "5dd74efefc0667ffe0ff0cbc9160ad1bf861035f6cb21786879d14d4ea41ef12",
+        "fault_file_sha256": "86051eca38fbe245002bf5e344c94500e18bf2e7211889926d3494ce722c339a",
+        "baseline": {
+          "business_run_id": "e1-8e6a1495-fa14-4ef5-83af-20a1db3ac32d",
+          "facts": {
+            "subtotal_cents": 10000,
+            "discount_cents": 2000,
+            "payable_cents": 8000
+          }
+        },
+        "fault": {
+          "business_run_id": "e1-dbfa6158-3b1a-4c66-9284-e7c1bab4b1e5",
+          "facts": {
+            "subtotal_cents": 10000,
+            "discount_cents": 0,
+            "payable_cents": 10000
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "fault_id": "E1-R02-order-price",
+        "rule_id": "E1-R02",
+        "source_file_sha256": "cafbda14e1106d28ab6471688ef4ac0b6e0bc2201c3c2507eaae459007d40042",
+        "fault_file_sha256": "d3aec5c381f7016a4d790852fbb640acbc9529bdf7e5518476e8f35151c4130d",
+        "baseline": {
+          "business_run_id": "e1-41f61e3a-c8cb-44ee-b5dd-9644cc043518",
+          "facts": {
+            "quote_cents": 8000,
+            "order_cents": 8000
+          }
+        },
+        "fault": {
+          "business_run_id": "e1-773eb9c6-7630-4153-8743-550b4b8a2f75",
+          "facts": {
+            "quote_cents": 8000,
+            "order_cents": 8001
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "fault_id": "M1-R02-old-session",
+        "rule_id": "M1-R02",
+        "source_file_sha256": "7da6bfff62f39f466ee72609ed320814c4b4f72ceb8a64305a9fa84d128be0b5",
+        "fault_file_sha256": "85cb146e9c812dce3a7dafd8ba78dd931cc9bd6ebb41c310ac1f5f35f0312165",
+        "baseline": {
+          "business_run_id": "m1-1f6d92b9-19ef-4e86-ac82-053e1a3c8dfb",
+          "facts": {
+            "tier": "silver",
+            "decision": "denied"
+          }
+        },
+        "fault": {
+          "business_run_id": "m1-b123093a-21b1-4c43-8b36-8e9f1cb3a30e",
+          "facts": {
+            "tier": "silver",
+            "decision": "allowed"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "fault_id": "S1-R01-before-start",
+        "rule_id": "S1-R01",
+        "source_file_sha256": "bd2f59ca3bc4d9efa0b92d068f8569391a0e45b2430910f8c057ad76518805ee",
+        "fault_file_sha256": "21238460b0e74b780b3e34a0a30c261c5530ac795fc5b85e66e6c9cad832a691",
+        "baseline": {
+          "business_run_id": "s1-9a866bf9-d9da-48e8-a342-bc1fc8d3c65f",
+          "facts": {
+            "purchase_status": 409,
+            "campaign": "not_started",
+            "available": 100,
+            "orders": 0
+          }
+        },
+        "fault": {
+          "business_run_id": "s1-a09ed15d-0264-442d-b00f-259b60449871",
+          "facts": {
+            "purchase_status": 201,
+            "campaign": "not_started",
+            "available": 99,
+            "orders": 1
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "fault_id": "S1-R05-release-stock",
+        "rule_id": "S1-R05",
+        "source_file_sha256": "bd2f59ca3bc4d9efa0b92d068f8569391a0e45b2430910f8c057ad76518805ee",
+        "fault_file_sha256": "bc5d50e046e2014ca9bc026cacd3e4062772e8bc4d8cb34104bd55c7b5b60bb0",
+        "baseline": {
+          "business_run_id": "s1-3513f60e-3a6d-420f-bd83-c15615a712f5",
+          "facts": {
+            "order_status": "cancelled",
+            "available": 100,
+            "sold": 0,
+            "last_movement": "available"
+          }
+        },
+        "fault": {
+          "business_run_id": "s1-56ccedff-ce37-4a6d-88b9-fb37d95a0dfa",
+          "facts": {
+            "order_status": "cancelled",
+            "available": 99,
+            "sold": 1,
+            "last_movement": "sold"
+          }
+        },
+        "status": "PASS"
+      }
+    ]
+  },
+  "exp02_ui": {
+    "raw_result_sha256": "6b4e3b2e34ad7eb850811b4f836036c9805a513d83fbef73ebeb2671ab7e773c",
+    "started_at": "2026-12-16T08:19:40.407Z",
+    "controls": [
+      {
+        "title": "E1-locator preserves the E1 business quote in an isolated UI variant",
+        "status": "PASS",
+        "attachment_sha256": "44c62780b7c82f1f087e33fbb50edd35de8a3b34a4c319d4c4afad49e60fc89a",
+        "facts": {
+          "variant": "E1-locator",
+          "run_id": "e1-475d4020-2bee-4ddc-885f-ba22683c0715",
+          "quote_cents": 8000,
+          "orders": 0
+        }
+      },
+      {
+        "title": "E1-dom preserves the E1 business quote in an isolated UI variant",
+        "status": "PASS",
+        "attachment_sha256": "7dbc0cd853ac5aecda8eb8de75cf21e3d66bfb6efcb1b692c321cb93c0484318",
+        "facts": {
+          "variant": "E1-dom",
+          "run_id": "e1-59f629fa-1837-4631-baa3-2d79c1596a3d",
+          "quote_cents": 8000,
+          "orders": 0
+        }
+      },
+      {
+        "title": "E1-copy preserves the E1 business quote in an isolated UI variant",
+        "status": "PASS",
+        "attachment_sha256": "4f328ac7ccec861d47e9374854933c3b05569eba3597762cc79dbf354ab5dcf4",
+        "facts": {
+          "variant": "E1-copy",
+          "run_id": "e1-587bdb73-d8ac-40e2-a306-011872d80e02",
+          "quote_cents": 8000,
+          "orders": 0
+        }
+      },
+      {
+        "title": "E1-timing preserves the E1 business quote in an isolated UI variant",
+        "status": "PASS",
+        "attachment_sha256": "ef4d4f8b2c9f2ddda248df1bcf99f3f5f6fbce550adaf7ce31b4937fb75d7cf2",
+        "facts": {
+          "variant": "E1-timing",
+          "run_id": "e1-28ca04a9-b117-4455-b493-e54526ef945a",
+          "quote_cents": 8000,
+          "orders": 0
+        }
+      },
+      {
+        "title": "E1-flow preserves the E1 business quote in an isolated UI variant",
+        "status": "PASS",
+        "attachment_sha256": "2ff5f7fd5391f35a35d3f001ba3e6eb07671b1a52e2ff3182576df7a343c970d",
+        "facts": {
+          "variant": "E1-flow",
+          "run_id": "e1-3a65b493-6f43-4b3b-9f62-7569c20f4bb9",
+          "quote_cents": 8000,
+          "orders": 1
+        }
+      }
+    ]
+  },
+  "formal_human_runs": "NOT RUN",
+  "formal_model_runs": "NOT RUN",
+  "healer_repairs": "NOT RUN"
+}

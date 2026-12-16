@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test("S1-R01 deterministic control checks denial against the stock and order ledger", async ({ request }, testInfo) => {
+  const entry = await request.get("/flash-sale");
+  expect(entry.status()).toBe(200);
+  expect(entry.headers()["content-type"]).toContain("text/html");
   const created = await request.post("/api/runs");
   expect(created.status()).toBe(201);
   const { state } = await created.json();

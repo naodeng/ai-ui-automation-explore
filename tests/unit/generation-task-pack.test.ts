@@ -28,3 +28,7 @@ test("generation packets expose only participant inputs and reject arbitrary pat
   assert.doesNotMatch(JSON.stringify(packet), /reference\.spec|tests\/e1|faults_detected|approval_ref/);
   await assert.rejects(loadGenerationTask("../E1"), /Unknown generation task/);
 });
+
+test("E1 task points to the served checkout entry page", async () => {
+  assert.equal((await loadGenerationTask("E1")).entry_url, "http://127.0.0.1:4179/");
+});

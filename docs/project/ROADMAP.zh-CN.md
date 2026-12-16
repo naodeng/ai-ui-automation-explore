@@ -7,6 +7,7 @@
 - **P3-B 工程收口：** 已修复 JSON 扫描边界并对齐 24 项文章状态；测试产物与历史证据隔离，CI 仅导出固定清单、附件哈希及规则 Oracle 校验后的摘要。14 条规则与 MVP 验收状态见 [规则追踪](../quality/CASE_TRACEABILITY.zh-CN.md)和[验收矩阵](MVP_ACCEPTANCE.zh-CN.md)。本轮远端 CI 与人工验收尚未执行。
 - **P3-C 实验基础：** 已实现实验协议、Schema、39 个候选，包含 18 个观察样本、14 个规则设计参照和 7 个诊断参照、指标与离线报告；候选仍待人工批准，业务故障未注入真实 Demo。离线报告已补充授权、预检、复现、预算和可比性门禁。现有工具运行和有限 Midscene 样本仍是单项实践，不构成跨工具对照。
 - **P4-A 准备：** EXP-01 已提供三份候选任务包与独立 Oracle 确定性对照；人工、模型和故障检出组仍为 `NOT RUN`，见[实验记录](../../reports/experiments/EXP-01-test-generation.zh-CN.md)。
+- **P4-C 准备：** 已验证五个隔离业务故障与五个 E1 UI 变体。人工与模型修复对照仍为 `NOT RUN`，见[EXP-02 报告](../../reports/experiments/EXP-02-test-maintenance.zh-CN.md)。
 - **P4 研究：** 已有 E1 四次、M1-R02 一次 Midscene 视觉样本，以及多项工具的单次本地实践；其范围和限制分散记于工具目录与运行记录。实验重复性、负样本误报/漏报、成本及生命周期对照仍为 `NOT RUN` 或 `UNVERIFIED`。
 - **内容：** 24 篇工具文章当前为 9 篇 `draft / unverified`、15 篇 `outline`。文章状态以 Frontmatter 为准；实验结果只推动对应草稿，不能自动批准或发布。
 - **范围边界：** E1/M1/S1 的 14 条批准规则、独立 Oracle 和 P5 延后安排保持不变。生产并发、真实业务、未授权模型调用和 `unknowns_to_approve` 仍不在范围内。Computer Use 是否为 MVP 必需工具尚未更改。

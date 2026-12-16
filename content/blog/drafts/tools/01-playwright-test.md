@@ -194,3 +194,5 @@ Playwright 附件可能只有 `path`，例如固定位置的截图或 Playwright
 **发布前待办：**完成 QA 和编辑 Review；在全新 macOS 环境复核安装步骤；确认官方遥测说明；为站外发布复制并审批截图素材；人工定稿。当前仍是 `draft / unverified`，不得标记 `verified`、`approved` 或 `published`。
 
 2026-12-16 补记：EXP-01 的三项确定性对照已分别核对 E1 报价、M1 旧会话授权和 S1 开售前库存与订单。见[对照记录](../../../../reports/experiments/EXP-01-test-generation.zh-CN.md)。人工与模型组尚未运行，本文保持 `draft / unverified`。
+
+本轮还用隔离副本验证了五种 E1 UI 变体，业务报价由 Oracle 核对。见[维护对照](../../../../reports/experiments/EXP-02-test-maintenance.zh-CN.md)。这些对照尚未测量 AI 修复能力。

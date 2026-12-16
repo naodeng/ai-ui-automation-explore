@@ -35,6 +35,8 @@ jobs:
         run: npm test
       - name: Verify EXP-01 deterministic controls
         run: npm run test:exp01:control
+      - name: Verify EXP-02 isolated fault controls
+        run: npm run test:exp02:faults && npm run test:exp02:ui
       - name: Export validated CI evidence metadata
         id: evidence
         if: always()

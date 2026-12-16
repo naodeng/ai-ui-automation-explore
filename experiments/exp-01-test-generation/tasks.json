@@ -2,7 +2,7 @@
   {
     "case_id": "E1",
     "rule_id": "E1-R01",
-    "entry_url": "http://127.0.0.1:4179/cart",
+    "entry_url": "http://127.0.0.1:4179/",
     "brief": "编写可独立运行的 Playwright 测试，验证 C20 在 99 和 100 元购物车上的报价边界。",
     "oracle": "CheckoutOracle：GET /__test/oracle/checkout，使用相同 run_id、seed_id 和合成 user_id 读取对应报价。",
     "acceptance": [
