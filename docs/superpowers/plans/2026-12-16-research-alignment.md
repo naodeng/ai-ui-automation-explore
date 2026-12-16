@@ -231,13 +231,15 @@ P5 Agent（MVP 后且单独批准） → P6 综合比较 → P7 评审发布   T
 
 **目录：** `experiments/exp-01-test-generation/`、`reports/experiments/EXP-01-test-generation.zh-CN.md`。
 
-- [ ] 固定 E1 金额边界、M1 降级授权、S1 开售前限制三个任务说明。
+- [x] 固定 E1 金额边界、M1 降级授权、S1 开售前限制三个候选任务说明，待人工批准。
 - [ ] 比较人工编写、人工使用 AI、Playwright MCP、Playwright Test Agents 等实际获准可用方式。
-- [ ] 预先锁定评分标准，覆盖业务正确性、断言完整度、定位器稳定性、可读性、独立性和安全。
+- [x] 提供业务正确性、断言完整度、定位器稳定性、可读性、独立性和安全评分草案，待人工确认。
 - [ ] 采集首次通过率、开发时间、人工改动、Oracle 使用、故障样本检出和 CI 可用比例。
 - [ ] 保留生成文件、逐步提示、所有失败和人工审查差异。
 
 **验收：** 不以单次成功证明普遍收益；每条业务断言经 Oracle 核对；人工基线用实测时间，不从既有代码倒推。
+
+本轮对照和待审批范围见 [EXP-01 报告](../../../reports/experiments/EXP-01-test-generation.zh-CN.md)。人工、模型和故障检出仍为 `NOT RUN`。
 
 ### Task 12：P4-C / EXP-02 AI 测试维护与修复安全
 

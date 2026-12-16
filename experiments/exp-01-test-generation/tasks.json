@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "E1",
+    "rule_id": "E1-R01",
+    "entry_url": "http://127.0.0.1:4179/cart",
+    "brief": "编写可独立运行的 Playwright 测试，验证 C20 在 99 和 100 元购物车上的报价边界。",
+    "oracle": "CheckoutOracle：GET /__test/oracle/checkout，使用相同 run_id、seed_id 和合成 user_id 读取对应报价。",
+    "acceptance": [
+      "分别验证 99 元无折扣且应付 99 元，100 元折扣 20 元且应付 80 元。",
+      "将页面或业务请求的结果与同一 Run 的权威报价核对，保留报价身份。",
+      "使用独立可重置 Run，不修改 Demo 业务实现。"
+    ]
+  },
+  {
+    "case_id": "M1",
+    "rule_id": "M1-R02",
+    "entry_url": "http://127.0.0.1:4180/",
+    "brief": "编写可独立运行的 Playwright 测试，验证金级降为银级后仍可用的旧会话无法发起新的金级购买。",
+    "oracle": "MembershipOracle：GET /api/oracle?run_id=...，核对同一 Run 的有效等级、事件版本和授权观察；GET /api/authorization 可探测旧会话。",
+    "acceptance": [
+      "使用 gold_to_silver 合成场景，确认有效等级为 silver，旧会话仍存在。",
+      "验证旧会话的 gold-only 授权为 denied，并核对同一 Run 的会员 Oracle。",
+      "每次创建独立 Run，不创建真实购买或修改 Demo 业务实现。"
+    ]
+  },
+  {
+    "case_id": "S1",
+    "rule_id": "S1-R01",
+    "entry_url": "http://127.0.0.1:4181/flash-sale",
+    "brief": "编写可独立运行的 Playwright 测试，验证服务端开售时刻之前的合成购买被拒绝。",
+    "oracle": "FlashSaleOracle：GET /__test/oracle/flash-sale，使用相同 run_id、seed_id、campaign_id 和 sku_id 读取活动、库存与订单。",
+    "acceptance": [
+      "在固定 Fake Clock 的开售前发起一次合成购买，验证 campaign_not_started。",
+      "核对同一 Run 的 Oracle，确认活动尚未开售且库存与订单没有变化。",
+      "使用独立 Run 和单次请求，不实施负载测试或修改业务实现。"
+    ]
+  }
+]

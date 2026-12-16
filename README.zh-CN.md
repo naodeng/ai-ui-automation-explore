@@ -34,6 +34,7 @@
 - [P3-A Playwright 基线评审](reports/P3_A_REVIEW.md)：案例覆盖、Run ID、证据与未完成项。
 - [P3-B 工程评审](reports/P3_B_REVIEW.zh-CN.md)和[规则追踪](docs/quality/CASE_TRACEABILITY.zh-CN.md)。
 - [实验协议](docs/evaluation/EXPERIMENT_PROTOCOL.zh-CN.md)、[指标口径](docs/evaluation/METRICS.zh-CN.md)、[离线报告](reports/experiments/README.zh-CN.md)和 [P4 研究设计](docs/evaluation/P4_STUDY_DESIGNS.zh-CN.md)。报告工具校验本地输入，生成指标、预算汇总、Markdown 和 CSV。
+- [EXP-01 任务输入与确定性对照](experiments/exp-01-test-generation/README.zh-CN.md)准备测试生成研究。人工与模型组仍待批准和执行。
 - [P4-B 视觉试验评审](reports/P4_B_REVIEW.md)：包含本地 Mock Oracle 复核门禁，以及有限的 Midscene E1 和 M1-R02 截图样本；尚无跨工具对比或准确率结论。
 - [可选 OrbStack 宿主隔离实验](scripts/orbstack/README.zh-CN.md)：不是 URL 驱动浏览器测试的必需组件；Agent **NOT RUN**。
 - [E1 电商结算 Demo](demos/ecommerce-checkout/README.zh-CN.md)

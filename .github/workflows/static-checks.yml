@@ -33,6 +33,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - id: tests
         run: npm test
+      - name: Verify EXP-01 deterministic controls
+        run: npm run test:exp01:control
       - name: Export validated CI evidence metadata
         id: evidence
         if: always()

@@ -1,0 +1,82 @@
+{
+  "kind": "deterministic_control_preparation",
+  "status": "PASS",
+  "source_sha256": "f75ae001599e22346c01e5e1d00b316d9c9a0dd83b890597393f550d0559b58a",
+  "base_commit": "c6165c2199803cc16252a2fe2ea2b0f82003c383",
+  "workspace_state": "dirty",
+  "started_at": "2026-12-16T08:06:50.574Z",
+  "playwright_version": "1.65.1",
+  "commands": {
+    "npm run test:exp01:control": 0,
+    "npm test": 0,
+    "npm run typecheck": 0,
+    "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/validate_project.py": 0,
+    "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -q": 0,
+    "node scripts/evaluation/update-baseline-inventory.mjs --check": 0
+  },
+  "baseline_session_id": "914bc775-de2b-47c8-b248-cb75860fb136",
+  "baseline_summary_sha256": "64ff155cfc28dc82946858bc9b1a1a1fb4ffd1f72c8790d86f3838d91b916bb4",
+  "playwright_result_sha256": "be14503b8efbab43fcf75c1363570f9ce824fb8fe9644f3e6037e15b0045b746",
+  "controls": [
+    {
+      "case_id": "E1",
+      "rule_id": "E1-R01",
+      "business_run_id": "e1-bde680b7-c262-40cf-b88e-87a7a9c051e6",
+      "seed_id": "e1-threshold",
+      "status": "PASS",
+      "oracle_attachment_sha256": "c698e94214b17c2ade95bae354542a86c316612ca9c53d82cd49bde47abc453b",
+      "facts": {
+        "quotes": [
+          {
+            "quote_id": "28013f90-f3aa-4edc-b0a6-6e0d62326380",
+            "subtotal_cents": 10000,
+            "discount_cents": 2000,
+            "payable_cents": 8000
+          },
+          {
+            "quote_id": "32de9087-7af2-483e-a837-e8141b1285eb",
+            "subtotal_cents": 9900,
+            "discount_cents": 0,
+            "payable_cents": 9900
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "M1",
+      "rule_id": "M1-R02",
+      "business_run_id": "m1-543b440c-ea6d-481a-b0b3-c7d8a3a9a915",
+      "seed_id": "m1-gold-to-silver",
+      "status": "PASS",
+      "oracle_attachment_sha256": "268cc05fe013d4a0dedbe5fc847d1e0d48c7832e755138103e7069d72cfca71d",
+      "facts": {
+        "tier": "silver",
+        "event_version": 6,
+        "old_session_decision": "denied"
+      }
+    },
+    {
+      "case_id": "S1",
+      "rule_id": "S1-R01",
+      "business_run_id": "s1-483c5fe0-f8b1-4667-ba3f-c0d60c33cf9a",
+      "seed_id": "s1-100-stock",
+      "status": "PASS",
+      "oracle_attachment_sha256": "993ac5d64ebdb254305411c592f3539308195d563917f39615b0ebfb2d736e6c",
+      "facts": {
+        "campaign_status": "not_started",
+        "stock_buckets": {
+          "available": 100,
+          "reserved": 0,
+          "sold": 0,
+          "pending_release": 0,
+          "released": 0
+        },
+        "orders": 0,
+        "stock_movements": 0
+      }
+    }
+  ],
+  "formal_human_runs": "NOT RUN",
+  "formal_model_runs": "NOT RUN",
+  "mutation_detection": "NOT RUN"
+}
