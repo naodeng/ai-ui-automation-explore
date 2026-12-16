@@ -2,7 +2,7 @@
 
 ## 目标与定位
 
-以 **AI 辅助构建、执行和维护 UI 自动化测试** 为主线，逐个研究 Playwright、agent-browser、ego-lite、Midscene、Codex Computer Use 等 24 个浏览器工具。探索性测试用于发现潜在场景，稳定回归测试用于长期质量保障。此项目是实验室及配套文章仓库，**不是再建通用 Agent 框架**。
+以 **AI 辅助 UI 自动化测试生命周期** 为主线，研究测试分析、代码生成、执行、断言、维护和失败诊断。Playwright、agent-browser、ego-lite、Midscene、Codex Computer Use 等 24 个工具按其实际角色纳入研究，工具实践服务于 QA 问题和对照实验。探索性测试用于发现潜在场景，稳定回归测试用于长期质量保障。此项目是实验室及配套文章仓库，**不是再建通用 Agent 框架**。
 
 ## 与现有项目的职责关系
 
@@ -23,7 +23,7 @@
 
 ## 交付物
 
-Three Demos + TDD 测试 + 独立 Oracle + Tool Eval + 脱敏 Evidence + 24 篇工具教程骨架/逐步完成的文章 + 实验复盘，成果可输入 Starter 或 BugMaster。
+Three Demos + TDD 测试 + 独立 Oracle + 可复现的生命周期实验 + 脱敏 Evidence + 按证据推进的 24 篇工具文章 + 研究复盘。实验同时报告质量、稳定性、人工投入、成本与安全边界；经验证的成果可供 Starter 或 BugMaster 后续评估复用。
 
 ## 范围外
 

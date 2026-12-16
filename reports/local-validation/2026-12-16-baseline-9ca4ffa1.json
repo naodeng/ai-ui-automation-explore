@@ -1,0 +1,674 @@
+{
+  "version": 2,
+  "session_id": "9ca4ffa1-0b59-4a79-9559-2f6d907d3599",
+  "complete": true,
+  "missing_tests": [],
+  "runs": [
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-f7c43519-e1c0-4151-af4f-31abda100251",
+      "test_id": "d497bddaeb87490e6220-0ee87cf44fb451259a43",
+      "project": "ui",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:13.499Z",
+      "ended_at": "2026-12-16T07:08:14.914Z",
+      "rule_ids": [
+        "E1-R01"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.ui.spec.ts",
+        "line": 285
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-5b323413-b9ea-4e21-bf4d-02ac61d6605f",
+      "test_id": "d497bddaeb87490e6220-24c0dc8274505ebccee7",
+      "project": "ui",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:13.500Z",
+      "ended_at": "2026-12-16T07:08:14.359Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.ui.spec.ts",
+        "line": 29
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-ac2d1589-7239-4d73-bffe-710e3b546f5d",
+      "test_id": "d497bddaeb87490e6220-25914905925f28069140",
+      "project": "ui",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:13.499Z",
+      "ended_at": "2026-12-16T07:08:14.928Z",
+      "rule_ids": [
+        "E1-R01",
+        "E1-R04"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.ui.spec.ts",
+        "line": 192
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-c157b7d4-9596-4b05-94e0-d3329d9483a7",
+      "test_id": "d497bddaeb87490e6220-d8d6b8ed04c69b5956f0",
+      "project": "ui",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:13.499Z",
+      "ended_at": "2026-12-16T07:08:15.065Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.ui.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-5136d155-f6a0-4586-bdaa-4b0fb80e04b5",
+      "test_id": "d497bddaeb87490e6220-e1ef8617cff2a4175a2a",
+      "project": "ui",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:13.499Z",
+      "ended_at": "2026-12-16T07:08:15.205Z",
+      "rule_ids": [
+        "E1-R04"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.ui.spec.ts",
+        "line": 247
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-2ba856ea-aba5-4100-8212-3947420558d7",
+      "test_id": "d66a819d973dd2106759-272fabae80a66bcbf76a",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.430Z",
+      "ended_at": "2026-12-16T07:08:12.496Z",
+      "rule_ids": [
+        "E1-R02",
+        "E1-R03"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 42
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-3d616459-a756-4a58-a3b2-a0f5311b6f2b",
+      "test_id": "d66a819d973dd2106759-363754714af30ad23c55",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.492Z",
+      "ended_at": "2026-12-16T07:08:12.501Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 240
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-7d16aad7-c184-4976-b50f-623ade3ac563",
+      "test_id": "d66a819d973dd2106759-36ca9182ca2b8aec4c04",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.429Z",
+      "ended_at": "2026-12-16T07:08:12.504Z",
+      "rule_ids": [
+        "E1-R04"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 81
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-50c55e59-d123-4fbb-89bc-44892ca43447",
+      "test_id": "d66a819d973dd2106759-4da100cb3e4228f1c332",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.434Z",
+      "ended_at": "2026-12-16T07:08:12.501Z",
+      "rule_ids": [
+        "E1-R04"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 183
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-5f6ad98b-87ec-4780-aa18-cee92c640bc1",
+      "test_id": "d66a819d973dd2106759-540ead9405c49044ea3c",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.502Z",
+      "ended_at": "2026-12-16T07:08:12.511Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 247
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-57a564d8-7f4c-40ad-acd7-448f5c382570",
+      "test_id": "d66a819d973dd2106759-8f7eaefe0e08d50662ef",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.431Z",
+      "ended_at": "2026-12-16T07:08:12.493Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 218
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-22a4769b-8a56-48cd-a8b1-9fe5516b933d",
+      "test_id": "d66a819d973dd2106759-b44d17117d5712d8d384",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.430Z",
+      "ended_at": "2026-12-16T07:08:12.506Z",
+      "rule_ids": [
+        "E1-R04"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 132
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-4cf77fe6-4ef0-4b09-a3a5-2565a5da2a27",
+      "test_id": "d66a819d973dd2106759-b8cf7395485e80aae730",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.427Z",
+      "ended_at": "2026-12-16T07:08:12.476Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 4
+      }
+    },
+    {
+      "case_id": "E1",
+      "run_id": "E1-pw-09bc2966-0152-4410-a10c-d529f52cb0c7",
+      "test_id": "d66a819d973dd2106759-cba9f5de817cc416109b",
+      "project": "api",
+      "seed_id": "e1-threshold",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:12.426Z",
+      "ended_at": "2026-12-16T07:08:12.488Z",
+      "rule_ids": [
+        "E1-R01"
+      ],
+      "location": {
+        "file": "tests/e1/checkout.api.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-75e465fd-ef51-44e4-aa2f-43c0e170605c",
+      "test_id": "76aba50ec268c50e733a-145d3f2410c62ee899ab",
+      "project": "ui",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:18.048Z",
+      "ended_at": "2026-12-16T07:08:18.431Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.ui.spec.ts",
+        "line": 124
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-050797b8-58d0-4206-8f6a-e4959758a3f5",
+      "test_id": "76aba50ec268c50e733a-22fca9a4d33a3b89aa0a",
+      "project": "ui",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:18.047Z",
+      "ended_at": "2026-12-16T07:08:18.321Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.ui.spec.ts",
+        "line": 111
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-442ad84b-1046-4aed-ad7e-e11ef22db584",
+      "test_id": "76aba50ec268c50e733a-43ef01ae6284310054cd",
+      "project": "ui",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:18.048Z",
+      "ended_at": "2026-12-16T07:08:18.367Z",
+      "rule_ids": [
+        "M1-R03"
+      ],
+      "location": {
+        "file": "tests/m1/membership.ui.spec.ts",
+        "line": 79
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-807f6d28-8ae0-4c3f-842a-390f868ff1f4",
+      "test_id": "76aba50ec268c50e733a-4f815130767de7a763a8",
+      "project": "ui",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:18.048Z",
+      "ended_at": "2026-12-16T07:08:18.902Z",
+      "rule_ids": [
+        "M1-R01",
+        "M1-R02",
+        "M1-R03",
+        "M1-R04",
+        "M1-R05"
+      ],
+      "location": {
+        "file": "tests/m1/membership.ui.spec.ts",
+        "line": 5
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-ca278408-76f2-4e99-a9b7-fe4c7f88e056",
+      "test_id": "76aba50ec268c50e733a-96955eb48a2056f44117",
+      "project": "ui",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:18.046Z",
+      "ended_at": "2026-12-16T07:08:18.484Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.ui.spec.ts",
+        "line": 92
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-57e556ec-c981-4f52-8a86-87184166fc7a",
+      "test_id": "8f09e7197f9632cf391a-2526443766027822691f",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.013Z",
+      "ended_at": "2026-12-16T07:08:17.056Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 3
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-fafbc24b-c64b-40ea-b6d5-38cc16c70346",
+      "test_id": "8f09e7197f9632cf391a-452ff94a3b7c262c97e7",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.010Z",
+      "ended_at": "2026-12-16T07:08:17.052Z",
+      "rule_ids": [
+        "M1-R01"
+      ],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 41
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-876b2f8f-06b7-487e-b59b-fe57a7163b22",
+      "test_id": "8f09e7197f9632cf391a-708bbb66a22933f26eba",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.012Z",
+      "ended_at": "2026-12-16T07:08:17.055Z",
+      "rule_ids": [
+        "M1-R04"
+      ],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 137
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-ca0a510d-3c96-482a-8cbe-6560b59f71b0",
+      "test_id": "8f09e7197f9632cf391a-c9aefe8175a392947cef",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.011Z",
+      "ended_at": "2026-12-16T07:08:17.053Z",
+      "rule_ids": [
+        "M1-R02"
+      ],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 81
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-c4805ba3-b1b5-4dfb-8942-1824b8511ee1",
+      "test_id": "8f09e7197f9632cf391a-d3727c73a724e8b71883",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.018Z",
+      "ended_at": "2026-12-16T07:08:17.058Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 113
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-e0b7422b-48ff-4885-98fa-eb9269f7dc16",
+      "test_id": "8f09e7197f9632cf391a-d8bc088bede92bd348d9",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.010Z",
+      "ended_at": "2026-12-16T07:08:17.053Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 201
+      }
+    },
+    {
+      "case_id": "M1",
+      "run_id": "M1-pw-a981a003-31e0-4497-8b64-5e05b066df4b",
+      "test_id": "8f09e7197f9632cf391a-fc2146303f5728fe7d54",
+      "project": "api",
+      "seed_id": "m1-gold-to-silver",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:17.010Z",
+      "ended_at": "2026-12-16T07:08:17.057Z",
+      "rule_ids": [
+        "M1-R03"
+      ],
+      "location": {
+        "file": "tests/m1/membership.api.spec.ts",
+        "line": 174
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-a53afdf2-5ef8-41b7-bb34-13947108720f",
+      "test_id": "9e0967042779dc37e89e-6027a4f26ad0dd8b8db1",
+      "project": "ui",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:21.402Z",
+      "ended_at": "2026-12-16T07:08:21.612Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/s1/flash-sale.ui.spec.ts",
+        "line": 209
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-7fcb3f3b-5c9b-4c51-8cc4-8a69838f08f4",
+      "test_id": "9e0967042779dc37e89e-7566ce929ca053312fb5",
+      "project": "ui",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:21.405Z",
+      "ended_at": "2026-12-16T07:08:22.282Z",
+      "rule_ids": [
+        "S1-R02"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.ui.spec.ts",
+        "line": 121
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-cc7ab82a-1846-4753-a010-213b6f9e7989",
+      "test_id": "9e0967042779dc37e89e-9720729bbb1033c2a7d6",
+      "project": "ui",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:21.402Z",
+      "ended_at": "2026-12-16T07:08:22.711Z",
+      "rule_ids": [
+        "S1-R05"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.ui.spec.ts",
+        "line": 63
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-84980774-3b53-4e0f-b40a-62bd58b4cab4",
+      "test_id": "9e0967042779dc37e89e-9bd172a085c7206287a8",
+      "project": "ui",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:21.404Z",
+      "ended_at": "2026-12-16T07:08:22.000Z",
+      "rule_ids": [
+        "S1-R01"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.ui.spec.ts",
+        "line": 5
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-54982ef7-d369-4378-b968-9d31d1b94782",
+      "test_id": "9e0967042779dc37e89e-dfc6feae042772f97964",
+      "project": "ui",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:21.402Z",
+      "ended_at": "2026-12-16T07:08:21.975Z",
+      "rule_ids": [
+        "S1-R01",
+        "S1-R05"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.ui.spec.ts",
+        "line": 34
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-0d03d19b-9441-4caa-8a16-0661083ff131",
+      "test_id": "b6e66f73118154fb25ff-133f8d4578bccc9ab271",
+      "project": "api",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:20.052Z",
+      "ended_at": "2026-12-16T07:08:20.112Z",
+      "rule_ids": [
+        "S1-R01",
+        "S1-R02",
+        "S1-R03",
+        "S1-R04"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.api.spec.ts",
+        "line": 26
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-4bf638d8-21d5-48c3-a1c8-2eef8c2aef9c",
+      "test_id": "b6e66f73118154fb25ff-2cd582ac58538c423f6e",
+      "project": "api",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:20.052Z",
+      "ended_at": "2026-12-16T07:08:20.097Z",
+      "rule_ids": [],
+      "location": {
+        "file": "tests/s1/flash-sale.api.spec.ts",
+        "line": 314
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-fb611a4e-b849-445d-9cf6-455bfed4e1e4",
+      "test_id": "b6e66f73118154fb25ff-66f816628f5c4181b877",
+      "project": "api",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:20.052Z",
+      "ended_at": "2026-12-16T07:08:20.331Z",
+      "rule_ids": [
+        "S1-R02"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.api.spec.ts",
+        "line": 227
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-b05e58bd-7687-409a-bde0-a5a3c3bcf0b8",
+      "test_id": "b6e66f73118154fb25ff-769ce1077349534dd088",
+      "project": "api",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:20.052Z",
+      "ended_at": "2026-12-16T07:08:20.108Z",
+      "rule_ids": [
+        "S1-R05"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.api.spec.ts",
+        "line": 196
+      }
+    },
+    {
+      "case_id": "S1",
+      "run_id": "S1-pw-1697ccad-72a4-4585-bdb0-ec9c14b7a454",
+      "test_id": "b6e66f73118154fb25ff-c4943f18891bb1198015",
+      "project": "api",
+      "seed_id": "s1-100-stock",
+      "app_commit": "c2e5dd6aaf6b6d76fd4fd5154b3bae3ea42a6b10+dirty",
+      "source_sha256": "ccfefb49a0805b3d4b59bf0f857238748c75650925ef13e782268d2aac9ba897",
+      "status": "passed",
+      "started_at": "2026-12-16T07:08:20.052Z",
+      "ended_at": "2026-12-16T07:08:20.110Z",
+      "rule_ids": [
+        "S1-R05"
+      ],
+      "location": {
+        "file": "tests/s1/flash-sale.api.spec.ts",
+        "line": 137
+      }
+    }
+  ]
+}

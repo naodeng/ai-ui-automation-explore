@@ -17,14 +17,13 @@ function evidenceKind(attachment) {
   return "test_result";
 }
 
-function ruleIdsFrom(title) {
-  let caseId;
-  const ruleIds = [];
-  for (const match of title.matchAll(/(?:(E1|M1|S1)-)?R(\d{2})/g)) {
-    caseId = match[1] ?? caseId;
-    if (caseId) ruleIds.push(`${caseId}-R${match[2]}`);
+export function ruleIdsFromAnnotations(caseId, annotations = []) {
+  const ids = annotations.filter((item) => item.type === "rule").map((item) => item.description);
+  if (ids.some((id) => typeof id !== "string" || !new RegExp(`^${caseId}-R0[1-5]$`).test(id)) ||
+      new Set(ids).size !== ids.length || (caseId === "E1" && ids.includes("E1-R05"))) {
+    throw new Error("Invalid rule annotation");
   }
-  return [...new Set(ruleIds)];
+  return ids.sort();
 }
 
 export async function writeTestEvidence(input) {
@@ -38,7 +37,7 @@ export async function writeTestEvidence(input) {
   ]);
 
   const capturedAt = input.endedAt;
-  const ruleIds = ruleIdsFrom(input.title);
+  const ruleIds = input.ruleIds ?? [];
   const networkSummaryPath = join(outputDirectory, "network-summary.json");
   const testResultPath = join(outputDirectory, "test-result.json");
   const evidenceIndexPath = join(outputDirectory, "evidence-index.json");
@@ -49,6 +48,10 @@ export async function writeTestEvidence(input) {
     case_id: input.caseId,
     run_id: input.testRunId,
     title: input.title,
+    location: input.testLocation ?? null,
+    session_id: input.sessionId ?? null,
+    test_id: input.testId ?? null,
+    retry: input.retry ?? 0,
     project: input.project,
     status: input.status,
     started_at: input.startedAt,
@@ -73,8 +76,9 @@ export async function writeTestEvidence(input) {
       captured_at: capturedAt,
       path: toRelativePath(rootDir, filePath),
       sha256: createHash("sha256").update(bytes).digest("hex"),
-      redaction_status: "synthetic_only",
-      classification: "public_synthetic",
+      // Raw attachments and errors may contain local control tokens or request data.
+      redaction_status: "review_required",
+      classification: "restricted",
       rule_ids: ruleIds,
       notes,
     });
@@ -112,6 +116,7 @@ export async function writeTestEvidence(input) {
     seed_id: input.seedId,
     contract_version: input.contractVersion,
     app_commit: input.appCommit,
+    ...(input.sourceSha256 ? { source_sha256: input.sourceSha256 } : {}),
     browser: input.browser,
     executor_version: input.executorVersion,
     started_at: input.startedAt,

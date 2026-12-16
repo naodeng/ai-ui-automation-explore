@@ -38,7 +38,7 @@ test("M1 baseline exposes the approved synthetic seed and read-only oracles", as
   });
 });
 
-test("Silver to Gold applies a strictly newer event and enables Gold-only authorization", async ({ trackedRequest: request }) => {
+test("Silver to Gold applies a strictly newer event and enables Gold-only authorization", { annotation: [{ type: "rule", description: "M1-R01" }] }, async ({ trackedRequest: request }) => {
   const response = await request.post("/api/scenarios/run", { data: { scenario_id: "silver_to_gold" } });
   expect(response.status()).toBe(201);
   const result = await response.json();
@@ -78,7 +78,7 @@ test("Silver to Gold applies a strictly newer event and enables Gold-only author
   });
 });
 
-test("Gold to Silver blocks the available old session from a new Gold-only purchase", async ({ trackedRequest: request }) => {
+test("Gold to Silver blocks the available old session from a new Gold-only purchase", { annotation: [{ type: "rule", description: "M1-R02" }] }, async ({ trackedRequest: request }) => {
   const response = await request.post("/api/scenarios/run", { data: { scenario_id: "gold_to_silver" } });
   expect(response.status()).toBe(201);
   const result = await response.json();
@@ -134,7 +134,7 @@ test("M1 Platinum renewal failure applies the approved Platinum to Gold example"
   expect(result.oracle.membership_authorization).toEqual({ status: "not_observed" });
 });
 
-test("duplicate and older event replays leave tier and event version unchanged", async ({ trackedRequest: request }) => {
+test("duplicate and older event replays leave tier and event version unchanged", { annotation: [{ type: "rule", description: "M1-R04" }] }, async ({ trackedRequest: request }) => {
   const created = await (await request.post("/api/runs")).json();
   const runId = created.state.run_id;
 
@@ -171,7 +171,7 @@ test("duplicate and older event replays leave tier and event version unchanged",
   });
 });
 
-test("M1-R03: a claimed synthetic coupon expires at the exact configured fake-clock boundary", async ({ trackedRequest: request }) => {
+test("M1-R03: a claimed synthetic coupon expires at the exact configured fake-clock boundary", { annotation: [{ type: "rule", description: "M1-R03" }] }, async ({ trackedRequest: request }) => {
   const created = await (await request.post("/api/runs")).json();
   const beforeExpiryResponse = await request.post("/api/clock/advance", {
     data: { run_id: created.state.run_id, seconds: 29 },

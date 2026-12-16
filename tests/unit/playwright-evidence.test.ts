@@ -18,6 +18,7 @@ test("P3-A writes a schema-shaped manifest and hashed Oracle evidence for each t
       caseId: "E1",
       testRunId: "E1-pw-0001",
       title: "E1-R01/R02: authoritative quote boundary",
+      ruleIds: ["E1-R01", "E1-R02"],
       project: "api",
       status: "failed",
       startedAt: "2026-11-25T01:00:00.000Z",

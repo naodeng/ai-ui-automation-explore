@@ -1,10 +1,11 @@
-import { type Page, type Response } from "@playwright/test";
+import { captureScreenshot } from "../support/capture-screenshot.ts";
+import { type Page, type Response, type TestInfo } from "@playwright/test";
 import { expect, test } from "../support/playwright-ui-test.ts";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
-import { ensureEvidenceDirectory, newRunId, resetRun } from "./support.ts";
+import { join, relative, resolve } from "node:path";
+import { newRunId, resetRun } from "./support.ts";
 
 test("E1 declares a local empty favicon to avoid the browser's default 404 request", async ({ page }) => {
   const consoleErrors: string[] = [];
@@ -83,10 +84,12 @@ async function writeE1MismatchEvidence(input: {
   oracleQuote: { quote_id: string; payable_cents: number; discount_cents: number };
   uiPayableCents: number;
   uiDiscountCents: number;
+  outputDirectory: string;
+  testInfo: TestInfo;
 }): Promise<void> {
-  const { page, runId, startedAt, quoteResponse, browserQuote, oracleSnapshot, oracleQuote, uiPayableCents, uiDiscountCents } = input;
-  const relativeDirectory = join("evidence/e1/run-contexts/p3-a", runId);
-  const directory = resolve(relativeDirectory);
+  const { page, runId, startedAt, quoteResponse, browserQuote, oracleSnapshot, oracleQuote, uiPayableCents, uiDiscountCents, outputDirectory } = input;
+  const directory = outputDirectory;
+  const relativeDirectory = relative(process.cwd(), directory);
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: resolve(directory, "ui.png") });
   const capturedAt = new Date().toISOString();
@@ -126,8 +129,8 @@ async function writeE1MismatchEvidence(input: {
       captured_at: capturedAt,
       path: join(relativeDirectory, file.file),
       sha256: createHash("sha256").update(bytes).digest("hex"),
-      redaction_status: "synthetic_only",
-      classification: "public_synthetic",
+      redaction_status: "review_required",
+      classification: "restricted",
       rule_ids: ["E1-R01"],
       notes: file.notes,
     };
@@ -177,12 +180,18 @@ async function writeE1MismatchEvidence(input: {
       notes: "This is a controlled synthetic sensitivity run; do not treat it as a production defect.",
     },
   }, null, 2)}\n`);
+  for (const file of files) {
+    const name = file.kind === "oracle_response" ? "p3-oracle-mismatch" : `mismatch-${file.file}`;
+    await input.testInfo.attach(name, {
+      path: resolve(directory, file.file),
+      contentType: file.kind === "screenshot" ? "image/png" : "application/json",
+    });
+  }
 }
 
-test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", async ({ page, trackedRequest: request }, testInfo) => {
+test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", { annotation: [{ type: "rule", description: "E1-R01" }, { type: "rule", description: "E1-R04" }] }, async ({ page, trackedRequest: request }, testInfo) => {
   const runId = newRunId();
   await resetRun(request, runId);
-  await ensureEvidenceDirectory();
   const prototype = await readFile(resolve("demos/ecommerce-checkout/prototype/index.html"), "utf8");
   await page.setContent(prototype);
   await expectE1VisualBar(page, "16px");
@@ -190,12 +199,12 @@ test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", async
   await expect(page.locator("#coupon-state")).toHaveCSS("color", "rgb(23, 102, 79)");
   const prototypeDesktopTotalFontSize = await page.locator("#payable").evaluate((element) => getComputedStyle(element).fontSize);
   expect(prototypeDesktopTotalFontSize).toBe("30px");
-  await page.screenshot({ path: "evidence/e1/e1-prototype-desktop-100.png" });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-prototype-desktop-100.png") });
   await page.setViewportSize({ width: 390, height: 844 });
   await expectE1VisualBar(page, "14px");
   const prototypeMobileTotalFontSize = await page.locator("#payable").evaluate((element) => getComputedStyle(element).fontSize);
   expect(prototypeMobileTotalFontSize).toBe("28px");
-  await page.screenshot({ path: "evidence/e1/e1-prototype-mobile-100.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-prototype-mobile-100.png"), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/?run_id=${encodeURIComponent(runId)}`);
@@ -206,11 +215,11 @@ test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", async
   await expect(page.locator("#payable")).toContainText("80.00");
   await expect(page.locator("#coupon-state")).toHaveCSS("color", "rgb(23, 102, 79)");
   await expect(page.locator("#payable-value")).toHaveCSS("font-size", prototypeDesktopTotalFontSize);
-  await page.screenshot({ path: "evidence/e1/e1-implementation-desktop-100.png" });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-implementation-desktop-100.png") });
   await page.setViewportSize({ width: 390, height: 844 });
   await expectE1VisualBar(page, "14px");
   await expect(page.locator("#payable-value")).toHaveCSS("font-size", prototypeMobileTotalFontSize);
-  await page.screenshot({ path: "evidence/e1/e1-implementation-mobile-100.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-implementation-mobile-100.png"), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole("button", { name: "创建沙盒订单" }).click();
@@ -218,14 +227,14 @@ test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", async
   await expect(page.locator("#lifecycle-coupon-status")).toHaveText("已锁定");
   await expect(page.getByRole("button", { name: "模拟支付" })).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: "evidence/e1/e1-r04-pending-desktop.png" });
-  await testInfo.attach("e1-r04-pending-desktop.png", { path: "evidence/e1/e1-r04-pending-desktop.png" });
+  const pendingScreenshot = testInfo.outputPath("e1-r04-pending-desktop.png");
+  await captureScreenshot(page, testInfo, { path: pendingScreenshot });
   await page.getByRole("button", { name: "模拟支付" }).click();
   await expect(page.getByRole("heading", { name: "沙盒模拟支付完成" })).toBeVisible();
   await expect(page.locator("#lifecycle-coupon-status")).toHaveText("模拟已使用");
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: "evidence/e1/e1-r04-paid-desktop.png" });
-  await testInfo.attach("e1-r04-paid-desktop.png", { path: "evidence/e1/e1-r04-paid-desktop.png" });
+  const paidScreenshot = testInfo.outputPath("e1-r04-paid-desktop.png");
+  await captureScreenshot(page, testInfo, { path: paidScreenshot });
 
   const oracle = await request.get("/__test/oracle/checkout", {
     params: { run_id: runId, seed_id: "e1-threshold", user_id: "user_e1" },
@@ -235,7 +244,7 @@ test("E1-R01/R04: checkout shows the 100 threshold and simulates payment", async
   expect(oracleBody.coupon).toMatchObject({ status: "sandbox_redeemed" });
 });
 
-test("E1-R04: cancellation releases C20 and returns to a fresh quote", async ({ page, trackedRequest: request }, testInfo) => {
+test("E1-R04: cancellation releases C20 and returns to a fresh quote", { annotation: [{ type: "rule", description: "E1-R04" }] }, async ({ page, trackedRequest: request }, testInfo) => {
   const runId = newRunId();
   await resetRun(request, runId);
   await page.goto(`/?run_id=${encodeURIComponent(runId)}`);
@@ -249,8 +258,8 @@ test("E1-R04: cancellation releases C20 and returns to a fresh quote", async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, 0));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.screenshot({ path: "evidence/e1/e1-r04-cancelled-mobile.png", fullPage: true });
-  await testInfo.attach("e1-r04-cancelled-mobile.png", { path: "evidence/e1/e1-r04-cancelled-mobile.png" });
+  const cancelledScreenshot = testInfo.outputPath("e1-r04-cancelled-mobile.png");
+  await captureScreenshot(page, testInfo, { path: cancelledScreenshot, fullPage: true });
 
   await page.getByRole("button", { name: "返回结算，创建新的沙盒订单" }).click();
   await expect(page.getByRole("heading", { name: "确认订单" })).toBeVisible();
@@ -273,11 +282,10 @@ test("E1-R04: cancellation releases C20 and returns to a fresh quote", async ({ 
   });
 });
 
-test("E1-R01: selecting the 99 boundary removes the discount", async ({ page, trackedRequest: request }) => {
+test("E1-R01: selecting the 99 boundary removes the discount", { annotation: [{ type: "rule", description: "E1-R01" }] }, async ({ page, trackedRequest: request }, testInfo) => {
   const startedAt = new Date();
   const runId = newRunId();
   await resetRun(request, runId);
-  await ensureEvidenceDirectory();
   const prototype = await readFile(resolve("demos/ecommerce-checkout/prototype/index.html"), "utf8");
   await page.setContent(prototype);
   await expectE1VisualBar(page, "16px");
@@ -286,12 +294,12 @@ test("E1-R01: selecting the 99 boundary removes the discount", async ({ page, tr
   await expect(page.locator("#coupon-state")).toHaveCSS("color", "rgb(166, 70, 36)");
   const prototypeDesktopTotalFontSize = await page.locator("#payable").evaluate((element) => getComputedStyle(element).fontSize);
   expect(prototypeDesktopTotalFontSize).toBe("30px");
-  await page.screenshot({ path: "evidence/e1/e1-prototype-desktop-99.png" });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-prototype-desktop-99.png") });
   await page.setViewportSize({ width: 390, height: 844 });
   await expectE1VisualBar(page, "14px");
   const prototypeMobileTotalFontSize = await page.locator("#payable").evaluate((element) => getComputedStyle(element).fontSize);
   expect(prototypeMobileTotalFontSize).toBe("28px");
-  await page.screenshot({ path: "evidence/e1/e1-prototype-mobile-99.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-prototype-mobile-99.png"), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/?run_id=${encodeURIComponent(runId)}`);
@@ -331,6 +339,8 @@ test("E1-R01: selecting the 99 boundary removes the discount", async ({ page, tr
       oracleQuote,
       uiPayableCents,
       uiDiscountCents,
+      outputDirectory: testInfo.outputPath("p3-a-mismatch", runId),
+      testInfo,
     });
   }
   expect(uiPayableCents, "E1 UI payable must match the read-only authoritative quote").toBe(oracleQuote.payable_cents);
@@ -340,10 +350,10 @@ test("E1-R01: selecting the 99 boundary removes the discount", async ({ page, tr
   await expect(page.locator("#payable")).toContainText("99.00");
   await expect(page.locator("#payable-value")).toHaveCSS("font-size", prototypeDesktopTotalFontSize);
   await expect(page.getByText("还差 ¥1.00 可使用")).toBeVisible();
-  await page.screenshot({ path: "evidence/e1/e1-implementation-desktop-99.png" });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-implementation-desktop-99.png") });
   await page.setViewportSize({ width: 390, height: 844 });
   await expectE1VisualBar(page, "14px");
   await expect(page.locator("#payable-value")).toHaveCSS("font-size", prototypeMobileTotalFontSize);
-  await page.screenshot({ path: "evidence/e1/e1-implementation-mobile-99.png", fullPage: true });
+  await captureScreenshot(page, testInfo, { path: testInfo.outputPath("e1-implementation-mobile-99.png"), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

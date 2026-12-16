@@ -1,6 +1,6 @@
 # Midscene.js
 
-**Status: narrow P4 E1 screenshot runs and one M1-R02 visual sample ran; the full tool assessment remains incomplete.** The article is still `draft / unverified`.
+**Status: narrow P4 E1 screenshot runs and one passing M1-R02 visual sample ran; a Dec 4 M1 follow-up failed during inference after two HTTP 400 responses. The full tool assessment remains incomplete.** The article is still `draft / unverified`.
 
 - Article depth: full article
 - Primary case: M1
@@ -13,6 +13,8 @@
 - The official Releases page marked [`v1.19.0`](https://github.com/web-infra-dev/midscene/releases/tag/v1.19.0) as latest. Visual runs used `@midscene/web@1.18.3`. A separate temporary project upgraded from 1.18.3 to 1.19.0, resolved the fixture and reporter imports, and passed one local Chromium smoke against synthetic `page.setContent()` HTML. No E1/M1 demo route or Midscene AI method ran.
 - The official repository license and installed package metadata identify MIT.
 - The official Playwright + ChatGPT setup documents Node.js `^20.19.0 || ^22.12.0 || >=24.0.0`. Visual runs used Node.js `26.13.1` and npm `11.20.0`; the package lifecycle check used Node.js `26.14.0` and npm `11.21.3`.
+- The official [Data Privacy page](https://www.midscenejs.com/data-privacy) says page data, including screenshots, is sent directly to the selected model provider; its [FAQ](https://www.midscenejs.com/faq) says DOM may also be sent for `aiAsk`/`aiQuery` when `domIncluded` is enabled. These are vendor statements, not an independent network audit.
+- Current official [Agent API Reference](https://www.midscenejs.com/reference/) describes `aiAct`, `aiQuery`, and `aiAssert`; this repository's P4 AI runs exercised screenshot `aiBoolean`, not those three APIs.
 
 ## Executed slice
 
@@ -24,15 +26,18 @@
 - The independent E1 Oracle checked subtotal 9,900¢, discount 0¢, payable 9,900¢, coupon `available`, and zero orders. No real or sandbox order was created.
 - Evidence and limitations: [P4 review](../../reports/P4_B_REVIEW.md), [reauthorized run record](../../evidence/tool-runs/playwright-mcp/p4-e1-visual-reauthorized-20261203.json), and [article draft](../../content/blog/drafts/tools/07-midscene.md).
 - One separately approved M1-R02 visual slice passed on a synthetic Gold→Silver scenario. The model checked only whether the visible Silver tier and denied Gold-only outcome were readable; the independent Oracle confirmed denial for the old session, Silver at event version 6, retained historical coupon, and zero orders. See the [M1 run record](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-20261203.json) and [actual model input](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-visual-model-input-20261203.jpg). The visual result does not prove authorization correctness.
+- An additional M1-R02 follow-up on Dec 4 used the same synthetic state and screenshot-only assertion. Midscene sent two provider requests after an automatic retry; both returned HTTP 400 with `x-openai-authorization-error: 400`, and no visual judgment was produced. The provider did not confirm the cause. The independent Oracle remained unchanged: the old session was denied Gold-only authorization, the effective tier was Silver at event version 6, and the seeded historical coupon remained `valid_at_seed`. See the [sanitized failed-run record](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-midscene-followup-20261204.json) and [390×844 synthetic screenshot](../../evidence/tool-runs/playwright-mcp/p4-m1-r02-midscene-followup-20261204.png). No further model attempt was made.
 
 ## Remaining work
 
 - **Partially run:** one M1-R02 visual slice, a clean-install fixture-only smoke, and a package-only 1.19.0 upgrade/import/fixture-smoke/uninstall check. The full M1 primary-case assessment, AI Quick Start (sign-in plus model action/assertion), E1/M1 demo-route E2E on 1.19.0, and cross-case and cross-viewport evaluation remain **NOT RUN**.
 - Accuracy, false-positive/negative rates, monetary cost, telemetry, and other process network traffic remain unmeasured or unverified. The model output is candidate evidence and does not replace the business Oracle.
-- No further model run is authorized by this record. Keep the article `draft / unverified` until the missing evidence and technical, QA, and editorial reviews are complete.
+- No additional model run is authorized by this record after the failed follow-up; a retry needs renewed provider authorization. Keep the article `draft / unverified` until the missing evidence and technical, QA, and editorial reviews are complete.
 
 ## Official references
 
 - [Releases](https://github.com/web-infra-dev/midscene/releases)
 - [License](https://github.com/web-infra-dev/midscene/blob/main/LICENSE)
 - [Playwright Test + ChatGPT setup](https://www.midscenejs.com/get-started/web-sdk-chatgpt)
+- [Data privacy](https://www.midscenejs.com/data-privacy)
+- [Shared Agent APIs](https://www.midscenejs.com/reference/)

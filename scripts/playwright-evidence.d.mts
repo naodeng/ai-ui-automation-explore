@@ -11,6 +11,11 @@ export interface TestEvidenceInput {
   caseId: "E1" | "M1" | "S1";
   testRunId: string;
   title: string;
+  testLocation?: { file: string; line: number };
+  ruleIds?: string[];
+  sessionId?: string;
+  testId?: string;
+  retry?: number;
   project: string;
   status: "passed" | "failed" | "blocked" | "incomplete" | "not_run";
   startedAt: string;
@@ -18,6 +23,7 @@ export interface TestEvidenceInput {
   seedId: string;
   contractVersion: string;
   appCommit: string;
+  sourceSha256?: string;
   browser: string;
   executorVersion: string;
   businessRunIds: string[];
@@ -39,3 +45,4 @@ export interface TestEvidenceArtifacts {
 
 export function writeTestEvidence(input: TestEvidenceInput): Promise<TestEvidenceArtifacts>;
 export function createTestRunId(caseId: TestEvidenceInput["caseId"]): string;
+export function ruleIdsFromAnnotations(caseId: TestEvidenceInput["caseId"], annotations?: Array<{ type: string; description?: string }>): string[];

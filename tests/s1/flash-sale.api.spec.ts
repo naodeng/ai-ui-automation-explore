@@ -1,7 +1,7 @@
 import { type APIRequestContext } from "@playwright/test";
 import { expect, test } from "../support/playwright-api-test.ts";
 import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname } from "node:path";
 
 const seedId = "s1-100-stock";
 
@@ -23,7 +23,7 @@ async function readOracle(request: APIRequestContext, runId: string) {
   );
 }
 
-test("S1-R01–R04: pre-open denial, one successful purchase, user cap, idempotency and stock Oracle", async ({ trackedRequest: request }) => {
+test("S1-R01–R04: pre-open denial, one successful purchase, user cap, idempotency and stock Oracle", { annotation: [{ type: "rule", description: "S1-R01" }, { type: "rule", description: "S1-R02" }, { type: "rule", description: "S1-R03" }, { type: "rule", description: "S1-R04" }] }, async ({ trackedRequest: request }, testInfo) => {
   const created = await createRun(request);
   const runId = created.state.run_id as string;
   expect(created.state).toMatchObject({
@@ -128,11 +128,13 @@ test("S1-R01–R04: pre-open denial, one successful purchase, user cap, idempote
     },
     oracle,
   };
-  await mkdir(resolve("evidence/s1/run-contexts"), { recursive: true });
-  await writeFile(resolve("evidence/s1/run-contexts/s1-r01-r04-api.json"), JSON.stringify(evidence, null, 2) + "\n");
+  const evidencePath = testInfo.outputPath("s1-r01-r04-api.json");
+  await mkdir(dirname(evidencePath), { recursive: true });
+  await writeFile(evidencePath, JSON.stringify(evidence, null, 2) + "\n");
+  await testInfo.attach("s1-r01-r04-api", { path: evidencePath, contentType: "application/json" });
 });
 
-test("S1-R05: cancellation releases stock once and allows a new reservation", async ({ trackedRequest: request }) => {
+test("S1-R05: cancellation releases stock once and allows a new reservation", { annotation: [{ type: "rule", description: "S1-R05" }] }, async ({ trackedRequest: request }) => {
   const created = await createRun(request);
   const runId = created.state.run_id as string;
   await request.post("/api/clock/advance", { data: { run_id: runId, seconds: 10 } });
@@ -191,7 +193,7 @@ test("S1-R05: cancellation releases stock once and allows a new reservation", as
   expect((await duplicateCompletion.json()).state.stock_movements).toHaveLength(5);
 });
 
-test("S1-R05: timeout releases at the exact Fake Clock boundary and only once", async ({ trackedRequest: request }) => {
+test("S1-R05: timeout releases at the exact Fake Clock boundary and only once", { annotation: [{ type: "rule", description: "S1-R05" }] }, async ({ trackedRequest: request }) => {
   const created = await createRun(request);
   const runId = created.state.run_id as string;
   await request.post("/api/clock/advance", { data: { run_id: runId, seconds: 10 } });
@@ -222,7 +224,7 @@ test("S1-R05: timeout releases at the exact Fake Clock boundary and only once", 
   expect(await completionAfterExpiry.json()).toMatchObject({ error: "invalid_order_transition" });
 });
 
-test("S1-R02: bounded concurrent reservations and completions conserve the local synthetic stock", async ({ trackedRequest: request }) => {
+test("S1-R02: bounded concurrent reservations and completions conserve the local synthetic stock", { annotation: [{ type: "rule", description: "S1-R02" }] }, async ({ trackedRequest: request }, testInfo) => {
   const created = await createRun(request);
   const runId = created.state.run_id as string;
   await request.post("/api/clock/advance", { data: { run_id: runId, seconds: 10 } });
@@ -274,9 +276,10 @@ test("S1-R02: bounded concurrent reservations and completions conserve the local
   expect(new Set(oracle.orders.map((order: { order_id: string }) => order.order_id)).size).toBe(100);
   expect(oracle.stock_ledger_checksum).toMatch(/^[a-f0-9]{64}$/);
 
-  await mkdir(resolve("evidence/s1/run-contexts"), { recursive: true });
+  const evidencePath = testInfo.outputPath("s1-r02-concurrent-reservations.json");
+  await mkdir(dirname(evidencePath), { recursive: true });
   await writeFile(
-    resolve("evidence/s1/run-contexts/s1-r02-concurrent-reservations.json"),
+    evidencePath,
     JSON.stringify(
       {
         case_id: "S1",
@@ -303,6 +306,9 @@ test("S1-R02: bounded concurrent reservations and completions conserve the local
       2,
     ) + "\n",
   );
+  await testInfo.attach("s1-r02-concurrent-reservations", {
+    path: testInfo.outputPath("s1-r02-concurrent-reservations.json"), contentType: "application/json",
+  });
 });
 
 test("FlashSaleOracle fails closed for unknown runs and clock input is bounded", async ({ trackedRequest: request }) => {

@@ -7,7 +7,7 @@ test("E1 default run isolation: cart API rejects requests without a run_id", asy
   expect(await response.json()).toMatchObject({ error: "invalid_run_id" });
 });
 
-test("E1-R01: authoritative quote enforces the 99/100 C20 boundary", async ({ trackedRequest: request }) => {
+test("E1-R01: authoritative quote enforces the 99/100 C20 boundary", { annotation: [{ type: "rule", description: "E1-R01" }] }, async ({ trackedRequest: request }) => {
   const runId = newRunId();
   await resetRun(request, runId);
 
@@ -39,7 +39,7 @@ test("E1-R01: authoritative quote enforces the 99/100 C20 boundary", async ({ tr
   });
 });
 
-test("E1-R02/R03: order equals its quote and the same key creates one order", async ({ trackedRequest: request }) => {
+test("E1-R02/R03: order equals its quote and the same key creates one order", { annotation: [{ type: "rule", description: "E1-R02" }, { type: "rule", description: "E1-R03" }] }, async ({ trackedRequest: request }) => {
   const runId = newRunId();
   await resetRun(request, runId);
 
@@ -78,7 +78,7 @@ test("E1-R02/R03: order equals its quote and the same key creates one order", as
   expect(oracle.orders[0].payable_cents).toBe(8_000);
 });
 
-test("E1-R04: payment reserves then consumes C20 exactly once", async ({ trackedRequest: request }) => {
+test("E1-R04: payment reserves then consumes C20 exactly once", { annotation: [{ type: "rule", description: "E1-R04" }] }, async ({ trackedRequest: request }) => {
   const runId = newRunId();
   await resetRun(request, runId);
   const quoteResponse = await request.post("/api/checkout/quote", {
@@ -129,7 +129,7 @@ test("E1-R04: payment reserves then consumes C20 exactly once", async ({ tracked
   expect((await cancelAfterPayment.json()).error).toBe("invalid_order_transition");
 });
 
-test("E1-R04: cancellation releases C20 for a later sandbox order and blocks payment", async ({ trackedRequest: request }) => {
+test("E1-R04: cancellation releases C20 for a later sandbox order and blocks payment", { annotation: [{ type: "rule", description: "E1-R04" }] }, async ({ trackedRequest: request }) => {
   const runId = newRunId();
   await resetRun(request, runId);
   const quoteResponse = await request.post("/api/checkout/quote", {
@@ -180,7 +180,7 @@ test("E1-R04: cancellation releases C20 for a later sandbox order and blocks pay
   ]);
 });
 
-test("E1-R04: stale discounted quotes cannot reserve an already reserved coupon", async ({ trackedRequest: request }) => {
+test("E1-R04: stale discounted quotes cannot reserve an already reserved coupon", { annotation: [{ type: "rule", description: "E1-R04" }] }, async ({ trackedRequest: request }) => {
   const runId = newRunId();
   await resetRun(request, runId);
   const firstQuoteResponse = await request.post("/api/checkout/quote", {

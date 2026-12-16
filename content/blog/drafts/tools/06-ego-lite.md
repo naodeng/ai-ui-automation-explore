@@ -5,8 +5,8 @@ series: "AI 驱动的 Web UI 自动化测试工具实战"
 tool: "ego-lite / ego-browser Skill"
 depth: "完整篇"
 priority: "P0"
-status: "outline"
-reference_entry_checked_at: "2026-11-24"
+status: "draft"
+reference_entry_checked_at: "2026-12-04"
 source: "https://github.com/citrolabs/ego-lite"
 primary_case: "M1"
 tags: ["QA", "UI自动化", "AI测试", "工具实战"]
@@ -14,97 +14,105 @@ tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 
 # ego-lite / ego-browser Skill 实战：从浏览器操作到可维护的 UI 自动化测试
 
-> **写作状态：待撰写的详细骨架，不是已验证教程。** 文章发布前必须核查版本、安装命令、截图/Trace 与业务证据。适合读者、预计篇幅由「完整篇」控制。
+ego-lite 是面向人和 AI Agent 的本地浏览器应用。Agent 通过 `ego-browser` Skill 在自己的 TaskSpace 中读取页面结构、导航和操作；人可以继续使用自己的浏览空间。对 QA 来说，它适合探索本地 Web 流程和观察交互状态，不能单独充当业务 Oracle，也不是 Playwright Test 这样的持续回归 Runner。
 
-## 0. 本篇读完能做什么
-- 认识 `ego-lite / ego-browser Skill` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
-- 在授权的本地 Demo 完成一个可复现测试任务，保存清晰证据。
-- 判断该工具能够独立执行什么、必须结合 Playwright/API/人工验证什么。
+本文依据 2026-12-04 核对的官方资料与一次本机 M1-R02 合成场景编写。实测只覆盖一次 Gold→Silver 降级后的旧会话授权；没有调用模型、创建订单、访问真实站点、捕获网络遥测或运行测试套件。
 
-## 1. 工具是什么，为什么 QA 应该了解？
-- **一句话差异点：** 人和 Agent 共享浏览器状态；通过 ego-browser Skill 进行导航和交互。
-- 类型：Agent 共享浏览器；文章深度：完整篇；建议写作排期：P0。
-- 目标读者：已有 Playwright/编码基础或准备建设 UI 回归的 QA。
-- 与基础 Playwright Test 的关系：解释是执行工具、SDK、Agent、诊断器、评估环境还是托管基础设施，明确是否能够产出**可重复、可断言、可集成 CI 的测试**。
+## 安装与版本
 
-## 2. 适用场景与不能替代什么
-- 推荐：人和 Agent 共享浏览器状态；通过 ego-browser Skill 进行导航和交互。
-- **能力边界：** 依赖 ego lite 应用和本机 Host；共享真实登录态可能扩大权限风险。
-- 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
+核查时官方最新 Release 为 v2.2.1（2026-11-16），仓库许可证为 MIT。官方 README 列出 macOS 和 Windows；Linux 仍在 roadmap。官方提供两种入口：下载 Ego Lite 应用，或只安装 Skill：
 
-## 3. 下载安装与环境准备（待版本核验）
-- [ ] 从官方链接核查当期稳定版本、许可、系统与 Node/Python/JDK 要求。
-- [ ] macOS + Codex Desktop/CLI 的实际安装路径；必要时补 Linux/Windows 差异。
-- [ ] 使用测试浏览器 Profile、独立 Session 和本地可重置 Demo；确认最小权限。
-- [ ] 安装、卸载、升级和故障排查命令必须**运行验证后**再插入正文。
-- [ ] 记录执行日期、工具版本、完整命令、退出码、截图及无敏感信息的配置。
+```bash
+npx skills add citrolabs/ego-lite
+```
 
-> 原始依据：[ego-lite / ego-browser Skill 官方项目或文档](https://github.com/citrolabs/ego-lite)。不得把其他工具的命令直接移植过来。
+官方说明首次使用 Skill 执行浏览器任务时会引导安装 Ego Lite 应用；首次启动还会询问是否迁移 Chrome 数据。迁移会带入既有登录、Cookie、扩展和书签。QA 评估应避免导入个人浏览器数据，用合成账号和本地目标运行。
 
-## 4. 第一个可复现的 Quick Start
-- **Given**：本地 Demo 已初始化、测试账号/数据已重置。
-- **When**：使用 `ego-lite / ego-browser Skill` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
-- **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
-- 待补：逐条安装命令、操作步骤、关键配置、预期输出、失败排查图。
+本机已有 `ego-browser`。运行 `ego-browser skill` 得到 `ego-browser usage guide v2.2.1 (macos)`；Ego Lite Host 能在 Full Access 下启动空白 TaskSpace。我们没有运行 `npx skills add`，也没有单独读取 App bundle build number，因此这轮验证的是现有 Skill/Host 可启动，不是全新安装流程。
 
-## 5. 主案例：M1｜会员等级升级与降级
-- 示例业务规则：Demo：普通/银/金/铂金；银升金解锁金卡专享，金降银后旧会话不得继续新建金卡专享订单；旧领券按自身有效期保留；UI 30 模拟秒内同步。
-- **风险假设：** 降级越权、旧会话、缓存陈旧、历史权益误删。
-- 测试动作（根据该工具实际能力删减）：
-  1. 使用测试事件将银卡升级为金卡，验证展示与服务端鉴权。
-  2. 模拟金卡降银卡，不刷新旧 Token 检查高级权益无法再次使用。
-  3. 重复或乱序投递等级事件，验证等级不倒退且历史权益策略正确。
-- 独立验证：`membership_authorization + membership_events + entitlement_ledger + fake_clock`。
-- 安全限制：只能变更测试用户的 Fixture 会员状态。
-- 输出：操作日志 / 截图 / 测试断言 / 后端只读证据 / 可复现步骤；不支持的证据标记为「需用其他工具补齐」。
+官方 README 声称浏览数据和 Cookie 保存在本机，并将数据收集描述为较窄的产品信号（例如是否设为默认浏览器）。本轮没有抓包或系统级网络审计，遥测结论仍是 **UNVERIFIED**。不能把产品说明改写成我们已经证明“没有外发流量”。
 
-## 6. 另两个案例：适用性迁移
-- **E1 电商优惠券与下单**：在 99 元与 100 元边界切换优惠券并检查 UI 与报价 API 一致；要使用 `checkout_quote + order_ledger + coupon_ledger` 验证关键结论。
-- **S1 商品秒杀**：测试开售前/开售瞬间/售罄后的按钮和排队状态；要使用 `campaign_clock + flashsale_ledger + user_order_ledger` 验证关键结论。
+## 运行方式与工具定位
 
+ego-browser 通过 Node.js API 控制 Ego Lite Host。开始前先运行 `ego-browser skill`，再按当前指南使用 TaskSpace 和 Page API。页面 Snapshot 提供结构化文本；截图可保留视觉状态。Skill API 不是 Playwright，不能因为有相似的 `click`、`goto` 命名就直接套用 Playwright 的 locator、expect 或 context API。
 
-## 7. 从一次探索到持续 UI 自动化
-- [ ] 将可重复步骤转换为明确的测试名称、前置条件、固定测试数据、稳定定位器和断言。
-- [ ] 用 Playwright Test / 对应 Runner 把业务 Oracle 纳入断言，不依赖仅凭截图的模型判断。
-- [ ] 明确哪些步骤是 LLM 推理，哪些步骤应使用确定性代码；至少重复执行三轮验证稳定性。
-- [ ] 建立 Trace、Screenshot、Network 和 Report 的最小证据集；敏感字段脱敏。
-- [ ] 在 CI 中使用环境隔离、失败证据保留和阻断/非阻断门禁。
+本机 M1 实测的核心调用如下。示例里的 CSS 选择器是依据这份 Demo 的 Gold→Silver 场景卡片确定的，换到其他页面必须重新核实：
 
-## 8. 进阶：针对本工具必须展开的能力
-Skill 版本核验；会话隔离；将探索结果转换为独立 Playwright 测试。
+```js
+const task = await taskSpace("M1-R02");
+const page = task.page("p1");
+await page.goto("http://127.0.0.1:4180/");
+console.log(await page.snapshot());
 
-## 9. FAQ（逐题写出可验证答案）
-### Q1. Skill 是否能脱离应用？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+const selector =
+  ".scenario-list > article.scenario-row:nth-of-type(2) button.scenario-action";
+await page.click(selector, { label: "Run Gold to Silver downgrade" });
+console.log(await page.snapshot({ scope: "full_page" }));
+```
 
-### Q2. 与 agent-browser 区别？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+真实运行分成多次 `ego-browser nodejs` 调用：先创建 TaskSpace、读取初始 Snapshot，再点击已确认的场景按钮，最后保存 Snapshot 和全页截图。工作结束后另开一条脚本调用 `task.finish({ keep: [] })` 关闭页面。完整运行和 Oracle 结果见[脱敏记录](../../../../evidence/tool-runs/ego-lite/m1-r02-20261204.json)；[截图](../../../../evidence/tool-runs/ego-lite/m1-r02-20261204.png)显示本地 UI 状态。
 
-### Q3. 如何避开真实账号？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+## M1-R02：降级后检查旧会话
 
-### Q4. 如何导出证据？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+### 契约和步骤
 
-## 10. 常见失败与排查
-- 安装/版本不一致、浏览器启动失败、会话丢失、测试数据污染、元素变化/模型误判。
-- 每项给出：现象 → 根因排查 → 证据 → 修复 → 回归确认；未经复现不得写成“已解决”。
+M1-R02 的合成规则是：Gold 降到 Silver 后，旧会话不能再发起新的 Gold-only 购买。它只允许变更本地测试 Fixture；不接触真实会员或支付数据。
 
-## 11. 权限与安全
-- 只在授权 `localhost` Demo 与允许域名测试；禁用真实支付、生产秒杀并发、危险写操作。
-- Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
-- 如需 Cloud / 第三方模型，先审批数据流和留存策略；如支持任意代码执行，要隔离运行。
+1. 在本地 Demo 打开一个 Gold Fixture，确认旧会话标记为可用。动作前独立读取 `/api/state` 和 `/api/oracle`；等级为 Gold、事件版本 v5，旧会话授权尚未观测。
+2. 在 ego-browser TaskSpace 中运行 Gold→Silver 场景。Demo 应用 `renewal_failed_at_period_end`，保留旧会话，并探测该会话发起 Gold-only 购买的授权结果。
+3. 从浏览器之外读取 `/api/state`、`/api/oracle` 和 `/api/authorization?session_kind=old`，核实页面观察之外的服务端事实。
 
-## 12. 结论：何时值得使用，何时别用？
-给出**适用性判断**，而不是无证据的排名。区分：新手尝试、已有回归框架、复杂视觉组件、研究型 Agent 试验。
+### 一次运行结果
 
-## 13. 写作验收与证据清单
-- [ ] 官方版本/命令/兼容矩阵已核对，标注核对日期与固定版本。
-- [ ] Quick Start 本机复现成功，包含安装/截图/日志。
-- [ ] 主案例有前后状态 + 业务 Oracle；如果没有运行，明确写「未实测」。
-- [ ] 至少 3 条 FAQ + 1 个进阶用例；避免夸大工具自主发现 Bug 的能力。
-- [ ] `status` 从 `outline` 改 `draft`，复核与实测后才改 `published`。
+本次合成 Run ID 为 `m1-6e346b0d-7435-46ab-a49b-e204fc0be33a`，Seed 为 `m1-gold-to-silver`。Ego Lite 页面显示当前等级 Silver、事件版本 v6、旧会话仍可用，Gold-only 授权拒绝。独立 Oracle 返回 `decision: denied`、`effective_tier: silver`、`event_version: 6`；会员事件账本记录 v6 从 Gold 到 Silver 的 `renewal_failed_at_period_end`。历史优惠券在 Seed 时点仍为 `valid_at_seed`。这轮没有推进模拟时钟，也没有提交购买。
 
-## 参考
-- https://github.com/citrolabs/ego-lite
-- 业务契约：`content/blog/cases/M1-会员等级升级与降级.md`（以本仓库 `contracts/cases/M1.yaml` 中待审批的模拟业务规则为准）。
+**结论：本次单次运行对 M1-R02 为 PASS。** 旧会话仍然存在而授权被拒绝，说明本案例观察的是服务端有效等级下的授权判断，不是通过销毁旧会话令牌来制造拒绝。这个结果只适用于该合成 Run，不能推断生产系统表现。
+
+测试前页面首次加载产生 Run `m1-f39e48f9-d4c2-4a3e-b6d7-5abd3b347380`；点击降级场景后 Demo 创建独立 Run `m1-6e346b0d-7435-46ab-a49b-e204fc0be33a`。动作后 URL 更新到了新 Run。截图与 JSON 记录均保存在本仓库 `evidence/tool-runs/ego-lite/`。
+
+## 从探索走向回归
+
+一次 Agent 操作可以帮助 QA 快速理解页面、发现需要验证的状态，并记录稳定步骤；持续回归仍应转成确定性测试：
+
+- 固定 Seed、账号和模拟时钟，明确每个测试的前置状态。
+- 使用稳定定位器与显式断言；对关键授权结论直接查询独立 Oracle。
+- 让 Playwright Test 执行可重复流程，把浏览器探索产生的截图作为辅助证据，而不是业务正确性的唯一证明。
+- 在稳定之前重复运行，记录 Run ID、工具版本、截图和失败原因；未经验证的步骤不要直接塞进 CI。
+
+本轮没有把 ego-browser 操作自动转换成 Playwright 测试，也没有运行 Playwright 或项目测试套件。因此稳定性、CI 适配和失败重试行为均为 **NOT RUN**。
+
+## 权限与证据边界
+
+ego-lite 的产品设计强调人和 Agent 共用浏览器状态、各自在独立 Space 中工作。对测试工具而言，Space 有助于减少标签页和任务相互干扰；它不等于对真实登录态的安全隔离证明。官方文档也说明可以继承浏览器登录态，所以应把页面内容当作不可信输入，Agent 只能访问任务允许的域名和合成数据。
+
+本次仅打开 `127.0.0.1:4180`，不迁移 Chrome 数据、不访问外网、不调用模型。浏览器 Snapshot 和截图证明 UI 所显示的状态；业务结论由 Demo 的只读 Oracle 独立核验。未测指标包括遥测、真实 Profile 隔离、工具速度、Token 成本、连续多次成功率和多案例覆盖。
+
+## 常见问题
+
+### ego-browser Skill 可以脱离 Ego Lite 应用运行吗？
+
+官方提供只安装 Skill 的方式，但其 Quick Start 说明首次执行浏览任务时仍要安装 Ego Lite 应用。因此 Skill 是连接层，实际浏览器 Host 仍是运行条件。本机验证的是既有安装可启动，不是全新机器的安装路径。
+
+### TaskSpace 是否保证 Agent 无法接触用户登录态？
+
+不能据本轮结果这样承诺。TaskSpace 让不同 Agent 任务有各自空间，官方同时把复用登录浏览器状态作为产品能力。我们的实验没有导入或访问个人 Profile，也没有进行权限隔离审计。
+
+### 截图能证明 M1-R02 通过吗？
+
+不能单独证明。截图和 Snapshot 记录了 UI 呈现；本次通过依据是独立 Oracle 对旧会话授权返回拒绝、有效等级为 Silver。其他案例同样需要其对应的业务账本或服务端 Oracle。
+
+### 如何把探索步骤放进 CI？
+
+不要直接把自然语言操作当作回归测试。把验证过的稳定步骤改写成 Playwright Test，固定 Fixture、时间和定位器，并把独立授权 Oracle 纳入断言。本次没有完成转换或 CI 验证。
+
+## 结论
+
+当 QA 需要在本地或授权环境中和 Agent 并行探索页面，并且确实需要现有浏览器状态时，ego-lite 值得纳入评估。它能否减少任务步骤或提升成功率，需要按组织环境测量；本轮没有做速度、成本或对比基准。对本地 M1-R02，浏览器操作和独立 Oracle 在单次运行中一致。持续回归仍应由确定性 Runner、稳定测试数据和业务断言承担。
+
+## 参考与复核材料
+
+- [ego-lite 官方仓库与 README](https://github.com/citrolabs/ego-lite)
+- [v2.2.1 官方 Release](https://github.com/citrolabs/ego-lite/releases/tag/v2.2.1)
+- [ego-browser Skill](https://github.com/citrolabs/ego-lite/blob/main/skills/ego-browser/SKILL.md)
+- 本地规则：[M1 合同](../../../../contracts/cases/M1.yaml)；[M1 Demo 说明](../../../../demos/membership-lifecycle/README.zh-CN.md)
+- 运行证据：[M1-R02 JSON](../../../../evidence/tool-runs/ego-lite/m1-r02-20261204.json)、[全页截图](../../../../evidence/tool-runs/ego-lite/m1-r02-20261204.png)、[安装核验](../../../../evidence/tool-runs/ego-lite/research-install-20261204.md)

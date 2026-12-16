@@ -1,110 +1,135 @@
 ---
-title: "Playwright Test Agents 实战：从浏览器操作到可维护的 UI 自动化测试"
+title: "Playwright Test Agents：从测试计划到可审查的回归用例"
 slug: "playwright-test-agents"
 series: "AI 驱动的 Web UI 自动化测试工具实战"
 tool: "Playwright Test Agents"
 depth: "完整篇"
 priority: "P1"
-status: "outline"
-reference_entry_checked_at: "2026-11-24"
+status: "draft"
+reference_entry_checked_at: "2026-12-04"
 source: "https://playwright.dev/docs/test-agents"
 primary_case: "E1"
 tags: ["QA", "UI自动化", "AI测试", "工具实战"]
 ---
 
-# Playwright Test Agents 实战：从浏览器操作到可维护的 UI 自动化测试
+# Playwright Test Agents：从测试计划到可审查的回归用例
 
-> **写作状态：待撰写的详细骨架，不是已验证教程。** 文章发布前必须核查版本、安装命令、截图/Trace 与业务证据。适合读者、预计篇幅由「完整篇」控制。
+> **写作状态：`draft`，单次隔离 E1 Agent 流程已运行，尚未完成工具级验证。** 官方资料、本机包版本与许可已核对；Planner、Generator 和 Healer 在本机合成 E1 Demo 上完成了有限实测。本文记录一次边界用例与一次独立过期定位器修复，不代表完整测试覆盖、稳定性验证或已可直接复制的 Quick Start。
 
-## 0. 本篇读完能做什么
-- 认识 `Playwright Test Agents` 在 **UI 自动化、AI 辅助测试和探索性测试** 中的真实位置。
-- 在授权的本地 Demo 完成一个可复现测试任务，保存清晰证据。
-- 判断该工具能够独立执行什么、必须结合 Playwright/API/人工验证什么。
+## 0. 读完后能做什么
 
-## 1. 工具是什么，为什么 QA 应该了解？
-- **一句话差异点：** Planner → Generator → Healer，从探索计划生成、维护自动化测试。
-- 类型：AI 生成与维护测试；文章深度：完整篇；建议写作排期：P1。
-- 目标读者：已有 Playwright/编码基础或准备建设 UI 回归的 QA。
-- 与基础 Playwright Test 的关系：解释是执行工具、SDK、Agent、诊断器、评估环境还是托管基础设施，明确是否能够产出**可重复、可断言、可集成 CI 的测试**。
+- 分辨 Playwright Test Runner 与由 LLM Host 驱动的三个 Agent：Planner、Generator、Healer。
+- 追踪自然语言测试计划如何变成 Playwright 测试，以及哪些产物必须人工审查。
+- 用独立报价和订单 Oracle 判断测试是否覆盖业务规则，而不是只看 Agent 是否报告通过。
 
-## 2. 适用场景与不能替代什么
-- 推荐：Planner → Generator → Healer，从探索计划生成、维护自动化测试。
-- **能力边界：** Healer 可能把真缺陷误判为测试失效，须有人审查。
-- 明确区分：操作执行成功、业务断言成立、安全合规通过、回归持续稳定四种不同结论。
+## 1. 工具是什么
 
-## 3. 下载安装与环境准备（待版本核验）
-- [ ] 从官方链接核查当期稳定版本、许可、系统与 Node/Python/JDK 要求。
-- [ ] macOS + Codex Desktop/CLI 的实际安装路径；必要时补 Linux/Windows 差异。
-- [ ] 使用测试浏览器 Profile、独立 Session 和本地可重置 Demo；确认最小权限。
-- [ ] 安装、卸载、升级和故障排查命令必须**运行验证后**再插入正文。
-- [ ] 记录执行日期、工具版本、完整命令、退出码、截图及无敏感信息的配置。
+Playwright Test Agents 是随 Playwright 提供的三份 Agent 定义，由所选 AI Host 调用 Playwright MCP 工具：Planner 探索页面并输出 Markdown 计划，Generator 根据计划生成测试并现场检查定位器与断言，Healer 重跑失败测试并提出修复。它们与负责执行和断言的 Playwright Test Runner 分工不同；Agent 定义并不是独立托管服务或独立模型。官方版本历史从 Playwright 1.56 开始列出这三种 Agent，当前官方发行说明列出 1.65；本机仓库锁定并运行 `@playwright/test@1.65.1`，npm Registry 的 `playwright@latest` 为 `1.65.2`（核验日期 2026-12-04）。
 
-> 原始依据：[Playwright Test Agents 官方项目或文档](https://playwright.dev/docs/test-agents)。不得把其他工具的命令直接移植过来。
+## 2. 适用场景和边界
 
-## 4. 第一个可复现的 Quick Start
-- **Given**：本地 Demo 已初始化、测试账号/数据已重置。
-- **When**：使用 `Playwright Test Agents` 完成页面观察 → 目标控件定位 → 安全操作 → 采集截图/日志。
-- **Then**：有真实、可追踪的浏览器观察记录；有服务端只读 Oracle 时才能声称业务断言通过。
-- 待补：逐条安装命令、操作步骤、关键配置、预期输出、失败排查图。
+- **适合：** 有可重置应用、Seed 测试和明确需求时，辅助探索路径、整理测试计划、生成第一版 Playwright 用例。
+- **不替代：** 业务契约、测试 Oracle、代码评审和确定性 CI。生成的选择器或断言可能不符合规则；Agent 报告通过不是业务正确的证明。
+- **Healer 风险：** 官方文档说明它会重放失败步骤、检查页面、建议修补并重跑；它也可能把认为功能损坏的测试标为跳过。本机 1.65.1 生成的 Codex Healer 定义还允许修改断言和使用 `test.fixme()`。每次改动都要审阅 diff 和原始失败；不得为绿灯弱化预期结果。
 
-## 5. 主案例：E1｜电商优惠券与下单
-- 示例业务规则：Demo：购物车小计达到 100 元时 C20 抵扣 20 元；99 元不得享受优惠；相同幂等键不能创建多个有效订单。
-- **风险假设：** 金额漂移、重复下单、优惠券状态不一致。
-- 测试动作（根据该工具实际能力删减）：
-  1. 在 99 元与 100 元边界切换优惠券并检查 UI 与报价 API 一致。
-  2. 选择优惠券后修改数量、刷新或返回购物车并重新计算。
-  3. 快速重复提交订单，读取只读订单账本验证无重复订单。
-- 独立验证：`checkout_quote + order_ledger + coupon_ledger`。
-- 安全限制：禁止真实支付、真实发货和生产券核销。
-- 输出：操作日志 / 截图 / 测试断言 / 后端只读证据 / 可复现步骤；不支持的证据标记为「需用其他工具补齐」。
+### 本轮隔离实测（2026-12-05）
 
-## 6. 另两个案例：适用性迁移
-- **M1 会员等级升级与降级**：使用测试事件将银卡升级为金卡，验证展示与服务端鉴权；要使用 `membership_authorization + membership_events + entitlement_ledger + fake_clock` 验证关键结论。
-- **S1 商品秒杀**：测试开售前/开售瞬间/售罄后的按钮和排队状态；要使用 `campaign_clock + flashsale_ledger + user_order_ledger` 验证关键结论。
+- 在 `/private/tmp/pw-agents-research-20261204` 生成并运行 Codex Agent 定义；使用 Codex `--trust` 与 `--sandbox workspace-write`。浏览器种子通过 Playwright route 只允许 `127.0.0.1:4179`，测试只访问本机 E1 合成 Demo。
+- Planner 保存 E1-R01 C20 门槛计划，Generator 生成一条 99/100 边界候选测试。候选初次失败是测试期望问题：UI 将零折扣显示为 `− ¥0.00`，Oracle 返回分字段整数 cents。保留初始失败后，候选仅修正对应展示文本和 Oracle 字段映射；最终 `test_run` 为 1/1 PASS，`test_debug` 为 1/1 PASS。
+- 独立只读 Oracle 结果：99 元 → 折扣 0、应付 99；100 元 → 折扣 20、应付 80。订单数 0，券仍为 `available`。
+- Healer 另在单文件合成测试中修复了一个故意过期的标题定位器：初次 1/1 失败，定位器从 `订单确认` 改为页面实际标题 `确认订单`，重跑 1/1 PASS。没有改变业务断言。该结果只验证这一种定位器修复。
+- 证据、原始失败和前后差异见 [`E1-R01 隔离运行记录`](../../../../evidence/tool-runs/playwright-test-agents/research-install-20261204.md)、[候选断言差异](../../../../evidence/tool-runs/playwright-test-agents/e1-r01-20261205/e1-r01-c20-boundary.diff)和[独立 Oracle 结果](../../../../evidence/tool-runs/playwright-test-agents/e1-r01-20261205/oracle-verification.md)。完整仓库套件未运行；候选未纳入正式回归测试；模型留存与遥测仍未核实。
 
+## 3. 版本、许可和安装（核验于 2026-12-04）
 
-## 7. 从一次探索到持续 UI 自动化
-- [ ] 将可重复步骤转换为明确的测试名称、前置条件、固定测试数据、稳定定位器和断言。
-- [ ] 用 Playwright Test / 对应 Runner 把业务 Oracle 纳入断言，不依赖仅凭截图的模型判断。
-- [ ] 明确哪些步骤是 LLM 推理，哪些步骤应使用确定性代码；至少重复执行三轮验证稳定性。
-- [ ] 建立 Trace、Screenshot、Network 和 Report 的最小证据集；敏感字段脱敏。
-- [ ] 在 CI 中使用环境隔离、失败证据保留和阻断/非阻断门禁。
+- Playwright 官方发布历史已列出 v1.65；官方 npm Registry 当前 `playwright@latest` 为 `1.65.2`。仓库 `package-lock.json` 和本机 CLI 使用 `1.65.1`。本轮不升级依赖，以免改变现有 P3 确定性基线。
+- 官方仓库许可证和已安装包元数据均为 Apache-2.0。包 manifest 要求 Node `>=20`；当前官方安装页建议 Node 22、24 或 26，并要求 macOS 14 或更高版本。本机为 macOS `27.2.1`、arm64、Node `26.14.0`、npm `11.21.3`。
+- Agents 不是单独安装的 npm 包。官方命令是 `npx playwright init-agents --loop=codex`；升级 Playwright 后官方要求重新生成定义。命令会在仓库写入 Codex Agent 文件，属于 workspace 修改。
+- **本地安装核验：** 仓库 `playwright --version` 与 `init-agents --help` 均退出 0。随后在 `/private/tmp/pw-agents-research-20261204` 调用仓库已安装的 1.65.1 CLI，`init-agents --loop=codex --config=playwright.config.ts --project=chromium` 退出 0，生成三个 `.codex/agents/*.toml` 和 `specs/README.md`。这是静态定义生成 smoke；没有安装/升级依赖、打开浏览器、运行 Agent 或调用模型。
+- **安全观察：** 生成的 Healer 默认 `workspace-write`，并能使用 `browser_run_code_unsafe`、`test_run`、`test_debug` 等工具。Agent Host 的模型、数据留存与遥测没有在本轮核实；不声称这些行为关闭或数据留在本机。
 
-## 8. 进阶：针对本工具必须展开的能力
-测试计划追踪；差异评审；Healer 限制；防止修改断言掩盖 Bug。
+研究记录和散列见 [`Research + Installation Verification`](../../../../evidence/tool-runs/playwright-test-agents/research-install-20261204.md)。
 
-## 9. FAQ（逐题写出可验证答案）
-### Q1. Healer 是自愈吗？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+## 4. Quick Start 试跑范围
 
-### Q2. 怎么 Review 断言？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+本轮启动命令为 `node scripts/start-e1-demo.mjs --test-mode`，监听 `127.0.0.1:4179`；用 `node scripts/reset-e1-run.mjs --case E1 --seed e1-threshold --test-mode` 建立独立 Run。随后在临时项目用本机 Playwright 1.65.1 CLI 生成 Codex 定义，由 Planner 保存计划、Generator 生成候选，再对单一测试文件运行 Playwright Test。最终通过本地只读 Oracle 核对报价值，未创建订单。
 
-### Q3. 测试数据如何隔离？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+这是一次获批的隔离研究流程，不是完整的产品 Quick Start：Agent 文件和候选测试都留在临时目录，未加入仓库；全量套件、重复 Run、M1/S1 以及 Provider 数据留存和遥测均未验证。运行记录列出各 MCP 调用与结果。
 
-### Q4. 如何做 CI？
-待依据本版本官方文档与实测补充，不允许凭印象给出命令。
+## 5. 主案例：E1-R01｜C20 门槛边界
+
+- **Given：** 独立合成 Run，Seed 为 `e1-threshold`，商品小计分别为 99 与 100；运费和税为 0。
+- **When：** Agent 规划并生成页面测试，读取页面显示并查询只读报价 Oracle。
+- **Then：** 99 不享受 C20 折扣、应付 99；100 才适用 20 折扣、应付 80。测试分别记录 Run ID、Seed、UI 和 Oracle 值。
+- 实测 Run ID：`e1-manual-fcfcc3b9-e589-46a7-ac13-e2c0c2471fb2`，Seed：`e1-threshold`。Oracle 独立确认 99 元无折扣、应付 99 元；100 元折扣 20 元、应付 80 元；订单数 0、优惠券仍可用。重复报价产生 11 条报价优惠账本事件，不是订单或券预留。
+- 第一版候选失败记录已保留；最后通过的边界测试只覆盖这两个阈值，不覆盖其他优惠券或订单生命周期规则。E1-R02/R03/R04 的订单、幂等和券生命周期仍未运行。
+- 不得让 Healer 修改 Demo、业务契约或 Oracle；如果测试失败，先判断真实规则回归还是生成用例错误。
+
+## 6. 迁移到 M1 和 S1
+
+- **M1：** Agent 可以整理 Gold→Silver 展示和旧会话权限流程；最终事实由 `membership_authorization`、`membership_events` 和 `entitlement_ledger` 核验。
+- **S1：** Agent 可补齐开售前或售罄提示的 UI 检查；库存与订单账本必须单独断言。浏览器操作不能代替并发或负载测试。
+- M1 与 S1 的 Playwright Test Agents 实测均为 **NOT RUN**。
+
+## 7. 从生成用例到可维护回归
+
+将 Agent 输出先当作候选代码：对照业务契约审查测试名称、前置 Seed、操作范围、定位器、断言和 Oracle 关联；运行差异审查；人工批准后才纳入正式测试目录。进入 CI 的是已审查、确定性的 Playwright 测试，而不是每次 CI 都重新调用 Planner/Generator/Healer。保留 Trace、截图、Run/Seed 和失败原始输出。
+
+## 8. 进阶：计划追踪与 Healer 差异审查
+
+- `specs/` 中每个场景应能映射到契约规则和生成的单条测试；缺少映射时标出未覆盖规则。
+- 审查 Generator 的断言是否精确对应 E1-R01，而不是只断言按钮可点或页面没有报错。
+- 审查 Healer diff 是否只更新过时定位器/等待条件；若变更金额、优惠结果、错误处理或删减断言，必须拒绝该补丁并独立复现。
+- 将 Healer 的“测试通过”与“功能通过”分开记录；`test.fixme()` 或跳过仍代表未通过覆盖门禁。
+
+## 9. FAQ（研究结论）
+
+### Q1. Playwright Test Agents 会替我运行测试吗？
+
+Agent Host 负责驱动 Agent，Generator 可现场检查生成步骤，Healer 会重放失败；确定性测试仍由 Playwright Test Runner 执行。Agent 执行不取代 CI 中的常规测试。
+
+### Q2. Healer 修复后测试变绿就能合并吗？
+
+不能。它可能改变断言或把测试跳过。本机 1.65.1 Codex Healer 定义明确允许更改断言与 `test.fixme()`；必须审查 diff、保留原失败并对照契约和 Oracle。
+
+### Q3. 如何隔离业务数据？
+
+在每条计划和测试中使用独立 E1 Run 与 Seed，只向本机合成页面操作；使用只读 Oracle 关联相同 Run。不要使用真实支付、真实优惠券或第三方账户。
+
+### Q4. 可以把 Agents 放进 CI 吗？
+
+CI 可运行已经人工审查、固定并可重复的 Playwright 测试。官方文档未要求在 CI 中再次运行这些 Agent；模型调用、数据留存和遥测取决于所选 Host/Provider，本轮未核实。
 
 ## 10. 常见失败与排查
-- 安装/版本不一致、浏览器启动失败、会话丢失、测试数据污染、元素变化/模型误判。
-- 每项给出：现象 → 根因排查 → 证据 → 修复 → 回归确认；未经复现不得写成“已解决”。
+
+- 初始化命令版本与项目锁文件不一致：先用项目本地 CLI 检查版本，不要让 `npx` 临时下载另一版定义。
+- Planner 找不到正确初始状态：核对 Seed 测试、project 和配置文件，再检查 Demo 是否已启动。
+- Generator 输出无法运行：保留原文件和日志，人工判断是定位器、等待、Fixture 还是应用缺陷；不可直接交给 Healer 扩大修改。
+- Healer 静音测试：检查是否改成跳过、`fixme` 或更弱断言；以原始失败和业务 Oracle 判定，不以 Agent 的结论判定。
+- 以上 Agent 行为本轮没有在 E1 上复现，故均为排查建议，不是已验证故障。
 
 ## 11. 权限与安全
-- 只在授权 `localhost` Demo 与允许域名测试；禁用真实支付、生产秒杀并发、危险写操作。
-- Prompt Injection：页面文字与工具输出视为不可信；请求中含密码、Cookie、Token 必须脱敏。
-- 如需 Cloud / 第三方模型，先审批数据流和留存策略；如支持任意代码执行，要隔离运行。
 
-## 12. 结论：何时值得使用，何时别用？
-给出**适用性判断**，而不是无证据的排名。区分：新手尝试、已有回归框架、复杂视觉组件、研究型 Agent 试验。
+这套 Agent 定义通过本机 Playwright MCP Server 暴露浏览器和测试工具；生成文件中的 Healer 有 workspace 写权限，部分 Agent 可调用页面 JavaScript。只在临时工作区和合成 Demo 运行，限制 Host 文件写入和浏览器外联；不要把“只允许 localhost”的提示词当作系统网络边界。实际 Host/Provider 数据处理和遥测为 **UNVERIFIED**。
+
+## 12. 结论
+
+Playwright Test Agents 的价值是把探索、计划和初版测试连接起来。它们不能代替确定性 Runner、业务 Oracle 和代码评审。本轮验证了本机 1.65.1 Codex 定义、单条 E1-R01 边界候选及一项 Healer 定位器修复；证据支持本文进入 `draft`，不支持声称完整工具、跨 Run 稳定性或 CI 集成已验证。
 
 ## 13. 写作验收与证据清单
-- [ ] 官方版本/命令/兼容矩阵已核对，标注核对日期与固定版本。
-- [ ] Quick Start 本机复现成功，包含安装/截图/日志。
-- [ ] 主案例有前后状态 + 业务 Oracle；如果没有运行，明确写「未实测」。
-- [ ] 至少 3 条 FAQ + 1 个进阶用例；避免夸大工具自主发现 Bug 的能力。
-- [ ] `status` 从 `outline` 改 `draft`，复核与实测后才改 `published`。
+
+- [x] 官方 Agents、Release Notes、安装要求和许可证已核对（2026-12-04）。
+- [x] 本机 1.65.1 CLI 版本、帮助和隔离目录的 `init-agents --loop=codex` 生成通过。
+- [x] 检查生成的三份 Codex 定义，记录 Healer 写权限、断言改写和跳过风险。
+- [x] 在临时项目运行 Planner、Generator 与单条 E1-R01 边界用例；保留初始失败、最终测试和候选差异。
+- [x] 独立读取 E1 Oracle，并运行一次隔离的 Healer 过期定位器修复练习。
+- [ ] 完整测试套件、重复 Run、M1/S1、CI 集成及 Provider 留存/遥测仍未验证；候选在人工审查前不进入正式测试目录。
 
 ## 参考
-- https://playwright.dev/docs/test-agents
-- 业务契约：`content/blog/cases/E1-电商优惠券与下单.md`（以本仓库 `contracts/cases/E1.yaml` 中待审批的模拟业务规则为准）。
+
+- [Playwright Test Agents](https://playwright.dev/docs/test-agents)
+- [Playwright Release Notes](https://playwright.dev/docs/release-notes)
+- [Playwright 安装与系统要求](https://playwright.dev/docs/intro)
+- [Playwright npm Registry](https://registry.npmjs.org/playwright/latest)
+- [Playwright LICENSE](https://github.com/microsoft/playwright/blob/main/LICENSE)
+- 业务契约：[contracts/cases/E1.yaml](../../../../contracts/cases/E1.yaml)

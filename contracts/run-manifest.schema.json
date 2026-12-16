@@ -105,6 +105,125 @@
         "string",
         "null"
       ]
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "experiment_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experiment_id",
+        "sample_id",
+        "group_id",
+        "layer",
+        "phase",
+        "round",
+        "clock",
+        "viewport",
+        "allowed_paths",
+        "allowed_actions",
+        "prompt_ref",
+        "prompt_sha256",
+        "data_flow",
+        "observation_sha256"
+      ],
+      "properties": {
+        "experiment_id": {
+          "type": "string"
+        },
+        "sample_id": {
+          "type": "string"
+        },
+        "group_id": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "preflight",
+            "formal"
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clock": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "viewport": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "zoom"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 5
+            }
+          }
+        },
+        "allowed_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prompt_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "data_flow": {
+          "type": "string"
+        },
+        "observation_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "authorization_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   }
 }

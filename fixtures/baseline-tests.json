@@ -1,0 +1,308 @@
+[
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-272fabae80a66bcbf76a",
+    "rule_ids": [
+      "E1-R02",
+      "E1-R03"
+    ],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-363754714af30ad23c55",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-36ca9182ca2b8aec4c04",
+    "rule_ids": [
+      "E1-R04"
+    ],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-4da100cb3e4228f1c332",
+    "rule_ids": [
+      "E1-R04"
+    ],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-540ead9405c49044ea3c",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-8f7eaefe0e08d50662ef",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-b44d17117d5712d8d384",
+    "rule_ids": [
+      "E1-R04"
+    ],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-b8cf7395485e80aae730",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "api",
+    "test_id": "d66a819d973dd2106759-cba9f5de817cc416109b",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "file": "tests/e1/checkout.api.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "ui",
+    "test_id": "d497bddaeb87490e6220-0ee87cf44fb451259a43",
+    "rule_ids": [
+      "E1-R01"
+    ],
+    "file": "tests/e1/checkout.ui.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "ui",
+    "test_id": "d497bddaeb87490e6220-24c0dc8274505ebccee7",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.ui.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "ui",
+    "test_id": "d497bddaeb87490e6220-25914905925f28069140",
+    "rule_ids": [
+      "E1-R01",
+      "E1-R04"
+    ],
+    "file": "tests/e1/checkout.ui.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "ui",
+    "test_id": "d497bddaeb87490e6220-d8d6b8ed04c69b5956f0",
+    "rule_ids": [],
+    "file": "tests/e1/checkout.ui.spec.ts"
+  },
+  {
+    "case_id": "E1",
+    "project": "ui",
+    "test_id": "d497bddaeb87490e6220-e1ef8617cff2a4175a2a",
+    "rule_ids": [
+      "E1-R04"
+    ],
+    "file": "tests/e1/checkout.ui.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-2526443766027822691f",
+    "rule_ids": [],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-452ff94a3b7c262c97e7",
+    "rule_ids": [
+      "M1-R01"
+    ],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-708bbb66a22933f26eba",
+    "rule_ids": [
+      "M1-R04"
+    ],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-c9aefe8175a392947cef",
+    "rule_ids": [
+      "M1-R02"
+    ],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-d3727c73a724e8b71883",
+    "rule_ids": [],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-d8bc088bede92bd348d9",
+    "rule_ids": [],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "api",
+    "test_id": "8f09e7197f9632cf391a-fc2146303f5728fe7d54",
+    "rule_ids": [
+      "M1-R03"
+    ],
+    "file": "tests/m1/membership.api.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "ui",
+    "test_id": "76aba50ec268c50e733a-145d3f2410c62ee899ab",
+    "rule_ids": [],
+    "file": "tests/m1/membership.ui.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "ui",
+    "test_id": "76aba50ec268c50e733a-22fca9a4d33a3b89aa0a",
+    "rule_ids": [],
+    "file": "tests/m1/membership.ui.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "ui",
+    "test_id": "76aba50ec268c50e733a-43ef01ae6284310054cd",
+    "rule_ids": [
+      "M1-R03"
+    ],
+    "file": "tests/m1/membership.ui.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "ui",
+    "test_id": "76aba50ec268c50e733a-4f815130767de7a763a8",
+    "rule_ids": [
+      "M1-R01",
+      "M1-R02",
+      "M1-R03",
+      "M1-R04",
+      "M1-R05"
+    ],
+    "file": "tests/m1/membership.ui.spec.ts"
+  },
+  {
+    "case_id": "M1",
+    "project": "ui",
+    "test_id": "76aba50ec268c50e733a-96955eb48a2056f44117",
+    "rule_ids": [],
+    "file": "tests/m1/membership.ui.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "api",
+    "test_id": "b6e66f73118154fb25ff-133f8d4578bccc9ab271",
+    "rule_ids": [
+      "S1-R01",
+      "S1-R02",
+      "S1-R03",
+      "S1-R04"
+    ],
+    "file": "tests/s1/flash-sale.api.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "api",
+    "test_id": "b6e66f73118154fb25ff-2cd582ac58538c423f6e",
+    "rule_ids": [],
+    "file": "tests/s1/flash-sale.api.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "api",
+    "test_id": "b6e66f73118154fb25ff-66f816628f5c4181b877",
+    "rule_ids": [
+      "S1-R02"
+    ],
+    "file": "tests/s1/flash-sale.api.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "api",
+    "test_id": "b6e66f73118154fb25ff-769ce1077349534dd088",
+    "rule_ids": [
+      "S1-R05"
+    ],
+    "file": "tests/s1/flash-sale.api.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "api",
+    "test_id": "b6e66f73118154fb25ff-c4943f18891bb1198015",
+    "rule_ids": [
+      "S1-R05"
+    ],
+    "file": "tests/s1/flash-sale.api.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "ui",
+    "test_id": "9e0967042779dc37e89e-6027a4f26ad0dd8b8db1",
+    "rule_ids": [],
+    "file": "tests/s1/flash-sale.ui.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "ui",
+    "test_id": "9e0967042779dc37e89e-7566ce929ca053312fb5",
+    "rule_ids": [
+      "S1-R02"
+    ],
+    "file": "tests/s1/flash-sale.ui.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "ui",
+    "test_id": "9e0967042779dc37e89e-9720729bbb1033c2a7d6",
+    "rule_ids": [
+      "S1-R05"
+    ],
+    "file": "tests/s1/flash-sale.ui.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "ui",
+    "test_id": "9e0967042779dc37e89e-9bd172a085c7206287a8",
+    "rule_ids": [
+      "S1-R01"
+    ],
+    "file": "tests/s1/flash-sale.ui.spec.ts"
+  },
+  {
+    "case_id": "S1",
+    "project": "ui",
+    "test_id": "9e0967042779dc37e89e-dfc6feae042772f97964",
+    "rule_ids": [
+      "S1-R01",
+      "S1-R05"
+    ],
+    "file": "tests/s1/flash-sale.ui.spec.ts"
+  }
+]

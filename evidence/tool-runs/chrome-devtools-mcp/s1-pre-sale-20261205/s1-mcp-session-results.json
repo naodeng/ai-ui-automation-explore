@@ -1,0 +1,215 @@
+{
+  "result": {
+    "serverVersion": "1.15.0",
+    "chromeVersion": "158.0.8127.108",
+    "page": {
+      "pageId": 2,
+      "url": "http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7"
+    },
+    "seedIdObserved": true,
+    "runIdObserved": "s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7",
+    "preSaleStatusObserved": true,
+    "buttonDisabledObserved": true,
+    "snapshotText": "type: text\ntext: ## Latest page snapshot\nuid=1_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=1_1 banner\n    uid=1_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=1_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=1_5 \"AI UI Automation\"\n      uid=1_6 \"/ Explore\"\n    uid=1_7 \"S1 · Flash Sale\"\n    uid=1_8 \"本地合成沙盒\"\n  uid=1_9 main\n    uid=1_10 region \"商品秒杀验证台\"\n      uid=1_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=1_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=1_13 \"S1 · 合成场景\"\n      uid=1_14 \"Run \"\n      uid=1_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=1_16 region \"合成商品 A\"\n        uid=1_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=1_18 heading \"合成商品 A\" level=\"2\"\n        uid=1_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=1_20 \"限量演练\"\n        uid=1_21 \"初始库存 \"\n        uid=1_22 \"100 件\"\n        uid=1_23 \"每人限购 \"\n        uid=1_24 \"1 件\"\n        uid=1_25 \"活动未开始\"\n        uid=1_26 button \"开售后预约测试库存\" disableable disabled\n        uid=1_27 \"服务端开售前，购买操作不可用。\"\n      uid=1_28 region \"库存台账\"\n        uid=1_29 heading \"库存台账\" level=\"2\"\n        uid=1_30 \"五种状态分别记录\"\n        uid=1_31 \"只读观察\"\n        uid=1_32 \"可用\"\n        uid=1_33 \"100\"\n        uid=1_34 \"预留\"\n        uid=1_35 \"0\"\n        uid=1_36 \"已售\"\n        uid=1_37 \"0\"\n        uid=1_38 \"待释放\"\n        uid=1_39 \"0\"\n        uid=1_40 \"已释放\"\n        uid=1_41 \"0\"\n        uid=1_42 \"初始库存 \"\n        uid=1_43 \"100\"\n        uid=1_44 \" 件；各状态不合并计算。\"\n      uid=1_45 region \"服务端 Fake Clock\"\n        uid=1_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=1_47 \"时间由当前 Run 控制\"\n        uid=1_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=1_49 \"开售时刻 \"\n        uid=1_50 \"2026-11-23 10:00:00 UTC\"\n        uid=1_51 \"当前 Run 独立计时\"\n        uid=1_52 button \"推进 1 秒\"\n        uid=1_53 button \"重置 Run\"\n      uid=1_54 region \"只读 FlashSaleOracle\"\n        uid=1_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=1_56 \"独立服务端事实\"\n        uid=1_57 \"活动状态\"\n        uid=1_58 \"活动未开始\"\n        uid=1_59 \"订单记录\"\n        uid=1_60 \"0\"\n        uid=1_61 \"库存流水\"\n        uid=1_62 \"0\"\n        uid=1_63 \"Seed\"\n        uid=1_64 \"s1-100-stock\"\n        uid=1_65 \"观察时间 \"\n        uid=1_66 \"2026-11-23T09:59:50.000Z\"\n        uid=1_67 \"Ledger SHA-256 \"\n        uid=1_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=1_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=1_70 contentinfo\n    uid=1_71 \"Run\"\n    uid=1_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=1_73 \"Seed\"\n    uid=1_74 \"s1-100-stock\"\n    uid=1_75 \"模拟时钟\"\n    uid=1_76 \"2026-11-23T09:59:50.000Z\"\n",
+    "performanceInsight": [
+      {
+        "type": "text",
+        "text": "## Insight Title: LCP breakdown\n\n## Insight Summary:\nThis insight is used to analyze the time spent that contributed to the final LCP time and identify which of the 4 subparts (or 2 if there was no LCP resource) are contributing most to the delay in rendering the LCP element.\n\n## Detailed analysis:\nThe Largest Contentful Paint (LCP) time for this navigation was 77 ms.\nThe LCP element (IMG, nodeId: 331) is an image fetched from http://127.0.0.1:4181/synthetic-headphones.png (eventKey: s-885, ts: 568752835355).\n## LCP resource network request: http://127.0.0.1:4181/synthetic-headphones.png\neventKey: s-885\nTimings:\n- Queued at: 4 ms\n- Request sent at: 5 ms\n- Download complete at: 6 ms\n- Main thread processing completed at: 10 ms\nDurations:\n- Download time: 0.3 ms\n- Main thread processing time: 4 ms\n- Total duration: 6 ms\nInitiator: http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nRedirects: no redirects\nStatus code: 200\nMIME Type: image/png\nProtocol: http/1.1\nPriority: Medium\nRender-blocking: No\nFrom a service worker: No\nInitiators (root request to the request that directly loaded this one): http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nResponse headers\n- Transfer-Encoding: chunked\n- content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\n- cache-control: no-store\n- Connection: keep-alive\n- x-content-type-options: nosniff\n- referrer-policy: <redacted>\n- Keep-Alive: <redacted>\n- Date: Sat, 05 Dec 2026 12:38:36 GMT\n- content-type: image/png\n\nWe can break this time down into the 4 subparts that combine to make the LCP time:\n\n- Time to first byte: 2 ms (2.0% of total LCP time)\n- Resource load delay: 3 ms (3.6% of total LCP time)\n- Resource load duration: 2 ms (2.4% of total LCP time)\n- Element render delay: 71 ms (91.9% of total LCP time)\n\n## Estimated savings: none\n\n## External resources:\n- https://developer.chrome.com/docs/performance/insights/lcp-breakdown\n- https://web.dev/articles/lcp\n- https://web.dev/articles/optimize-lcp"
+      }
+    ],
+    "finalStateSnapshot": "type: text\ntext: ## Latest page snapshot\nuid=3_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=3_1 banner\n    uid=3_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=3_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=3_5 \"AI UI Automation\"\n      uid=3_6 \"/ Explore\"\n    uid=3_7 \"S1 · Flash Sale\"\n    uid=3_8 \"本地合成沙盒\"\n  uid=3_9 main\n    uid=3_10 region \"商品秒杀验证台\"\n      uid=3_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=3_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=3_13 \"S1 · 合成场景\"\n      uid=3_14 \"Run \"\n      uid=3_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=3_16 region \"合成商品 A\"\n        uid=3_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=3_18 heading \"合成商品 A\" level=\"2\"\n        uid=3_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=3_20 \"限量演练\"\n        uid=3_21 \"初始库存 \"\n        uid=3_22 \"100 件\"\n        uid=3_23 \"每人限购 \"\n        uid=3_24 \"1 件\"\n        uid=3_25 \"活动未开始\"\n        uid=3_26 button \"开售后预约测试库存\" disableable disabled\n        uid=3_27 \"服务端开售前，购买操作不可用。\"\n      uid=3_28 region \"库存台账\"\n        uid=3_29 heading \"库存台账\" level=\"2\"\n        uid=3_30 \"五种状态分别记录\"\n        uid=3_31 \"只读观察\"\n        uid=3_32 \"可用\"\n        uid=3_33 \"100\"\n        uid=3_34 \"预留\"\n        uid=3_35 \"0\"\n        uid=3_36 \"已售\"\n        uid=3_37 \"0\"\n        uid=3_38 \"待释放\"\n        uid=3_39 \"0\"\n        uid=3_40 \"已释放\"\n        uid=3_41 \"0\"\n        uid=3_42 \"初始库存 \"\n        uid=3_43 \"100\"\n        uid=3_44 \" 件；各状态不合并计算。\"\n      uid=3_45 region \"服务端 Fake Clock\"\n        uid=3_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=3_47 \"时间由当前 Run 控制\"\n        uid=3_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=3_49 \"开售时刻 \"\n        uid=3_50 \"2026-11-23 10:00:00 UTC\"\n        uid=3_51 \"当前 Run 独立计时\"\n        uid=3_52 button \"推进 1 秒\"\n        uid=3_53 button \"重置 Run\"\n      uid=3_54 region \"只读 FlashSaleOracle\"\n        uid=3_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=3_56 \"独立服务端事实\"\n        uid=3_57 \"活动状态\"\n        uid=3_58 \"活动未开始\"\n        uid=3_59 \"订单记录\"\n        uid=3_60 \"0\"\n        uid=3_61 \"库存流水\"\n        uid=3_62 \"0\"\n        uid=3_63 \"Seed\"\n        uid=3_64 \"s1-100-stock\"\n        uid=3_65 \"观察时间 \"\n        uid=3_66 \"2026-11-23T09:59:50.000Z\"\n        uid=3_67 \"Ledger SHA-256 \"\n        uid=3_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=3_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=3_70 contentinfo\n    uid=3_71 \"Run\"\n    uid=3_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=3_73 \"Seed\"\n    uid=3_74 \"s1-100-stock\"\n    uid=3_75 \"模拟时钟\"\n    uid=3_76 \"2026-11-23T09:59:50.000Z\"\n",
+    "network": [
+      {
+        "type": "text",
+        "text": "## Network requests\nShowing 1-13 of 13 (Page 1 of 1).\nreqid=1 GET http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=2 GET http://127.0.0.1:4181/styles.css [200]\nreqid=3 GET http://127.0.0.1:4181/app.js [200]\nreqid=4 GET http://127.0.0.1:4181/synthetic-headphones.png [200]\nreqid=5 GET http://127.0.0.1:4181/api/state?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=6 GET http://127.0.0.1:4181/favicon.ico [404]\nreqid=7 GET http://127.0.0.1:4181/__test/oracle/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7&seed_id=s1-100-stock&campaign_id=campaign_s1&sku_id=s1-synthetic-item [200]\nreqid=8 GET http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=9 GET http://127.0.0.1:4181/styles.css [200]\nreqid=10 GET http://127.0.0.1:4181/app.js [200]\nreqid=11 GET http://127.0.0.1:4181/synthetic-headphones.png [200]\nreqid=12 GET http://127.0.0.1:4181/api/state?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=13 GET http://127.0.0.1:4181/__test/oracle/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7&seed_id=s1-100-stock&campaign_id=campaign_s1&sku_id=s1-synthetic-item [200]"
+      }
+    ],
+    "consoleWarningsAndErrors": [
+      {
+        "type": "text",
+        "text": "## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+      }
+    ],
+    "toolCallCount": 11
+  },
+  "calls": [
+    {
+      "name": "new_page",
+      "arguments": {
+        "url": "http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7",
+        "timeout": 30000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Pages\n1: about:blank\n2: S1 商品秒杀 Demo · AI UI Automation Explore (http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7) [selected]\n## Console errors during this call\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_pages",
+      "arguments": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Pages\n1: about:blank\n2: S1 商品秒杀 Demo · AI UI Automation Explore (http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7) [selected]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wait_for",
+      "arguments": {
+        "pageId": 2,
+        "text": [
+          "s1-100-stock"
+        ],
+        "timeout": 15000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Element matching one of [\"s1-100-stock\"] found.\n## Latest page snapshot\nuid=1_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=1_1 banner\n    uid=1_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=1_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=1_5 \"AI UI Automation\"\n      uid=1_6 \"/ Explore\"\n    uid=1_7 \"S1 · Flash Sale\"\n    uid=1_8 \"本地合成沙盒\"\n  uid=1_9 main\n    uid=1_10 region \"商品秒杀验证台\"\n      uid=1_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=1_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=1_13 \"S1 · 合成场景\"\n      uid=1_14 \"Run \"\n      uid=1_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=1_16 region \"合成商品 A\"\n        uid=1_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=1_18 heading \"合成商品 A\" level=\"2\"\n        uid=1_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=1_20 \"限量演练\"\n        uid=1_21 \"初始库存 \"\n        uid=1_22 \"100 件\"\n        uid=1_23 \"每人限购 \"\n        uid=1_24 \"1 件\"\n        uid=1_25 \"活动未开始\"\n        uid=1_26 button \"开售后预约测试库存\" disableable disabled\n        uid=1_27 \"服务端开售前，购买操作不可用。\"\n      uid=1_28 region \"库存台账\"\n        uid=1_29 heading \"库存台账\" level=\"2\"\n        uid=1_30 \"五种状态分别记录\"\n        uid=1_31 \"只读观察\"\n        uid=1_32 \"可用\"\n        uid=1_33 \"100\"\n        uid=1_34 \"预留\"\n        uid=1_35 \"0\"\n        uid=1_36 \"已售\"\n        uid=1_37 \"0\"\n        uid=1_38 \"待释放\"\n        uid=1_39 \"0\"\n        uid=1_40 \"已释放\"\n        uid=1_41 \"0\"\n        uid=1_42 \"初始库存 \"\n        uid=1_43 \"100\"\n        uid=1_44 \" 件；各状态不合并计算。\"\n      uid=1_45 region \"服务端 Fake Clock\"\n        uid=1_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=1_47 \"时间由当前 Run 控制\"\n        uid=1_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=1_49 \"开售时刻 \"\n        uid=1_50 \"2026-11-23 10:00:00 UTC\"\n        uid=1_51 \"当前 Run 独立计时\"\n        uid=1_52 button \"推进 1 秒\"\n        uid=1_53 button \"重置 Run\"\n      uid=1_54 region \"只读 FlashSaleOracle\"\n        uid=1_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=1_56 \"独立服务端事实\"\n        uid=1_57 \"活动状态\"\n        uid=1_58 \"活动未开始\"\n        uid=1_59 \"订单记录\"\n        uid=1_60 \"0\"\n        uid=1_61 \"库存流水\"\n        uid=1_62 \"0\"\n        uid=1_63 \"Seed\"\n        uid=1_64 \"s1-100-stock\"\n        uid=1_65 \"观察时间 \"\n        uid=1_66 \"2026-11-23T09:59:50.000Z\"\n        uid=1_67 \"Ledger SHA-256 \"\n        uid=1_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=1_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=1_70 contentinfo\n    uid=1_71 \"Run\"\n    uid=1_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=1_73 \"Seed\"\n    uid=1_74 \"s1-100-stock\"\n    uid=1_75 \"模拟时钟\"\n    uid=1_76 \"2026-11-23T09:59:50.000Z\"\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "take_snapshot",
+      "arguments": {
+        "pageId": 2
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=1_1 banner\n    uid=1_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=1_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=1_5 \"AI UI Automation\"\n      uid=1_6 \"/ Explore\"\n    uid=1_7 \"S1 · Flash Sale\"\n    uid=1_8 \"本地合成沙盒\"\n  uid=1_9 main\n    uid=1_10 region \"商品秒杀验证台\"\n      uid=1_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=1_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=1_13 \"S1 · 合成场景\"\n      uid=1_14 \"Run \"\n      uid=1_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=1_16 region \"合成商品 A\"\n        uid=1_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=1_18 heading \"合成商品 A\" level=\"2\"\n        uid=1_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=1_20 \"限量演练\"\n        uid=1_21 \"初始库存 \"\n        uid=1_22 \"100 件\"\n        uid=1_23 \"每人限购 \"\n        uid=1_24 \"1 件\"\n        uid=1_25 \"活动未开始\"\n        uid=1_26 button \"开售后预约测试库存\" disableable disabled\n        uid=1_27 \"服务端开售前，购买操作不可用。\"\n      uid=1_28 region \"库存台账\"\n        uid=1_29 heading \"库存台账\" level=\"2\"\n        uid=1_30 \"五种状态分别记录\"\n        uid=1_31 \"只读观察\"\n        uid=1_32 \"可用\"\n        uid=1_33 \"100\"\n        uid=1_34 \"预留\"\n        uid=1_35 \"0\"\n        uid=1_36 \"已售\"\n        uid=1_37 \"0\"\n        uid=1_38 \"待释放\"\n        uid=1_39 \"0\"\n        uid=1_40 \"已释放\"\n        uid=1_41 \"0\"\n        uid=1_42 \"初始库存 \"\n        uid=1_43 \"100\"\n        uid=1_44 \" 件；各状态不合并计算。\"\n      uid=1_45 region \"服务端 Fake Clock\"\n        uid=1_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=1_47 \"时间由当前 Run 控制\"\n        uid=1_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=1_49 \"开售时刻 \"\n        uid=1_50 \"2026-11-23 10:00:00 UTC\"\n        uid=1_51 \"当前 Run 独立计时\"\n        uid=1_52 button \"推进 1 秒\"\n        uid=1_53 button \"重置 Run\"\n      uid=1_54 region \"只读 FlashSaleOracle\"\n        uid=1_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=1_56 \"独立服务端事实\"\n        uid=1_57 \"活动状态\"\n        uid=1_58 \"活动未开始\"\n        uid=1_59 \"订单记录\"\n        uid=1_60 \"0\"\n        uid=1_61 \"库存流水\"\n        uid=1_62 \"0\"\n        uid=1_63 \"Seed\"\n        uid=1_64 \"s1-100-stock\"\n        uid=1_65 \"观察时间 \"\n        uid=1_66 \"2026-11-23T09:59:50.000Z\"\n        uid=1_67 \"Ledger SHA-256 \"\n        uid=1_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=1_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=1_70 contentinfo\n    uid=1_71 \"Run\"\n    uid=1_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=1_73 \"Seed\"\n    uid=1_74 \"s1-100-stock\"\n    uid=1_75 \"模拟时钟\"\n    uid=1_76 \"2026-11-23T09:59:50.000Z\"\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "take_screenshot",
+      "arguments": {
+        "pageId": 2,
+        "format": "png",
+        "fullPage": true,
+        "filePath": "/private/tmp/chrome-devtools-mcp-s1-20261205/evidence/s1-pre-sale.png"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Took a screenshot of the full current page.\nSaved screenshot to /private/tmp/chrome-devtools-mcp-s1-20261205/evidence/s1-pre-sale.png."
+          }
+        ]
+      }
+    },
+    {
+      "name": "performance_start_trace",
+      "arguments": {
+        "pageId": 2,
+        "reload": true,
+        "autoStop": true,
+        "ignoreCache": true,
+        "filePath": "/private/tmp/chrome-devtools-mcp-s1-20261205/evidence/s1-pre-sale-trace.json.gz"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "The raw trace data was saved to /private/tmp/chrome-devtools-mcp-s1-20261205/evidence/s1-pre-sale-trace.json.gz.\nThe performance trace has been stopped.\n## Summary of Performance trace findings:\nURL: http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nTrace bounds: {min: 568752828675µs, max: 568757846077µs}\nCPU throttling: 1x\nNetwork throttling: none\n\n# Available insight sets\n\nThe following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.\n\n## insight set id: NAVIGATION_0\n\nURL: http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nBounds: {min: 568752830982µs, max: 568757846077µs}\nMetrics (lab / observed):\n  - LCP: 77 ms, event: (eventKey: r-2392, ts: 568752908155), nodeId: 331\n  - LCP breakdown:\n    - TTFB: 2 ms, bounds: {min: 568752830982µs, max: 568752832545µs}\n    - Load delay: 3 ms, bounds: {min: 568752832545µs, max: 568752835355µs}\n    - Load duration: 2 ms, bounds: {min: 568752835355µs, max: 568752837195µs}\n    - Render delay: 71 ms, bounds: {min: 568752837195µs, max: 568752908155µs}\n  - CLS: 0.00\nMetrics (field / real users): n/a – no data for this page in CrUX\nAvailable insights:\n  - insight name: LCPBreakdown\n    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.\n    relevant trace bounds: {min: 568752830982µs, max: 568752908155µs}\n    example question: Help me optimize my LCP score\n    example question: Which LCP subpart was most problematic?\n    example question: What can I do to reduce the LCP time for this page load?\n  - insight name: LCPDiscovery\n    description: [Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading\n    relevant trace bounds: {min: 568752832545µs, max: 568752840909µs}\n    example question: Suggest fixes to reduce my LCP\n    example question: What can I do to reduce my LCP discovery time?\n    example question: Why is LCP discovery time important?\n  - insight name: RenderBlocking\n    description: Requests are blocking the page’s initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.\n    relevant trace bounds: {min: 568752835273µs, max: 568752840608µs}\n    estimated metric savings: FCP 0 ms, LCP 0 ms\n    example question: Show me the most impactful render-blocking requests that I should focus on\n    example question: How can I reduce the number of render-blocking requests?\n  - insight name: NetworkDependencyTree\n    description: [Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load\n    relevant trace bounds: {min: 568752831330µs, max: 568752841895µs}\n    example question: How do I optimize my network dependency tree?\n  - insight name: ImageDelivery\n    description: Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery).\n    relevant trace bounds: {min: 568752835355µs, max: 568752840909µs}\n    estimated metric savings: FCP 0 ms, LCP 0 ms\n    estimated wasted bytes: 942.4 kB\n    example question: What should I do to improve and optimize the time taken to fetch and display images on the page?\n    example question: Are all images on my site optimized?\n  - insight name: DocumentLatency\n    description: Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.\n    relevant trace bounds: {min: 568752831330µs, max: 568752841895µs}\n    estimated metric savings: FCP 0 ms, LCP 0 ms\n    estimated wasted bytes: 8.1 kB\n    example question: How do I decrease the initial loading time of my page?\n    example question: Did anything slow down the request for this document?\n\n## Details on call tree & network request formats:\nInformation on performance traces may contain main thread activity represented as call frames and network requests.\n\nEach call frame is presented in the following format:\n\n'id;eventKey;name;duration;selfTime;urlIndex;childRange;[line];[column];[S]'\n\nKey definitions:\n\n* id: A unique numerical identifier for the call frame. Never mention this id in the output to the user.\n* eventKey: String that uniquely identifies this event in the flame chart.\n* name: A concise string describing the call frame (e.g., 'Evaluate Script', 'render', 'fetchData').\n* duration: The total execution time of the call frame, including its children.\n* selfTime: The time spent directly within the call frame, excluding its children's execution.\n* urlIndex: Index referencing the \"All URLs\" list. Empty if no specific script URL is associated.\n* childRange: Specifies the direct children of this node using their IDs. If empty ('' or 'S' at the end), the node has no children. If a single number (e.g., '4'), the node has one child with that ID. If in the format 'firstId-lastId' (e.g., '4-5'), it indicates a consecutive range of child IDs from 'firstId' to 'lastId', inclusive.\n* line: An optional field for a call frame's line number. This is where the function is defined.\n* column: An optional field for a call frame's column number. This is where the function is defined.\n* S: _Optional_. The letter 'S' terminates the line if that call frame was selected by the user.\n\nExample Call Tree:\n\n1;r-123;main;500;100;0;1;;\n2;r-124;update;200;50;;3;0;1;\n3;p-49575-15428179-2834-374;animate;150;20;0;4-5;0;1;S\n4;p-49575-15428179-3505-1162;calculatePosition;80;80;0;1;;\n5;p-49575-15428179-5391-2767;applyStyles;50;50;0;1;;\n\n\nNetwork requests are formatted like this:\n`urlIndex;eventKey;queuedTime;requestSentTime;downloadCompleteTime;processingCompleteTime;totalDuration;downloadDuration;mainThreadProcessingDuration;statusCode;mimeType;priority;initialPriority;finalPriority;renderBlocking;protocol;fromServiceWorker;initiators;redirects:[[redirectUrlIndex|startTime|duration]];responseHeaders:[header1Value|header2Value|...]`\n\n- `urlIndex`: Numerical index for the request's URL, referencing the \"All URLs\" list.\n- `eventKey`: String that uniquely identifies this request's trace event.\nTimings (all in milliseconds, relative to navigation start):\n- `queuedTime`: When the request was queued.\n- `requestSentTime`: When the request was sent.\n- `downloadCompleteTime`: When the download completed.\n- `processingCompleteTime`: When main thread processing finished.\nDurations (all in milliseconds):\n- `totalDuration`: Total time from the request being queued until its main thread processing completed.\n- `downloadDuration`: Time spent actively downloading the resource.\n- `mainThreadProcessingDuration`: Time spent on the main thread after the download completed.\n- `statusCode`: The HTTP status code of the response (e.g., 200, 404).\n- `mimeType`: The MIME type of the resource (e.g., \"text/html\", \"application/javascript\").\n- `priority`: The final network request priority (e.g., \"VeryHigh\", \"Low\").\n- `initialPriority`: The initial network request priority.\n- `finalPriority`: The final network request priority (redundant if `priority` is always final, but kept for clarity if `initialPriority` and `priority` differ).\n- `renderBlocking`: 't' if the request was render-blocking, 'f' otherwise.\n- `protocol`: The network protocol used (e.g., \"h2\", \"http/1.1\").\n- `fromServiceWorker`: 't' if the request was served from a service worker, 'f' otherwise.\n- `initiators`: A list (separated by ,) of URL indices for the initiator chain of this request. Listed in order starting from the root request to the request that directly loaded this one. This represents the network dependencies necessary to load this request. If there is no initiator, this is empty.\n- `redirects`: A comma-separated list of redirects, enclosed in square brackets. Each redirect is formatted as\n`[redirectUrlIndex|startTime|duration]`, where: `redirectUrlIndex`: Numerical index for the redirect's URL. `startTime`: The start time of the redirect in milliseconds, relative to navigation start. `duration`: The duration of the redirect in milliseconds.\n- `responseHeaders`: A list (separated by '|') of values for specific, pre-defined response headers, enclosed in square brackets.\nThe order of headers corresponds to an internal fixed list. If a header is not present, its value will be empty.\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "performance_analyze_insight",
+      "arguments": {
+        "pageId": 2,
+        "insightSetId": "NAVIGATION_0",
+        "insightName": "LCPBreakdown"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Insight Title: LCP breakdown\n\n## Insight Summary:\nThis insight is used to analyze the time spent that contributed to the final LCP time and identify which of the 4 subparts (or 2 if there was no LCP resource) are contributing most to the delay in rendering the LCP element.\n\n## Detailed analysis:\nThe Largest Contentful Paint (LCP) time for this navigation was 77 ms.\nThe LCP element (IMG, nodeId: 331) is an image fetched from http://127.0.0.1:4181/synthetic-headphones.png (eventKey: s-885, ts: 568752835355).\n## LCP resource network request: http://127.0.0.1:4181/synthetic-headphones.png\neventKey: s-885\nTimings:\n- Queued at: 4 ms\n- Request sent at: 5 ms\n- Download complete at: 6 ms\n- Main thread processing completed at: 10 ms\nDurations:\n- Download time: 0.3 ms\n- Main thread processing time: 4 ms\n- Total duration: 6 ms\nInitiator: http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nRedirects: no redirects\nStatus code: 200\nMIME Type: image/png\nProtocol: http/1.1\nPriority: Medium\nRender-blocking: No\nFrom a service worker: No\nInitiators (root request to the request that directly loaded this one): http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\nResponse headers\n- Transfer-Encoding: chunked\n- content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\n- cache-control: no-store\n- Connection: keep-alive\n- x-content-type-options: nosniff\n- referrer-policy: <redacted>\n- Keep-Alive: <redacted>\n- Date: Sat, 05 Dec 2026 12:38:36 GMT\n- content-type: image/png\n\nWe can break this time down into the 4 subparts that combine to make the LCP time:\n\n- Time to first byte: 2 ms (2.0% of total LCP time)\n- Resource load delay: 3 ms (3.6% of total LCP time)\n- Resource load duration: 2 ms (2.4% of total LCP time)\n- Element render delay: 71 ms (91.9% of total LCP time)\n\n## Estimated savings: none\n\n## External resources:\n- https://developer.chrome.com/docs/performance/insights/lcp-breakdown\n- https://web.dev/articles/lcp\n- https://web.dev/articles/optimize-lcp"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wait_for",
+      "arguments": {
+        "pageId": 2,
+        "text": [
+          "s1-100-stock"
+        ],
+        "timeout": 15000
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Element matching one of [\"s1-100-stock\"] found.\n## Latest page snapshot\nuid=3_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=3_1 banner\n    uid=3_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=3_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=3_5 \"AI UI Automation\"\n      uid=3_6 \"/ Explore\"\n    uid=3_7 \"S1 · Flash Sale\"\n    uid=3_8 \"本地合成沙盒\"\n  uid=3_9 main\n    uid=3_10 region \"商品秒杀验证台\"\n      uid=3_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=3_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=3_13 \"S1 · 合成场景\"\n      uid=3_14 \"Run \"\n      uid=3_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=3_16 region \"合成商品 A\"\n        uid=3_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=3_18 heading \"合成商品 A\" level=\"2\"\n        uid=3_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=3_20 \"限量演练\"\n        uid=3_21 \"初始库存 \"\n        uid=3_22 \"100 件\"\n        uid=3_23 \"每人限购 \"\n        uid=3_24 \"1 件\"\n        uid=3_25 \"活动未开始\"\n        uid=3_26 button \"开售后预约测试库存\" disableable disabled\n        uid=3_27 \"服务端开售前，购买操作不可用。\"\n      uid=3_28 region \"库存台账\"\n        uid=3_29 heading \"库存台账\" level=\"2\"\n        uid=3_30 \"五种状态分别记录\"\n        uid=3_31 \"只读观察\"\n        uid=3_32 \"可用\"\n        uid=3_33 \"100\"\n        uid=3_34 \"预留\"\n        uid=3_35 \"0\"\n        uid=3_36 \"已售\"\n        uid=3_37 \"0\"\n        uid=3_38 \"待释放\"\n        uid=3_39 \"0\"\n        uid=3_40 \"已释放\"\n        uid=3_41 \"0\"\n        uid=3_42 \"初始库存 \"\n        uid=3_43 \"100\"\n        uid=3_44 \" 件；各状态不合并计算。\"\n      uid=3_45 region \"服务端 Fake Clock\"\n        uid=3_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=3_47 \"时间由当前 Run 控制\"\n        uid=3_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=3_49 \"开售时刻 \"\n        uid=3_50 \"2026-11-23 10:00:00 UTC\"\n        uid=3_51 \"当前 Run 独立计时\"\n        uid=3_52 button \"推进 1 秒\"\n        uid=3_53 button \"重置 Run\"\n      uid=3_54 region \"只读 FlashSaleOracle\"\n        uid=3_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=3_56 \"独立服务端事实\"\n        uid=3_57 \"活动状态\"\n        uid=3_58 \"活动未开始\"\n        uid=3_59 \"订单记录\"\n        uid=3_60 \"0\"\n        uid=3_61 \"库存流水\"\n        uid=3_62 \"0\"\n        uid=3_63 \"Seed\"\n        uid=3_64 \"s1-100-stock\"\n        uid=3_65 \"观察时间 \"\n        uid=3_66 \"2026-11-23T09:59:50.000Z\"\n        uid=3_67 \"Ledger SHA-256 \"\n        uid=3_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=3_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=3_70 contentinfo\n    uid=3_71 \"Run\"\n    uid=3_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=3_73 \"Seed\"\n    uid=3_74 \"s1-100-stock\"\n    uid=3_75 \"模拟时钟\"\n    uid=3_76 \"2026-11-23T09:59:50.000Z\"\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_network_requests",
+      "arguments": {
+        "pageId": 2,
+        "pageSize": 100,
+        "includePreservedRequests": true
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Network requests\nShowing 1-13 of 13 (Page 1 of 1).\nreqid=1 GET http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=2 GET http://127.0.0.1:4181/styles.css [200]\nreqid=3 GET http://127.0.0.1:4181/app.js [200]\nreqid=4 GET http://127.0.0.1:4181/synthetic-headphones.png [200]\nreqid=5 GET http://127.0.0.1:4181/api/state?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=6 GET http://127.0.0.1:4181/favicon.ico [404]\nreqid=7 GET http://127.0.0.1:4181/__test/oracle/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7&seed_id=s1-100-stock&campaign_id=campaign_s1&sku_id=s1-synthetic-item [200]\nreqid=8 GET http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=9 GET http://127.0.0.1:4181/styles.css [200]\nreqid=10 GET http://127.0.0.1:4181/app.js [200]\nreqid=11 GET http://127.0.0.1:4181/synthetic-headphones.png [200]\nreqid=12 GET http://127.0.0.1:4181/api/state?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7 [200]\nreqid=13 GET http://127.0.0.1:4181/__test/oracle/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7&seed_id=s1-100-stock&campaign_id=campaign_s1&sku_id=s1-synthetic-item [200]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_console_messages",
+      "arguments": {
+        "pageId": 2,
+        "pageSize": 100,
+        "types": [
+          "error",
+          "warn"
+        ],
+        "includePreservedMessages": true
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=1 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "take_snapshot",
+      "arguments": {
+        "pageId": 2
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Latest page snapshot\nuid=3_0 RootWebArea \"S1 商品秒杀 Demo · AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n  uid=3_1 banner\n    uid=3_2 link \"跳到主要内容\" url=\"http://127.0.0.1:4181/flash-sale?run_id=s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7#main\"\n    uid=3_4 link \"AI UI Automation Explore\" url=\"http://127.0.0.1:4181/flash-sale\"\n      uid=3_5 \"AI UI Automation\"\n      uid=3_6 \"/ Explore\"\n    uid=3_7 \"S1 · Flash Sale\"\n    uid=3_8 \"本地合成沙盒\"\n  uid=3_9 main\n    uid=3_10 region \"商品秒杀验证台\"\n      uid=3_11 heading \"商品秒杀验证台\" level=\"1\"\n      uid=3_12 \"使用服务端模拟时钟与独立库存台账，检查已批准的秒杀规则。\"\n      uid=3_13 \"S1 · 合成场景\"\n      uid=3_14 \"Run \"\n      uid=3_15 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n      uid=3_16 region \"合成商品 A\"\n        uid=3_17 image \"合成商品 A：一副虚构的黑色头戴式耳机\" url=\"http://127.0.0.1:4181/synthetic-headphones.png\"\n        uid=3_18 heading \"合成商品 A\" level=\"2\"\n        uid=3_19 \"本地合成商品 · 不含真实商品或价格\"\n        uid=3_20 \"限量演练\"\n        uid=3_21 \"初始库存 \"\n        uid=3_22 \"100 件\"\n        uid=3_23 \"每人限购 \"\n        uid=3_24 \"1 件\"\n        uid=3_25 \"活动未开始\"\n        uid=3_26 button \"开售后预约测试库存\" disableable disabled\n        uid=3_27 \"服务端开售前，购买操作不可用。\"\n      uid=3_28 region \"库存台账\"\n        uid=3_29 heading \"库存台账\" level=\"2\"\n        uid=3_30 \"五种状态分别记录\"\n        uid=3_31 \"只读观察\"\n        uid=3_32 \"可用\"\n        uid=3_33 \"100\"\n        uid=3_34 \"预留\"\n        uid=3_35 \"0\"\n        uid=3_36 \"已售\"\n        uid=3_37 \"0\"\n        uid=3_38 \"待释放\"\n        uid=3_39 \"0\"\n        uid=3_40 \"已释放\"\n        uid=3_41 \"0\"\n        uid=3_42 \"初始库存 \"\n        uid=3_43 \"100\"\n        uid=3_44 \" 件；各状态不合并计算。\"\n      uid=3_45 region \"服务端 Fake Clock\"\n        uid=3_46 heading \"服务端 Fake Clock\" level=\"2\"\n        uid=3_47 \"时间由当前 Run 控制\"\n        uid=3_48 \"Seed 时钟 · 2026-11-23 09:59:50 UTC · 活动未开始\"\n        uid=3_49 \"开售时刻 \"\n        uid=3_50 \"2026-11-23 10:00:00 UTC\"\n        uid=3_51 \"当前 Run 独立计时\"\n        uid=3_52 button \"推进 1 秒\"\n        uid=3_53 button \"重置 Run\"\n      uid=3_54 region \"只读 FlashSaleOracle\"\n        uid=3_55 heading \"只读 FlashSaleOracle\" level=\"2\"\n        uid=3_56 \"独立服务端事实\"\n        uid=3_57 \"活动状态\"\n        uid=3_58 \"活动未开始\"\n        uid=3_59 \"订单记录\"\n        uid=3_60 \"0\"\n        uid=3_61 \"库存流水\"\n        uid=3_62 \"0\"\n        uid=3_63 \"Seed\"\n        uid=3_64 \"s1-100-stock\"\n        uid=3_65 \"观察时间 \"\n        uid=3_66 \"2026-11-23T09:59:50.000Z\"\n        uid=3_67 \"Ledger SHA-256 \"\n        uid=3_68 \"20189ceab06ddad6e8ab48303ec59532f48ce2316a304cc5d87aae22f9bd61f7\"\n      uid=3_69 \"仅操作本地合成数据，不产生真实订单或支付。\"\n  uid=3_70 contentinfo\n    uid=3_71 \"Run\"\n    uid=3_72 \"s1-bbae1bb5-a0cf-4308-8372-22d185cfbed7\"\n    uid=3_73 \"Seed\"\n    uid=3_74 \"s1-100-stock\"\n    uid=3_75 \"模拟时钟\"\n    uid=3_76 \"2026-11-23T09:59:50.000Z\"\n"
+          }
+        ]
+      }
+    }
+  ]
+}
